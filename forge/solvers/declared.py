@@ -15,6 +15,34 @@ class SpecError(ValueError):
     pass
 
 
+NO_UNIT = {"dimensionless", "none", "-", "unitless", "no unit", "ratio", "turns", "turn", "count", "1", "null"}
+
+
+def tidy(spec: dict) -> dict:
+    """Repairs harmless formatting slips in a proposed model: unit words, 'math.' prefixes, equation order, constants listed as equations.
+    Meaning is never changed; the unit check still decides."""
+    s = {**spec, "parameters": list(spec.get("parameters") or []), "variables": list(spec.get("variables") or []), "constraints": list(spec.get("constraints") or []), "equations": []}
+    seen = {}
+    for q in spec.get("equations") or []:
+        e = re.sub(r"\b(?:[Mm]ath|np|numpy|sp)\.", "", str(q["expr"])).replace("^", "**").replace("·", "*").replace("π", "pi")
+        e = re.sub(rf"^\s*{re.escape(q['name'])}\s*=\s*", "", e)
+        e = re.sub(r"\bPI\b", "pi", e)
+        if q["name"] in seen: continue
+        seen[q["name"]] = e
+        if re.fullmatch(r"\s*[\d.eE+-]+\s*", e):
+            if all(p["name"] != q["name"] for p in s["parameters"]): s["parameters"].append(dict(name=q["name"], unit=q.get("unit", ""), value=float(e)))
+        else: s["equations"].append(dict(q, expr=e))
+    s["parameters"] = [p for p in s["parameters"] if p["name"] not in {q["name"] for q in s["equations"]} | {v["name"] for v in s["variables"]}]
+    for g in ("parameters", "variables", "equations", "constraints"):
+        s[g] = [dict(i, unit="" if str(i.get("unit") or "").strip().lower() in NO_UNIT | {""} else i["unit"]) if "unit" in i else i for i in s[g]]
+    have, todo, out = {i["name"] for i in s["parameters"] + s["variables"]}, list(s["equations"]), []
+    while todo:                                                          # put each equation after the ones it uses
+        k = next((q for q in todo if all(w in ALLOWED or w in have for w in re.findall(r"[A-Za-z_]\w*", q["expr"]))), todo[0])
+        todo.remove(k); out.append(k); have.add(k["name"])
+    s["equations"] = out
+    return s
+
+
 def build(spec: dict) -> DesignModel:
     units, syms = {}, {}
     try:

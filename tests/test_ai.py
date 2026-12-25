@@ -1,7 +1,7 @@
 """Model adapter, grounding rules, tool creation and Evolution. The server is scripted: these tests do not measure any model's skill."""
-import json
+import json, re
 import pytest
-from forge.models.llm import LLM, LLMError, grounded
+from forge.models.llm import LLM, LLMError, pick
 from forge.models.toolsmith import Library, ToolRejected, accept, run_sandboxed, vet
 
 PARA = "Design a parachute for a 90 kg skydiver so the landing speed is below 5 m/s. Air density is 1.2 kg/m3 and the drag coefficient is 1.5."
@@ -9,39 +9,73 @@ SPEC = dict(title="Parachute", parameters=[dict(name="m", unit="kg", value=90), 
             equations=[dict(name="area", unit="m2", expr="pi*D**2/4"), dict(name="speed", unit="m/s", expr="sqrt(2*m*g/(rho*Cd*area))")], constraints=[dict(out="speed", op="<=", value=5, unit="m/s")], objective="D")
 
 
+def chooser(rules, spec=None):
+    """Answers multiple-choice questions by rule: (words in the question, words in the right option). Otherwise picks the last meaning 'none'."""
+    specs = list(spec or [])
+    def reply(prompt):
+        if '{"answer"' not in prompt: return specs.pop(0) if len(specs) > 1 else specs[0] if specs else "{}"
+        q = prompt.split("\n\n", 1)[1] if "The document says" not in prompt else prompt[prompt.index("The document says"):]
+        opts = re.findall(r"^([A-Z])\) (.*)$", prompt, re.M)
+        for a, b in rules:
+            if a in q:
+                for l, o in opts:
+                    if b in o: return {"answer": l}
+        return {"answer": next(l for l, o in opts if o in ("none of these", "something else", "it does not say"))}
+    return reply
+
+
 def test_new_problem_solved_from_a_proposed_model(run, model_server):
     cfg, replies, seen = model_server
     bad = json.loads(json.dumps(SPEC)); bad["equations"][1]["expr"] = "sqrt(2*m*g/(rho*area*D))"
-    replies += [{"model": "none"}, bad, SPEC]                             # first proposal has unbalanced units and must be sent back
+    replies.append(chooser([], [bad, SPEC]))                              # first proposal has unbalanced units and must be sent back
     s, _ = run(PARA, llm=cfg)
     i = s["items"][0]
-    assert "units do not balance" in seen[2]["messages"][1]["content"]
+    assert any("units do not balance" in q["messages"][1]["content"] for q in seen)
     assert i["design"]["D"] == pytest.approx(7.10, abs=.06) and s["status"] == "PASS WITH GAPS"
     assert any("9.81" in a for a in i["assumptions"])                     # g is not in the text, so it is reported
 
 
-def test_invented_numbers_are_refused(run, model_server):
-    cfg, replies, seen = model_server
-    replies += [{"values": [dict(slot="F", number=900, unit="N", quote="a tip load of 900 N")]}] * 3
-    s, _ = run("Design a cantilever plate bracket in S275 with a length of 300 mm.", llm=cfg)
-    assert s["status"] == "BLOCKED" and "quote is not in the documents" in seen[1]["messages"][1]["content"]
+def test_sloppy_formatting_is_repaired_but_physics_is_not():
+    from forge.solvers.declared import SpecError, build, tidy
+    s = json.loads(json.dumps(SPEC))
+    s["parameters"] = s["parameters"][:2]; s["parameters"].append(dict(name="Cd", unit="dimensionless", value=1.5))
+    s["equations"] = [dict(name="speed", unit="m/s", expr="speed = math.sqrt(2*m*g/(rho*Cd*area))"), dict(name="g", unit="m/s2", expr="9.81"), dict(name="area", unit="m2", expr="Math.PI*D^2/4")]
+    m = build(tidy(s))
+    assert m.evaluate(dict(m=90., rho=1.2, Cd=1.5, g=9.81), dict(D=7.1))["speed"] == pytest.approx(4.978, abs=.01)
+    s["equations"][0]["expr"] = "sqrt(2*m*g/(rho*area*D))"
+    with pytest.raises(SpecError): build(tidy(s))
 
 
-def test_model_fills_a_gap_with_a_quote(run, model_server):
+def test_model_names_numbers_choices_and_limits(run, model_server):
     cfg, replies, _ = model_server
-    replies += [{"values": [dict(slot="F", number=900, unit="N", quote="It has to hold up 900 N")]}]
-    s, _ = run("Design a cantilever plate bracket in S275 with a length of 300 mm. It has to hold up 900 N, and in tests it once held 1500 N.", llm=cfg)
-    assert s["items"][0]["inputs_si"]["F"] == 900
+    replies.append(chooser([("Which end conditions", "fixed-free"), ("value 25 mm", "largest"), ("value 500 kN", "design axial load")]))
+    s, _ = run("Steel column. Height 4 m. The bottom is set in rock while the top sways; it holds up 500 kN. S355. No part may stick out past 500 mm.", llm=cfg)
+    i = s["items"][0]
+    assert i["inputs_si"]["ends"] == "fixed-free" and i["inputs_si"]["N"] == 5e5
+    assert s["status"] == "PASS WITH GAPS" and any("language model read" in a for a in i["assumptions"])
+
+
+def test_model_cannot_change_a_number_and_must_be_consistent(model_server):
+    cfg, replies, seen = model_server
+    m = LLM(cfg)
+    replies += [{"answer": "A"}, {"answer": "A"}]                         # same letter, but the order was reversed: a different meaning each time
+    assert pick(m, "s", "doc", "q", ["span", "height", "none of these"]) is None
+    replies += [{"answer": "A"}, {"answer": "C"}]
+    assert pick(m, "s", "doc", "q", ["span", "height", "none of these"]) == 0
+    replies += ["the span is 900 m"]
+    assert pick(m, "s", "doc", "q", ["span", "height", "none of these"]) is None
+
+
+def test_model_names_a_quantity_in_a_calculation(run, model_server):
+    cfg, replies, _ = model_server
+    replies.append(chooser([("value 40 mm", "spring defl"), ("value 100 N", "force")]))
+    s, _ = run("A spring goes 40 mm longer under 100 N. What is its stiffness?", llm=cfg)
+    assert s["items"][0]["answers"]["spring_k"]["value_si"] == pytest.approx(2500) and s["status"] == "PASS WITH GAPS"
 
 
 def test_unreachable_model_does_not_stop_the_run(run):
     s, _ = run("Design a cantilever plate bracket in S275 with a length of 300 mm and a tip load of 900 N.", llm=dict(provider="openai", base_url="http://127.0.0.1:9/v1", model="x"))
     assert s["status"] == "PASS"
-
-
-@pytest.mark.parametrize("it", [dict(number=6, unit="m", quote="span of 6 mm"), dict(number=5, unit="mm", quote="span of 6 mm"), dict(number=6, unit="kN", quote="span of 6 mm")])
-def test_grounding(it):
-    with pytest.raises(ValueError): grounded(it, "The span of 6 mm is short", "m")
 
 
 @pytest.mark.parametrize("code", ["import os\ndef f(x):\n    return os.getpid()", "def f(x):\n    return open('/etc/passwd').read()", "def f(x):\n    return ().__class__.__bases__", "def f(x):\n    return eval('1')", "def f(x):\n    return __import__('os')", "x=1\ndef f(x):\n    return x", "def f(x):\n    return math.__dict__", "class A: pass\ndef f(x):\n    return x"])
@@ -105,16 +139,8 @@ HTTPServer(("127.0.0.1", int(sys.argv[sys.argv.index("--port") + 1])), H).serve_
     assert p.poll() is not None and m.proc is None
 
 
-def test_model_reads_choices_and_odd_limits_and_cannot_reuse_a_number(run, model_server):
-    cfg, replies, seen = model_server
-    replies += [{"values": [dict(slot="ends", choice="fixed-free", quote="top end free"), dict(slot="M", number=300, unit="kN", quote="holds up 300 kN")]}] * 3 + [{"limits": []}] * 3
-    s, _ = run("Steel column, bottom end welded to a rigid base and top end free. Height 4 m, load: it holds up 300 kN. S355.", llm=cfg)
-    i = s["items"][0]
-    assert i["inputs_si"]["ends"] == "fixed-free" and i["inputs_si"]["M"] == 0 and i["inputs_si"]["N"] == 3e5
-
-
 def test_calculation_without_anything_to_choose(run, model_server):
     cfg, replies, _ = model_server
-    replies += [{"model": "none"}, dict(title="Pendulum", parameters=[dict(name="L", unit="m", value=2), dict(name="g", unit="m/s2", value=9.81)], variables=[], equations=[dict(name="period", unit="s", expr="2*pi*sqrt(L/g)")], constraints=[], objective="period")]
+    replies.append(chooser([], [dict(title="Pendulum", parameters=[dict(name="L", unit="m", value=2), dict(name="g", unit="m/s2", value=9.81)], variables=[], equations=[dict(name="period", unit="s", expr="2*pi*sqrt(L/g)")], constraints=[], objective="period")]))
     s, _ = run("A pendulum hangs on a 2 m string and swings freely under 9.81 m/s2. How often does it come back?", llm=cfg)
     assert s["items"][0]["results_si"]["period"] == pytest.approx(2.837, abs=.001)

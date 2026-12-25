@@ -7,7 +7,7 @@ import json, os, re, shutil, socket, subprocess, time, urllib.error, urllib.requ
 from pathlib import Path
 from urllib.parse import urlparse
 from forge.core.runtime import digest
-from forge.core.units import NUM_RE, dim, parse_number, to_si
+from forge.core.units import NUM_RE, parse_number
 
 
 class LLMError(RuntimeError):
@@ -52,9 +52,9 @@ class LLM:
             except subprocess.TimeoutExpired: self.proc.kill()
             self.proc = None
 
-    def chat(self, system: str, user: str, max_tokens=None) -> str:
+    def chat(self, system: str, user: str, max_tokens=None, schema=None) -> str:
         if not self.on: raise LLMError("no model is configured")
-        key = digest([self.kind, self.cfg.get("model"), self.cfg.get("model_path"), system, user])[:24]
+        key = digest([self.kind, self.cfg.get("model"), self.cfg.get("model_path"), system, user, schema])[:24]
         f = self.cache / f"{key}.txt" if self.cache else None
         if f and f.exists():
             self.used["cached"] += 1
@@ -71,6 +71,7 @@ class LLM:
             url = self.base + "/chat/completions"
             if tok: hd["authorization"] = f"Bearer {tok}"
             body = dict(model=self.cfg.get("model", "local"), max_tokens=mt, temperature=0, messages=[dict(role="system", content=system), dict(role="user", content=user)], **self.cfg.get("extra", {}))
+        if schema and self.kind != "anthropic": body["response_format"] = dict(type="json_schema", json_schema=dict(name="answer", strict=True, schema=schema))
         d = last = None
         for a in range(3):
             try:
@@ -108,103 +109,40 @@ class LLM:
         raise LLMError("the model did not produce a valid answer")
 
 
-_ws = lambda s: re.sub(r"\s+", " ", s).strip().lower()
+def pick(llm: LLM, prompt: str, context: str, question: str, options: list[str]) -> int | None:
+    """Multiple choice, asked twice with the options in opposite order. An answer counts only if both rounds agree.
+    The last option must be the 'none of these' one; it comes back as None."""
+    n, got = len(options), []
+    for order in (list(range(n)), list(range(n))[::-1]):
+        letters = [chr(65 + i) for i in range(n)]
+        t = llm.chat(prompt, f"{context}\n\n{question}\n" + "\n".join(f"{l}) {options[o]}" for l, o in zip(letters, order)) + '\n\nReply as JSON with the letter of the best option: {"answer": "' + "|".join(letters) + '"}', 24,
+                     dict(type="object", properties=dict(answer=dict(type="string", enum=letters)), required=["answer"], additionalProperties=False))
+        t = re.sub(r"<think>[\s\S]*?</think>", "", t)
+        m = re.search(r'"answer"\s*:\s*"?([A-Z])\b', t) or re.fullmatch(r"\W*([A-Z])\W*", t.strip())
+        if not m or m.group(1) not in letters: return None
+        got.append(order[letters.index(m.group(1))])
+    return got[0] if got[0] == got[1] and got[0] != n - 1 else None
 
 
-def grounded(item: dict, text: str, unit: str) -> float:
-    """A value from the model is accepted only when its quote is in the documents and contains that very number and a matching unit."""
-    q = _ws(item["quote"])
-    if len(q) < 3 or q not in _ws(text): raise ValueError(f"quote is not in the documents: {item['quote']!r}")
-    v = float(item["number"])
-    if not any(abs(parse_number(m.group()) - v) <= 1e-9 * max(abs(v), 1) for m in re.finditer(NUM_RE, item["quote"]) if re.search(r"\d", m.group())):
-        raise ValueError(f"number {v} is not in the quote")
-    u = item.get("unit", "")
-    if dim(u) != dim(unit): raise ValueError(f"unit {u!r} cannot measure this quantity (expected something like {unit!r})")
-    si = to_si(v, u)
-    if dim(unit) != "1":                                                 # read the quote ourselves: "6 mm" must not be accepted as 6 m
-        from forge.knowledge.understand import quantities
-        if not any(k.dim == dim(unit) and abs(k.value - si) <= 1e-6 * max(abs(si), 1e-12) for k in quantities(item["quote"])): raise ValueError(f"the quote does not say {v} {u}")
-    return si
-
-
-class Spare:
-    """Counts how often each value occurs in the documents, so one number cannot be used for two inputs."""
-
-    def __init__(self, text, evidence):
-        from forge.knowledge.understand import quantities, sentences
-        self.q = [(k.dim, k.value) for s in sentences(text) for k in quantities(s)]
-        for e in evidence:
-            if isinstance(e["value"], float): self.take(None, e["value"])
-
-    def take(self, d, v) -> bool:
-        k = next((k for k in self.q if (d is None or k[0] == d) and abs(k[1] - v) <= 1e-6 * max(abs(v), 1e-12)), None)
-        if k: self.q.remove(k)
-        return k is not None
-
-
-def _collect(llm, prompt, user, key, accept):
-    """Good items are kept even if the model never gets every item right."""
-    best = []
-    def check(d):
-        nonlocal best
-        out, errs = [], []
-        accept.reset()
-        for it in d[key]:
-            try:
-                r = accept(it)
-                if r: out.append(r)
-            except (ValueError, KeyError, TypeError) as e: errs.append(f"{it}: {e}")
-        if len(out) >= len(best): best = out
-        if errs: raise ValueError("; ".join(errs[:4]))
-        return out
-    try: return llm.ask_json(prompt, user, check)
-    except LLMError:
-        if best: return best
-        raise
-
-
-def fill_missing(llm: LLM, model, text: str, slots: list[dict], prompt: str, evidence=()) -> list[dict]:
-    want = {s["slot"]: s["unit"] for s in slots if not s.get("options")}
-    enums = {s["slot"]: s["options"] for s in slots if s.get("options")}
-    class A:
-        def reset(self): self.spare = Spare(text, evidence)
-        def __call__(self, it):
-            n = it["slot"]
-            if n in enums:
-                if it.get("choice") not in enums[n]: raise ValueError(f"choice must be one of {enums[n]}")
-                if len(_ws(it["quote"])) < 3 or _ws(it["quote"]) not in _ws(text): raise ValueError("quote is not in the documents")
-                return dict(slot=n, choice=it["choice"], quote=it["quote"])
-            if n not in want: return None
-            v = grounded(it, text, want[n])
-            if dim(want[n]) != "1" and not self.spare.take(dim(want[n]), v): raise ValueError("that number is already used for another input")
-            return dict(slot=n, value=v, quote=it["quote"])
-    lines = "\n".join(f"- {s['slot']}: {s['text']}" + (f" (choose one of: {', '.join(s['options'])})" if s.get("options") else f" [{s['unit']}]") for s in slots)
-    ex = '{"values":[{"slot":"","number":0,"unit":"","quote":"exact words from the documents"}' + (',{"slot":"","choice":"","quote":"exact words"}' if enums else "") + "]}"
-    return _collect(llm, prompt, f"Problem type: {model.title}\nInputs to find:\n{lines}\n\nDocuments:\n{text}\n\nJSON: {ex}. Copy each quote word for word. Use each number once. Leave out anything the documents do not state.", "values", A())
-
-
-def map_requirements(llm: LLM, model, text: str, reqs: list[dict], prompt: str) -> list[dict]:
-    outs = {o.name: (o.unit, (o.aliases or [o.name])[0]) for o in model.outs} | {v.name: (v.unit, v.desc) for v in model.vars if not v.choices}
-    class A:
-        def reset(self): pass
-        def __call__(self, it):
-            if it["out"] not in outs or it["op"] not in ("<=", ">="): raise ValueError("unknown quantity or operator")
-            return dict(out=it["out"], op=it["op"], value=grounded(it, text, outs[it["out"]][0]), ref=None, factor=None, source=f"read by the language model: \"{it['quote']}\"", kind="user", raw=it["quote"], quote=it["quote"])
-    return _collect(llm, prompt, "Quantities that can be limited:\n" + "\n".join(f"- {k}: {d} [{u or 'no unit'}]" for k, (u, d) in outs.items()) + "\n\nStatements:\n" + "\n".join("- " + r["text"] for r in reqs) + "\n\nWhich statements set a limit on one of these quantities? <= means the value may not be larger, >= means it may not be smaller. JSON: {\"limits\":[{\"out\":\"\",\"op\":\"<=\",\"number\":0,\"unit\":\"\",\"quote\":\"exact words\"}]}. Statements about loads, sizes that are given, or materials are not limits: leave them out.", "limits", A())
+def classify(llm: LLM, prompt: str, text: str, number: dict, choices: list[tuple]) -> tuple | None:
+    """What is this number? FORGE found it and knows its unit, so the model can only name it, never alter it."""
+    if not choices: return None
+    i = pick(llm, prompt, f"Document:\n{text}", f"The document says: \"{number['sentence']}\"\nWhat does the value {number['raw']} describe in that sentence?", [c[-1] for c in choices[:20]] + ["none of these"])
+    return None if i is None else choices[i]
 
 
 def choose_model(llm: LLM, models: dict, text: str, prompt: str) -> str | None:
-    def check(d):
-        if d["model"] not in models and d["model"] != "none": raise ValueError("unknown model name")
-        return None if d["model"] == "none" else d["model"]
-    return llm.ask_json(prompt, "Design models:\n" + "\n".join(f"- {m.name}: {m.title}" for m in models.values()) + f"\n- none\n\nDocuments:\n{text}\n\nJSON: {{\"model\":\"\"}}", check)
+    ms = list(models.values())
+    i = pick(llm, prompt, f"Document:\n{text}", "What has to be designed?", [f"{m.title} ({m.discipline})" for m in ms] + ["something else"])
+    return None if i is None else ms[i].name
 
 
 def propose_spec(llm: LLM, text: str, prompt: str) -> tuple[dict, list[str]]:
     """Asks the model to write a new design model as data. It must build, balance its units and take its numbers from the documents."""
-    from forge.solvers.declared import build
+    from forge.solvers.declared import build, tidy
     nums = [abs(parse_number(m.group())) for m in re.finditer(NUM_RE, text) if re.search(r"\d", m.group())]
     def check(s):
+        s = tidy(s)
         build(s)
         notes = [f"{p['name']} = {p['value']} {p.get('unit','')} is an assumption by the language model, not a value from the documents" for p in s["parameters"] if p.get("value") is not None and not any(abs(abs(float(p["value"])) - n) <= 1e-9 * max(n, 1) for n in nums)]
         for c in s.get("constraints", []):

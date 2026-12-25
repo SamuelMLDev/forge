@@ -30,7 +30,7 @@
   "restarts": 2
  },
  "prompts": {
-  "read": "You read engineering documents. Copy values exactly as written. Never calculate, convert or guess.",
+  "read": "You read engineering documents and answer multiple-choice questions about them. Choose the option that matches what the sentence says. If no option clearly fits, choose the last one.",
   "route": "You sort engineering problems. Choose the design model whose physics matches the problem. Choose none if no model fits.",
   "spec": "You write engineering design models as JSON data. Use the governing equations for the problem. Define each equation only from names already defined above it. All values are converted to SI before the equations run, so never put unit conversion factors in an equation. Every equation must balance in units. Use only values the documents state; give an assumed value only when the problem cannot be solved without it. Include every stated limit as a constraint. If the task only asks for a calculation and nothing has to be chosen, leave variables empty and make the asked quantity the objective."
  }

@@ -14,7 +14,7 @@ from forge.engine.uncertainty import study
 from forge.ingest.readers import read_task
 from forge.knowledge.constraints import Test, compile_tests, contradictions
 from forge.knowledge.graph import Graph
-from forge.knowledge.understand import NEEDS_ANY, read, resolve, route, sentences
+from forge.knowledge.understand import NEEDS_ANY, TWO_WAY, read, resolve, route
 from forge.models import llm as L
 from forge.models.toolsmith import Library, ToolRejected, from_equation
 from forge.solvers import formulas, tables
@@ -22,6 +22,7 @@ from forge.solvers.declared import SpecError, build
 from forge.solvers.registry import MODELS
 from forge.verify.checks import certificate, source_hash, verdicts
 
+L_ws = lambda s: re.sub(r"\s+", " ", s).strip().lower()
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -34,7 +35,7 @@ def load_config(path=None, **over) -> dict:
 
 class Forge:
     def __init__(self, cfg: dict, quiet=False):
-        self.cfg, self.quiet = cfg, quiet
+        self.cfg, self.quiet, self.llm = cfg, quiet, L.LLM(None)
         pk = Path(cfg["pack"])
         self.pack = json.loads((pk if pk.is_absolute() else ROOT / pk).read_text())
         lp = Path(cfg["library"])
@@ -129,8 +130,8 @@ class Forge:
             if c["kind"] == "chain": return c
         if self.llm.on:
             try:
-                m = L.choose_model(self.llm, MODELS, text, self.pack["prompts"]["route"])
-                if m: return self._design(it, MODELS[m], solved, until)
+                m = None if want and not asks_design else L.choose_model(self.llm, MODELS, text, self.pack["prompts"]["route"])
+                if m: return self._design(it, MODELS[m], solved, until, notes=[f"the language model decided that this is a {MODELS[m].title.lower()} problem"])
                 spec, notes = L.propose_spec(self.llm, text, self.pack["prompts"]["spec"])
                 self.log("new_model_accepted", title=spec.get("title"))
                 return self._design(it, build(spec), solved, until, spec=spec, notes=notes)
@@ -146,31 +147,46 @@ class Forge:
         u = resolve(model, it["docs"], raw)
         text, extra = "\n".join(t for _, t in it["docs"]), []
         if self.llm.on:
-            gaps = u["missing"] + [dict(slot=a["slot"], text=a["text"], unit=model.param(a["slot"]).unit) for a in u["assumptions"] if not model.param(a["slot"]).enum]
-            gaps += [dict(slot=n, text=model.param(n).desc, unit=model.param(n).unit) for n in NEEDS_ANY.get(model.name, ()) if n not in u["sources"]]
-            gaps += [dict(slot=q.name, text=q.desc, unit="", options=list(q.enum)) for q in model.params if q.enum and q.name not in u["sources"]]
-            quotes = []
-            try:
-                if gaps:
-                    for g in L.fill_missing(self.llm, model, text, gaps, self.pack["prompts"]["read"], raw["evidence"]):
-                        quotes.append(g["quote"])
-                        src = "documents (read by the language model)"
-                        if "choice" in g: raw["enums"][g["slot"]] = [(g["choice"], src, g["quote"], False)]; continue
-                        raw["evidence"].append(dict(slot=g["slot"], role="param", value=g["value"], raw=g["quote"], doc=src, sentence=g["quote"], op=None, ratio=False, hi=None, supersedes=False, score=0))
-                        raw["loose"] = [q for q in raw["loose"] if not (abs(q["value"] - g["value"]) <= 1e-6 * abs(g["value"]) and q["dim"] == dim(model.param(g["slot"]).unit))]
-                    u = resolve(model, it["docs"], raw)
-                # statements nobody has explained yet: unmatched requirements, and sentences holding an unused value
-                odd = u["unbound"] + [dict(text=q["sentence"]) for q in u["unused"] if not any(q["sentence"] == r["text"] for r in u["unbound"])]
-                have = {c["out"] for c in u["constraints"]}
-                odd += [dict(text=x) for _, t in it["docs"] for x in sentences(t) if re.search(r"\bfactor|\bsafe|\bmargin", x, re.I) and re.search(r"\d", x) and not any(x in c["source"] for c in u["constraints"]) and not any(x == o["text"] for o in odd)]
-                if odd:
-                    got = [g for g in L.map_requirements(self.llm, model, text, odd, self.pack["prompts"]["read"]) if g["out"] not in have]
-                    u["constraints"] += got
-                    q = [L._ws(g["quote"]) for g in got]
-                    u["unbound"] = [r for r in u["unbound"] if not any(x in L._ws(r["text"]) for x in q)]
-                    u["unused"] = [r for r in u["unused"] if not any(L._ws(r["raw"]) in x for x in q)]
-            except L.LLMError as e:
-                self.log("model_failed", error=str(e)[:200])
+            try: u = self._ask_model(it, model, raw, u, text)
+            except L.LLMError as e: self.log("model_failed", error=str(e)[:200])
+        return u
+
+    def _ask_model(self, it, model, raw, u, text):
+        """Every number the rules could not place is put to the language model as a multiple-choice question."""
+        ask, note = self.pack["prompts"]["read"], []
+        text = text[:6000]
+        for q in [q for q in model.params if q.enum and q.name not in u["sources"]]:
+            i = L.pick(self.llm, ask, f"Document:\n{text}", f"Which {q.desc} does the document describe?", [*q.enum, "it does not say"])
+            if i is not None:
+                v = list(q.enum)[i]
+                raw["enums"][q.name] = [(v, "read by the language model", f"{q.desc}: {v}", False)]; note.append(f"{q.desc} = {v}")
+        have = {e["slot"] for e in raw["evidence"]}
+        extra = []
+        for n in list(u["unused"]) + [dict(value=a["value"], raw=a["text"].split("'")[1], sentence=u["sources"][a["slot"]].split(": ", 1)[-1], doc="brief", dim=dim(model.param(a["slot"]).unit), was=a["slot"]) for a in u["assumptions"] if a.get("inferred")]:
+            free = [q for q in model.params if not q.enum and dim(q.unit) == n["dim"] and (q.name not in have or q.name == n.get("was"))]
+            opts = [("param", q.name, None, "the " + q.desc) for q in free]
+            for o in model.outs + [v for v in model.vars if not v.choices]:
+                if dim(o.unit) != n["dim"] or not o.aliases or o.name.startswith("util") and n["value"] > 1.5: continue
+                name = o.desc or o.aliases[0]
+                size = not hasattr(o, "sense")
+                if size: opts.append(("fixed", o.name, None, f"the exact {name} to use"))
+                if size or o.sense == "<=" or o.name in TWO_WAY: opts.append(("limit", o.name, "<=", f"the largest {name} allowed"))
+                if size or o.sense == ">=" or o.name in TWO_WAY: opts.append(("limit", o.name, ">=", f"the smallest {name} allowed"))
+            c = L.classify(self.llm, ask, text, n, opts)
+            if n.get("was"):                                             # second opinion on a value placed only by its unit
+                if c and c[:2] != ("param", n["was"]): raw["loose"] = [q for q in raw["loose"] if q["raw"] != n["raw"]]
+                else: continue
+            if not c: continue
+            kind, name, op, label = c
+            self.log("model_read", value=n["raw"], meaning=label)
+            note.append(f"{n['raw']} is {label}")
+            for k in ("loose", "bare"): raw[k] = [q for q in raw[k] if not (q["raw"] == n["raw"] and q["sentence"] == n["sentence"])]
+            if kind == "param": have.add(name)
+            raw["evidence"].append(dict(slot=name, role="param" if kind == "param" else "var" if any(v.name == name for v in model.vars) else "out", value=n["value"], raw=n["raw"], doc=n["doc"], sentence=n["sentence"], op=op, ratio=False, hi=None, supersedes=False, score=0))
+        u = resolve(model, it["docs"], raw)
+        used = {L_ws(e["sentence"]) for e in raw["evidence"]}
+        u["unbound"] = [r for r in u["unbound"] if L_ws(r["text"]) not in used]
+        u["assumptions"] += [dict(slot="-", value=0, inferred=True, text=f"the language model read this from the text: {x}") for x in note]
         return u
 
     def _design(self, it, model, solved, until, spec=None, notes=()):
@@ -190,7 +206,7 @@ class Forge:
         for up in it["links"]:
             if not linked: u["assumptions"].append(dict(slot="-", value=0, text=f"the text refers to {up}, but no load could be carried over from it"))
         for c in it.get("cycle", []): u["assumptions"].append(dict(slot="-", value=0, text=f"this item and {c} depend on each other; the dependency on {c} was not followed"))
-        u["assumptions"] += [dict(slot="-", value=0, text=n) for n in notes]
+        u["assumptions"] += [dict(slot="-", value=0, inferred=True, text=n) for n in notes]
         need = NEEDS_ANY.get(model.name)
         if need and not any(n in u["sources"] for n in need):
             u["missing"].append(dict(slot="|".join(need), text="at least one load (" + ", ".join(model.param(n).desc for n in need) + ")", unit=""))
@@ -331,7 +347,7 @@ class Forge:
 
     # ---------------------------------------------------------------- calculations
     def _chain(self, it, want):
-        from forge.knowledge.understand import match_sentence
+        from forge.knowledge.understand import match_sentence, sentences
         cm, known, src, clash = formulas.concept_model(), {}, {}, []
         text = "\n".join(t for _, t in it["docs"])
         for n, t in it["docs"]:
@@ -343,6 +359,17 @@ class Forge:
             fit = [k for k, (un, _) in formulas.C.items() if dim(un) == q["dim"]]
             if len(fit) == 1 and fit[0] not in known: known[fit[0]] = q["value"]; src[fit[0]] = (q["raw"], f"{q['doc']}: {q['sentence']} (identified by its unit)")
         for m in formulas_materials(text, known): known[m[0]] = m[1]; src[m[0]] = (fmt(m[1], formulas.C[m[0]][0]), m[2])
+        named = []
+        if self.llm.on and not any(k in known for ks, _ in want for k in ks) and not any(formulas.solve_chain(known, text, ks, self.lib.equations())[0] for ks, _ in want):
+            ask = {k for ks, _ in want for k in ks}
+            from forge.knowledge.understand import quantities
+            every = [dict(value=q.value, raw=q.raw.strip(), dim=q.dim, sentence=x, doc=n) for n, t in it["docs"] for x in sentences(t) for q in quantities(x) if q.dim != "1" and q.kind == "value"]
+            for q in every:                                              # the rules led nowhere, so their guesses are reopened too
+                for k in [k for k, v in known.items() if v == q["value"] and src[k][0] == q["raw"]]: known.pop(k); src.pop(k)
+                opts = [("c", k, None, k.replace("_", " ") + (f" ({al[0]})" if al[0] != k.replace("_", " ") else "")) for k, (un, al) in formulas.C.items() if dim(un) == q["dim"] and k not in known and k not in ask]
+                try: c = L.classify(self.llm, self.pack["prompts"]["read"], text, q, opts)
+                except L.LLMError as e: self.log("model_failed", error=str(e)[:200]); break
+                if c: known[c[1]] = q["value"]; src[c[1]] = (q["raw"], f"{q['doc']}: {q['sentence']} (named by the language model)"); named.append(c[1])
         results, needs, tools = [], [], []
         for ks, sent in want:
             if any(k in known for k in ks): continue
@@ -361,7 +388,7 @@ class Forge:
         if not results: return self._blocked(it["id"], it["title"] or "Calculation", "The question was understood, but the given values do not lead to an answer with the equations FORGE has.", needs)
         used = {i for r in results for s in r["steps"] for i in s["inputs"]} & set(known)
         dis = [r["label"] for r in results if r["disputed"]]
-        st = "PASS WITH GAPS" if dis or needs or set(clash) & used or any(not r["checks"] for r in results) else "PASS"
+        st = "PASS WITH GAPS" if dis or needs or set(clash) & used or any(not r["checks"] for r in results) or named else "PASS"
         k = dict(id=it["id"], title=it["title"] or "Calculation", kind="chain", status=st, results=results, given=[[n.replace("_", " "), src[n][0], src[n][1]] for n in sorted(used)], given_si=[[n, formulas.C[n][0], known[n]] for n in sorted(used)],
                  design_text="; ".join(f"{r['label']} = {r['shown']}" for r in results), tools=tools, needs=needs, conflicts=sorted(set(clash) & used), exports={})
         if dis: k["title"] += " (another equation gives a different answer: check the inputs)"

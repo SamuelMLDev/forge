@@ -20,6 +20,9 @@ POST_GE = re.compile(r"^\s*(?:or (?:more|higher|better|greater|above)|min(?:imum
 REQ = re.compile(r"\b(shall|must|should|required to|requires?|need(?:s|ed)? to|not exceed|no more than|at least|at most|limited to|no \w+er than|maximum|minimum)\b", re.I)
 
 
+IDENT = re.compile(r"(?:\b(?:EN|ISO|BS|ASTM|AISI|SAE|ASME|DIN|IEC|clause|section|table|figure|drawing|item|part|no\.?|number|rev(?:ision)?|addendum|grade|class|type|phase|page|note|AA|b|B|C|S|DN|IPE|HE[AB])[\s-]*|[A-Za-z]-?|[-/])$", re.I)
+
+
 @dataclass
 class Quantity:
     value: float            # SI, or the denominator for ratios
@@ -198,13 +201,16 @@ def match_sentence(s: str, model: DesignModel, pack: dict, shared=False):
 def read(model: DesignModel, docs: list[tuple[str, str]], pack: dict) -> dict:
     """docs: [(document name, text)]. Returns evidence and requirements, all with sources."""
     ev: list[Evidence] = []
-    reqs, enums, loose = [], {}, []
+    reqs, enums, loose, bare = [], {}, [], []
     for name, text in docs:
         doc_sup = bool(SUPERSEDE.search(name) or re.search(r"addend|revision|amend", name, re.I))
         for s in sentences(text):
             found, qs = match_sentence(s, model, pack)
             taken = {q.start for q, *_ in found}
+            taken |= {q.start for q in qs for r in qs if r is not q and r.start < q.start < r.end}                      # the 25 % in "800 N ± 25 %"
+            taken |= {q.start for q in qs if re.match(r"[\s-]*(?:phase|ph\b|Al\b)", s[q.start + len(q.raw.strip()):]) or re.search(r"(?:Al-|Ti-)$", s[:q.start])}
             loose += [dict(value=q.value, dim=q.dim, raw=q.raw.strip(), doc=name, sentence=s) for q in qs if q.start not in taken and not q.unitless and q.dim != "1"]
+            bare += [dict(value=q.value, dim='1', raw=q.raw.strip(), doc=name, sentence=s) for q in qs if q.start not in taken and q.dim == '1' and q.kind == 'value' and not IDENT.search(s[max(0, q.start - 14):q.start])]
             sup = doc_sup or bool(SUPERSEDE.search(s))
             bound = False
             for q, role, it, d, al in found:
@@ -219,6 +225,7 @@ def read(model: DesignModel, docs: list[tuple[str, str]], pack: dict) -> dict:
                     if q.kind != "ratio" and not re.search(r"\b(fos|factor|limit|criteri|target|allow|permiss|require|shall|must|ratio|efficien)\w*", s, re.I):
                         continue                                       # a statement, not a limit
                     op = it.sense
+                if role == "out" and op != it.sense and it.name not in TWO_WAY: op = it.sense
                 ev.append(Evidence(it.name, role, q.value, q.raw.strip(), name, s, op, q.kind == "ratio", q.hi, sup, round(d, 1)))
                 bound = True
             for p in model.params:
@@ -246,8 +253,11 @@ def read(model: DesignModel, docs: list[tuple[str, str]], pack: dict) -> dict:
                 bound = True
             if REQ.search(s):
                 reqs.append({"text": s, "doc": name, "bound": bound})
-    return {"evidence": [asdict(e) for e in ev], "enums": enums, "requirements": reqs, "loose": loose}
+    return {"evidence": [asdict(e) for e in ev], "enums": enums, "requirements": reqs, "loose": loose, "bare": bare}
 
+
+TWO_WAY = {"velocity", "flow_velocity", "depth", "flow_depth", "froude", "diameter", "wall", "bore", "slenderness", "steel_ratio_min", "bar_gap", "head", "top_width", "volume", "csa", "drop_volts"} - {"drop_volts"}
+MATERIAL_WORDS = r"^\S+[\s-]*(?:steel|stainless|alumini?um|alloy|T6|plate|bars? of steel)|^(?:304|316|1045|4140|6061|6082|7075)\b"
 
 NEEDS_ANY = {"beam": ("dead", "live", "w", "P"), "timber_beam": ("dead", "live", "w", "P"), "truss": ("dead", "live", "w", "Pn"), "shaft": ("P", "T", "M", "F"), "cable": ("P", "I"), "rc_beam": ("MEd", "L")}
 
@@ -358,7 +368,7 @@ def resolve(model: DesignModel, docs, raw: dict) -> dict:
     for c in [c for c in cons if c.get("supersedes")]:
         cons = [d for d in cons if d is c or d.get("supersedes") or (d["out"], d["op"]) != (c["out"], c["op"])]
     return dict(params=params, sources=src, conflicts=conflicts, assumptions=assumptions, missing=missing, ranges=ranges, fixed=fixed,
-                constraints=cons, material=mat, unused=[q for q in raw.get("loose", []) if not any(g["raw"] == q["raw"] and g["sentence"] == q["sentence"] for g in guessed)],
+                constraints=cons, material=mat, unused=[q for q in raw.get("loose", []) if not any(g["raw"] == q["raw"] and g["sentence"] == q["sentence"] for g in guessed)] + [q for q in raw.get("bare", []) if not re.search(MATERIAL_WORDS, q["raw"] + " " + q["sentence"][q["sentence"].find(q["raw"]):][:30], re.I)],
                 unbound=[r for r in raw["requirements"] if not r["bound"]], requirements=raw["requirements"])
 
 

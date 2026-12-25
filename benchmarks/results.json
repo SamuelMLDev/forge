@@ -3,9 +3,9 @@
  "tasks": 56,
  "solved": 56,
  "infeasible_reported": 0,
- "median_seconds": 0.9,
- "max_seconds": 23.5,
- "peak_mb": 965,
+ "median_seconds": 0.7,
+ "max_seconds": 17.5,
+ "peak_mb": 963,
  "rows": [
   {
    "task": 0,
@@ -14,7 +14,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 2.5,
+   "seconds": 1.6,
    "peak_mb": 256
   },
   {
@@ -24,7 +24,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 9.7,
+   "seconds": 7.1,
    "peak_mb": 761
   },
   {
@@ -34,7 +34,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "peak_mb": 285
   },
   {
@@ -44,7 +44,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.7,
+   "seconds": 0.5,
    "peak_mb": 285
   },
   {
@@ -54,7 +54,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 2.1,
+   "seconds": 1.4,
    "peak_mb": 294
   },
   {
@@ -64,7 +64,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 17.9,
+   "seconds": 15.0,
    "peak_mb": 900
   },
   {
@@ -84,7 +84,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 5.1,
+   "seconds": 4.5,
    "peak_mb": 782
   },
   {
@@ -94,7 +94,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.5,
+   "seconds": 0.3,
    "peak_mb": 295
   },
   {
@@ -104,7 +104,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.5,
+   "seconds": 0.3,
    "peak_mb": 295
   },
   {
@@ -114,7 +114,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "peak_mb": 296
   },
   {
@@ -124,7 +124,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.1132075471698113,
-   "seconds": 5.3,
+   "seconds": 4.2,
    "peak_mb": 783
   },
   {
@@ -134,7 +134,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "peak_mb": 307
   },
   {
@@ -144,8 +144,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 5.2,
-   "peak_mb": 799
+   "seconds": 4.1,
+   "peak_mb": 798
   },
   {
    "task": 14,
@@ -154,8 +154,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 1.7,
-   "peak_mb": 314
+   "seconds": 0.9,
+   "peak_mb": 313
   },
   {
    "task": 15,
@@ -164,7 +164,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 12.4,
+   "seconds": 7.7,
    "peak_mb": 805
   },
   {
@@ -174,8 +174,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.5,
-   "peak_mb": 319
+   "seconds": 0.3,
+   "peak_mb": 318
   },
   {
    "task": 17,
@@ -184,8 +184,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.5,
-   "peak_mb": 319
+   "seconds": 0.4,
+   "peak_mb": 318
   },
   {
    "task": 18,
@@ -194,8 +194,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 2.0,
-   "peak_mb": 324
+   "seconds": 1.5,
+   "peak_mb": 322
   },
   {
    "task": 19,
@@ -204,8 +204,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 21.6,
-   "peak_mb": 943
+   "seconds": 17.5,
+   "peak_mb": 940
   },
   {
    "task": 20,
@@ -214,7 +214,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.05062499999999992,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "peak_mb": 335
   },
   {
@@ -224,8 +224,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 6.1,
-   "peak_mb": 823
+   "seconds": 4.1,
+   "peak_mb": 822
   },
   {
    "task": 22,
@@ -234,8 +234,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.2966417910447763,
-   "seconds": 0.5,
-   "peak_mb": 336
+   "seconds": 0.3,
+   "peak_mb": 335
   },
   {
    "task": 23,
@@ -244,8 +244,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.4,
-   "peak_mb": 336
+   "seconds": 0.3,
+   "peak_mb": 335
   },
   {
    "task": 24,
@@ -254,8 +254,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.6,
-   "peak_mb": 336
+   "seconds": 0.3,
+   "peak_mb": 335
   },
   {
    "task": 25,
@@ -264,8 +264,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.11111111111111116,
-   "seconds": 5.3,
-   "peak_mb": 823
+   "seconds": 4.1,
+   "peak_mb": 822
   },
   {
    "task": 26,
@@ -274,8 +274,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.5,
-   "peak_mb": 336
+   "seconds": 0.3,
+   "peak_mb": 335
   },
   {
    "task": 27,
@@ -284,7 +284,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 4.9,
+   "seconds": 4.2,
    "peak_mb": 822
   },
   {
@@ -294,8 +294,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 1.1,
-   "peak_mb": 336
+   "seconds": 0.9,
+   "peak_mb": 335
   },
   {
    "task": 29,
@@ -304,8 +304,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 9.5,
-   "peak_mb": 823
+   "seconds": 8.1,
+   "peak_mb": 821
   },
   {
    "task": 30,
@@ -314,7 +314,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "peak_mb": 336
   },
   {
@@ -344,8 +344,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 15.4,
-   "peak_mb": 898
+   "seconds": 12.6,
+   "peak_mb": 897
   },
   {
    "task": 34,
@@ -354,8 +354,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.07015457788347201,
-   "seconds": 0.4,
-   "peak_mb": 338
+   "seconds": 0.3,
+   "peak_mb": 337
   },
   {
    "task": 35,
@@ -364,8 +364,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 5.5,
-   "peak_mb": 825
+   "seconds": 3.8,
+   "peak_mb": 823
   },
   {
    "task": 36,
@@ -375,7 +375,7 @@
    "problems": [],
    "above_optimum": 0.0,
    "seconds": 0.3,
-   "peak_mb": 338
+   "peak_mb": 337
   },
   {
    "task": 37,
@@ -384,8 +384,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.4,
-   "peak_mb": 338
+   "seconds": 0.3,
+   "peak_mb": 337
   },
   {
    "task": 38,
@@ -404,8 +404,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.11111111111111116,
-   "seconds": 5.9,
-   "peak_mb": 825
+   "seconds": 5.0,
+   "peak_mb": 801
   },
   {
    "task": 40,
@@ -424,8 +424,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 5.1,
-   "peak_mb": 824
+   "seconds": 3.9,
+   "peak_mb": 818
   },
   {
    "task": 42,
@@ -434,8 +434,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 1.2,
-   "peak_mb": 339
+   "seconds": 0.9,
+   "peak_mb": 338
   },
   {
    "task": 43,
@@ -444,8 +444,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 10.3,
-   "peak_mb": 827
+   "seconds": 7.5,
+   "peak_mb": 825
   },
   {
    "task": 44,
@@ -454,7 +454,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.5,
+   "seconds": 0.3,
    "peak_mb": 340
   },
   {
@@ -464,7 +464,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0003997444009704587,
-   "seconds": 0.6,
+   "seconds": 0.4,
    "peak_mb": 340
   },
   {
@@ -474,7 +474,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 1.3,
+   "seconds": 1.4,
    "peak_mb": 340
   },
   {
@@ -484,8 +484,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 23.5,
-   "peak_mb": 965
+   "seconds": 17.2,
+   "peak_mb": 963
   },
   {
    "task": 48,
@@ -504,8 +504,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 4.9,
-   "peak_mb": 828
+   "seconds": 3.9,
+   "peak_mb": 826
   },
   {
    "task": 50,
@@ -544,7 +544,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.10714285714285743,
-   "seconds": 4.9,
+   "seconds": 4.1,
    "peak_mb": 827
   },
   {
@@ -554,7 +554,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "peak_mb": 340
   },
   {
@@ -564,8 +564,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 4.4,
-   "peak_mb": 828
+   "seconds": 4.6,
+   "peak_mb": 825
   }
  ]
 }

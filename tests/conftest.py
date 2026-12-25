@@ -23,8 +23,8 @@ def model_server():
     replies, seen = [], []
     class H(BaseHTTPRequestHandler):
         def do_POST(self):
-            seen.append(json.loads(self.rfile.read(int(self.headers["content-length"]))))
-            r = replies.pop(0) if replies else "{}"
+            q = json.loads(self.rfile.read(int(self.headers["content-length"]))); seen.append(q)
+            r = replies[0](q["messages"][1]["content"]) if replies and callable(replies[0]) else replies.pop(0) if replies else "{}"
             b = json.dumps(dict(choices=[dict(message=dict(content=r if isinstance(r, str) else json.dumps(r)))], usage=dict(prompt_tokens=10, completion_tokens=5))).encode()
             self.send_response(200); self.send_header("content-length", str(len(b))); self.end_headers(); self.wfile.write(b)
         def log_message(self, *a): pass
