@@ -10,6 +10,10 @@ FEATURES = {
     "guard": "reopens every deliverable and checks that it exists and opens",
     "reviewer": "fresh-eyes review, only when something is in doubt",
     "vision": "zoomed views of drawings",
+    "conflicts": "code compares tables with the same columns across files and lists the cells that differ",
+    "margins": "warns once when a hard rule passes with almost no margin or fails under its other reading",
+    "improve": "one more optimisation round when a proven bound shows a gap, or no bound backs the objective",
+    "reread": "read_drawing tool: two independent readings of a drawing region, compared before use",
     "loops": "breaks repeated identical actions",
 }
 OFF = {x.strip() for x in os.environ.get("FORGE_OFF", "").split(",") if x.strip()}

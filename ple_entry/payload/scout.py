@@ -1,7 +1,8 @@
 """Runs in the task container with the standard library only. Lists input files and flags likely duplicates and outdated revisions.
 scout.py DIR...            inventory
 scout.py --guard PATH      checks that a deliverable exists, is not empty and opens"""
-import collections, hashlib, json, os, re, sys, zipfile
+import collections, csv, hashlib, json, os, re, sys, zipfile
+import xml.etree.ElementTree as ET
 
 SKIP = {".git", "node_modules", "__pycache__", ".cache", ".apps_data", "site-packages"}
 
@@ -53,10 +54,46 @@ def inventory(dirs, cap=250):
     return "\n".join(out)
 
 
+def table(p):
+    """Rows of a CSV or of the first sheet of a workbook, as text."""
+    if p.lower().endswith((".csv", ".tsv")):
+        t = open(p, encoding="utf-8-sig", errors="replace").read(2_000_000).splitlines(); t = [l for l in t if l.strip() and not l.startswith("#")]
+        return [[c.strip() for c in r] for r in csv.reader(t, delimiter="\t" if p.lower().endswith("tsv") else ",")]
+    z = zipfile.ZipFile(p); tag = lambda e: e.tag.rsplit("}", 1)[-1]; text = lambda e: "".join(x.text or "" for x in e.iter() if tag(x) == "t")
+    ss = [text(e) for e in ET.fromstring(z.read("xl/sharedStrings.xml"))] if "xl/sharedStrings.xml" in z.namelist() else []; rows = []
+    for r in (e for e in ET.fromstring(z.read(min(n for n in z.namelist() if n.startswith("xl/worksheets/sheet")))).iter() if tag(e) == "row"):
+        o = []
+        for c in r:
+            v = next((x.text for x in c if tag(x) == "v"), None); o.append(ss[int(v)] if c.get("t") == "s" and v else text(c) if c.get("t") == "inlineStr" else v or "")
+        rows.append(o)
+    return rows
+
+
+def conflicts(dirs):
+    """Tables with the same header and row names but different values: one of them is outdated or wrong."""
+    heads, out = collections.defaultdict(list), []
+    for d in dirs:
+        for r, ds, fs in os.walk(d):
+            ds[:] = [x for x in ds if x not in SKIP and not x.startswith(".")]
+            for f in fs:
+                p = os.path.join(r, f)
+                if f.lower().endswith((".csv", ".tsv", ".xlsx")) and 0 < os.path.getsize(p) < 5_000_000:
+                    try: t = table(p); h = next((i for i, x in enumerate(t[:15]) if len(x) > 1 and len(set(x)) == len(x) and all(x)), None)
+                    except Exception: continue
+                    if h is not None: heads[tuple(c.lower() for c in t[h])].append((p, {x[0]: x for x in t[h+1:] if x and x[0]}))
+    for h, v in heads.items():
+        for i, (p, a) in enumerate(v[:8]):
+            for q, b in v[i+1:8]:
+                if os.path.realpath(p) == os.path.realpath(q): continue
+                both = [k for k in a if k in b]; diff = [f"{k}/{h[j]}: {x} or {y}" for k in both for j, (x, y) in enumerate(zip(a[k], b[k])) if j < len(h) and x != y]
+                if diff and len(both) * 2 >= min(len(a), len(b)): out.append(f"  {p} | {q}: {len(diff)} values differ, e.g. " + "; ".join(diff[:4]))
+    return "\nThe same table with different values (decide which file governs):\n" + "\n".join(out[:12]) if out else ""
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--guard"]:
         m = guard(sys.argv[2]); print(m or "ok"); sys.exit(bool(m))
-    ds = []
+    ds, extra = [], "--conflicts" in sys.argv
     for d in sys.argv[1:]:
         if os.path.isdir(d) and os.path.realpath(d) != "/" and not any(os.path.realpath(d).startswith(os.path.realpath(x) + "/") or os.path.realpath(d) == os.path.realpath(x) for x in ds): ds.append(d)
-    print(inventory(ds))
+    print(inventory(ds) + (conflicts(ds) if extra else ""))

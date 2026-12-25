@@ -83,3 +83,17 @@ def test_search_and_route():
     dense = [tuple(a + (b - a) * t / 50 for a, b in zip(u, v)) for u, v in zip(p["points"], p["points"][1:]) for t in range(51)]
     assert all(any(q[i] <= box[i] - .5 + 1e-6 or q[i] >= box[i+3] + .5 - 1e-6 for i in range(3)) for q in dense)
     assert route((0, 0, 0), (2, 0, 0), [(.9, -9, -9, 1.1, 9, 9)], 0, 1, (0, -1, -1), (2, 1, 1)) is None                       # a thin wall between grid points still blocks
+
+
+def test_conflicting_tables_are_listed(tmp_path):
+    import subprocess, sys
+    from pathlib import Path
+    (tmp_path / "a.csv").write_text("# issue 1\nbeam,load\nB1,3\nB2,4\n"); (tmp_path / "b.csv").write_text("beam,load\nB1,3\nB2,5\n"); (tmp_path / "c.csv").write_text("pipe,size\nP1,3\n")
+    o = subprocess.run([sys.executable, str(Path(__file__).resolve().parents[1] / "payload/scout.py"), str(tmp_path), "--conflicts"], capture_output=True, text=True).stdout
+    assert "1 values differ" in o and "B2/load: 4 or 5" in o and "c.csv |" not in o
+
+
+def test_within_reports_a_tight_margin():
+    import pekit
+    pekit._T.clear(); assert pekit.within(8.0, hi=8.0)[0] and not pekit.within(8.1, hi=8.0)[0] and pekit.within(5, lo=4)[0]
+    assert pekit._T["now"][0] == 0 and pekit._T["now"][2] == .25

@@ -1,7 +1,8 @@
 """Tools the model can use. Each acts inside the task container."""
-import asyncio, base64, io, json
+import asyncio, base64, io, json, re
 import taskbridge
 from . import config as C
+from .llm import first_json
 
 CLIP = 20000
 
@@ -14,6 +15,7 @@ S, I = dict(type="string"), dict(type="integer")
 BASE = [_tool("bash", "Run a bash command in the task container.", ["command"], command=S, timeout_sec=dict(I, description="default 120, at most 600")),
         _tool("read_file", "Read a text file.", ["path"], path=S), _tool("write_file", "Create or overwrite a text file.", ["path", "content"], path=S, content=S)]
 VIEW = _tool("view", "Look at an image or PDF page. Give x0,y0,x1,y1 as percentages to zoom into part of a drawing.", ["path"], path=S, page=dict(I, description="PDF page, from 1"), x0=I, y0=I, x1=I, y1=I)
+READ = _tool("read_drawing", "Two independent readings of values from part of a drawing (percent box as in view). Says where they disagree.", ["path", "question"], path=S, question=S, page=I, x0=I, y0=I, x1=I, y1=I)
 MCP = [_tool("app_tools", "Search the project applications' tools (email, documents, CAD and so on) by keyword.", ["query"], query=S), _tool("app_call", "Call one application tool.", ["name", "arguments"], name=S, arguments=dict(type="object"))]
 
 
@@ -37,9 +39,9 @@ def render(data: bytes, a: dict, side=1600) -> bytes:
 
 
 class Toolbox:
-    def __init__(self, session):
-        self.s, self.apps, self.catalog = session, {}, None
-        self.specs = BASE + ([VIEW] if C.on("vision") else []) + (MCP if session.mcp_servers else [])
+    def __init__(self, session, model=None):
+        self.s, self.m, self.catalog = session, model, None
+        self.specs = BASE + ([VIEW] if C.on("vision") else []) + ([READ] if C.on("reread") else []) + (MCP if session.mcp_servers else [])
 
     async def _catalog(self):
         if self.catalog is None:
@@ -48,6 +50,16 @@ class Toolbox:
                 c = taskbridge.MCPClient(self.s, v["url"]); await c.initialize()
                 for t in await c.list_tools(): self.catalog[f"{v['name']}.{t['name']}"] = (c, t)
         return self.catalog
+
+    async def _twice(self, data, a):
+        """The second reading uses a different scale and a slightly wider crop, so both cannot repeat one blur."""
+        wide = {**a, **{k: max(0, (a.get(k) or 0) - 4) for k in ("x0", "y0")}, **{k: min(100, (a.get(k) or 100) + 4) for k in ("x1", "y1")}}
+        async def one(q, side):
+            png = await asyncio.to_thread(render, data, q, side); m = image_message(png); m["content"][0]["text"] = a["question"] + '\nAnswer only as JSON {"item": "value with unit"}. Use null for anything you cannot read clearly.'
+            r = await self.m.call([m], effort=C.READ_EFFORT, reserve=C.RESERVE); d = first_json(r.message.content); return d if isinstance(d, dict) else {}
+        x, y = await asyncio.gather(one(a, 1600), one(wide, 2200)); norm = lambda v: re.sub(r"\s+", "", str(v)).lower()
+        same = {k: v for k, v in x.items() if v is not None and k in y and norm(v) == norm(y[k])}
+        return json.dumps(dict(agreed=same, disagree={k: [x.get(k), y.get(k)] for k in {**x, **y} if k not in same}))
 
     async def run(self, name, raw):
         """Returns (text, image bytes or None). Every failure becomes text the model can react to."""
@@ -62,6 +74,8 @@ class Toolbox:
             if name == "view":
                 png = await asyncio.to_thread(render, await self.s.read_file(a["path"]), a)
                 return "The image follows.", png
+            if name == "read_drawing":
+                data = await self.s.read_file(a["path"]); return await self._twice(data, a), None
             if name == "app_tools":
                 q = a["query"].lower().split(); c = await self._catalog()
                 hit = sorted(c, key=lambda k: -sum(w in (k + " " + (c[k][1].get("description") or "")).lower() for w in q))[:12]

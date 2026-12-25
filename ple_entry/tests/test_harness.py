@@ -161,3 +161,21 @@ def test_no_task_names_in_the_harness():
     names = [n.strip() for n in (Path(__file__).parent / "public_task_ids.txt").read_text().split()]
     text = "\n".join(p.read_text() for d in ("harness", "payload") for p in (ROOT / d).glob("*.py")) + (ROOT / "serve.py").read_text()
     assert names and not [n for n in names if n in text]
+
+
+def test_unproven_objective_gets_one_more_round_only(go, tmp_path):
+    out = f"{tmp_path}/output/a.json"; free = CHECK.replace('bound=5, proof="H1 caps x at 5"', 'bound=None')
+    d, _, _, m = go(f"Write x to {out}", script([[("write_file", dict(path=out, content='{"x": 4}')), ("write_file", dict(path="/tmp/pe/check.py", content=free.format(out=out, breaker=BR)))], "first", "second"]))
+    assert d["final_message"] == "second" and sum("no proven bound" in str(q["messages"][-1]["content"]) for q in m.seen) == 1
+
+
+def test_read_drawing_keeps_only_values_read_twice(go, tmp_path):
+    from PIL import Image
+    Image.new("RGB", (400, 300), "white").save(tmp_path / "d.png"); n = [0]
+    st = iter([[("read_drawing", dict(path=f"{tmp_path}/d.png", question="Read the widths."))], "ok"])
+    def reply(q, k):
+        if is_reading(q): return '{"items":[]}'
+        if isinstance(q["messages"][-1]["content"], list): n[0] += 1; return json.dumps(dict(a="3 m", b=f"{n[0]} m"))
+        return next(st, "ok")
+    _, _, _, m = go("Read the drawing.", reply)
+    assert any('"agreed": {"a": "3 m"}' in str(x.get("content")) for q in m.seen for x in q["messages"] if x["role"] == "tool")

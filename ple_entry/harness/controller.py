@@ -32,7 +32,8 @@ Reply PASS if you can prove no fault, otherwise a numbered list of proven faults
 
 class Run:
     def __init__(self, session):
-        self.s, self.m, self.t = session, Model(session), Toolbox(session)
+        self.s, self.m, self.t = session, Model(session), None
+        self.t = Toolbox(session, self.m)
         self.paths, self.best, self.facts, self.recent = [], None, {}, []
 
     async def sh(self, cmd, t=120):
@@ -84,7 +85,7 @@ class Run:
         if C.on("library") or C.on("twin") or C.on("scout"):
             for f in PAYLOAD.glob("*.py"): await self.s.write_file(f"{KIT}/{f.name}", f.read_bytes())
         if C.on("scout"):
-            code, out = await self.sh(f"python3 {KIT}/scout.py {shlex.quote(self.s.workdir)} /filesystem /app 2>/dev/null")
+            code, out = await self.sh(f"python3 {KIT}/scout.py {shlex.quote(self.s.workdir)} /filesystem /app{" --conflicts" if C.on("conflicts") else ""} 2>/dev/null")
             if code == 0 and out.strip(): note.append("## Files found (by code)\n" + out[:9000])
         return note
 
@@ -119,6 +120,17 @@ class Run:
         if code == 0: self.s.final_message = self.best["message"] or self.s.final_message
         await self.s.log(f"restored the best passing files: {code == 0}")
 
+    def tips(self, res):
+        """Said once, only about things code can see: tight limits, the other reading of a rule, and room left in the objective."""
+        t = []
+        if C.on("margins"):
+            if res.get("tight"): t.append(f"{', '.join(res['tight'])}: passes with almost no margin. A marker's rounding could fail it; leave a small margin if it costs little.")
+            t += [f"rule {r['id']} fails under its other reading ({r['note']}). Satisfy both readings if that is affordable, otherwise state why yours governs." for r in res["rules"] if r["kind"] == "alt" and not r["ok"]]
+        if C.on("improve") and res.get("objective") is not None:
+            if res.get("gap") is not None and res["gap"] > .02: t.append(f"the proven bound leaves a gap of {res['gap']:.1%}. Search further (other starting points, exact enumeration), or prove a tighter bound.")
+            elif not res.get("bounded"): t.append("the objective has no proven bound. Enumerate exactly if the choices are finite, otherwise search again from several different starts, and keep the better design.")
+        return t
+
     def in_doubt(self, bad, res):
         """Worth a second pair of eyes: checks failed earlier, nothing executable backs the result, or a key value has a single source."""
         return self.facts.get("failed_before", False) or res is None or bool(res.get("single_source"))
@@ -134,11 +146,16 @@ class Run:
         ms = [dict(role="system", content=SYSTEM.format(workdir=self.s.workdir, kit=KITNOTE if C.on("twin") or C.on("library") else "")), dict(role="user", content="\n\n".join([brief, *notes]))]
         total = self.s.time_left() or 21600
         await self.talk(ms, self.t.specs, max(C.RESERVE, total * .2), final=True)
-        reviewed = False
+        reviewed = nudged = False
         for i in range(C.FIX_ROUNDS + 1):
             bad, res = await self.verdict()
             await self.s.log("LAB" + json.dumps(dict(round=i, problems=len(bad), predicted=res and res["predicted"], objective=res and res["objective"], blind=res and len(res["blind"]))))
             self.facts["failed_before"] = self.facts.get("failed_before", False) or bool(bad)
+            if not bad and not nudged and res and not self.late(total * .15):
+                nudged = True; tips = self.tips(res)
+                if tips:
+                    await self.save_best(res); bad = tips
+            elif not bad: nudged = True
             if not bad:
                 await self.save_best(res)
                 if not (C.on("reviewer") and not reviewed and self.in_doubt(bad, res) and not self.late(total * .1)): break
@@ -147,7 +164,7 @@ class Run:
                 if not v.strip() or v.strip().strip("*. ").upper().startswith("PASS"): break
                 bad = ["An independent reviewer reports these proven faults. Verify each, then fix the real ones:\n" + v]
             if i == C.FIX_ROUNDS or self.late(C.RESERVE + 60): break
-            ms.append(dict(role="user", content="Checks after you finished found problems:\n- " + "\n- ".join(bad[:12]) + "\nFix the deliverables, or the checker if the checker is what is wrong. Then reply with the updated summary."))
+            ms.append(dict(role="user", content="Checks after you finished found these points:\n- " + "\n- ".join(bad[:12]) + "\nFix the deliverables, or the checker if the checker is what is wrong. Then reply with the updated summary."))
             await self.talk(ms, self.t.specs, C.RESERVE, final=True)
         if self.best is not None and (await self.verdict())[0]: await self.restore()
 

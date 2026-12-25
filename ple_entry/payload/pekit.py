@@ -17,11 +17,13 @@ A checker reads the finished deliverables from disk and tests them:
     @objective(minimise=True, bound=100.0, proof="sum of the cheapest option per item", naive=180.0)
     def cost(d): return d["cost"]
     single_source("concrete strength")                             # a key value you could confirm in only one place
-Kinds: hard (safety, feasibility), soft (other constraints), likely (a point an expert marker would look for).
+Kinds: hard (safety, feasibility), soft (other constraints), likely (a point an expert marker would look for),
+alt (a hard rule under its other reasonable reading: reported, not enforced).
+In a rule, `return within(value, hi=8.0)` (or lo=) also reports how close the design is to the limit.
 """
 import copy, heapq, itertools, json, math, os, random, sys, traceback
 
-_R, _B, _O, _L, _S = {}, {}, [], [], []
+_R, _B, _O, _L, _S, _T = {}, {}, [], [], [], {}
 
 
 def load(f): _L[:] = [f]; return f
@@ -29,9 +31,15 @@ def single_source(name): _S.append(name)
 
 
 def rule(id, kind, text):
-    assert kind in ("hard", "soft", "likely"), "kind is hard, soft or likely"
+    assert kind in ("hard", "soft", "likely", "alt"), "kind is hard, soft, likely or alt"
     def d(f): _R[id] = (kind, text, f); return f
     return d
+
+
+def within(value, lo=None, hi=None):
+    """Limit test for a rule. Returns (passes, note) and records the relative margin."""
+    m = min(1e9 if lo is None else (value - lo) / (abs(lo) or 1), 1e9 if hi is None else (hi - value) / (abs(hi) or 1)); _T.setdefault("now", []).append(m)
+    return m >= 0, f"{value:.6g} against {'' if lo is None else f'min {lo:.6g} '}{'' if hi is None else f'max {hi:.6g}'}".strip()
 
 
 def breaker(id):
@@ -49,17 +57,20 @@ def run_check():
     d = _L[0](); out, blind = [], []
     def test(f, x):
         r = f(x); return (bool(r[0]), str(r[1])) if isinstance(r, tuple) else (bool(r), "")
+    tight = []
     for id, (kind, text, f) in _R.items():
+        _T.clear()
         try: ok, note = test(f, copy.deepcopy(d))
         except Exception as e: ok, note = False, f"{type(e).__name__}: {e}"                    # noqa: BLE001
         out.append(dict(id=id, kind=kind, text=text, ok=ok, note=f"{text}: {note}"[:400]))
         if kind == "hard":
+            if ok and _T.get("now") and min(_T["now"]) < 1e-4: tight.append(id)
             if id not in _B: blind.append(f"{id} (no broken design was given)"); continue
             x = copy.deepcopy(d)
             try: y = _B[id](x); x = y if y is not None else x; bad = test(f, x)[0]
             except Exception: bad = False                                                      # noqa: BLE001 - a rule that raises on a broken design has rejected it
             if bad: blind.append(id)
-    cons = [r for r in out if r["kind"] != "likely"]; G = all(r["ok"] for r in out if r["kind"] == "hard")
+    cons = [r for r in out if r["kind"] not in ("likely", "alt")]; G = all(r["ok"] for r in out if r["kind"] == "hard")
     p = sum(r["ok"] for r in cons) / len(cons) if cons else 1.0
     value = quality = gap = None
     if _O:
@@ -72,7 +83,7 @@ def run_check():
     like = [r["ok"] for r in out if r["kind"] == "likely"]
     pred = .4 * p + .6 * G * o if o is not None else (sum(like) / len(like) if like and not cons else None)
     better = None if value is None else (-value if _O[0][1] else value)
-    return dict(rules=out, blind=blind, hard_ok=G, constraints=round(p, 4), value=value, gap=gap, objective=better, predicted=None if pred is None else round(pred, 4), single_source=_S)
+    return dict(rules=out, blind=blind, hard_ok=G, constraints=round(p, 4), value=value, gap=gap, objective=better, predicted=None if pred is None else round(pred, 4), single_source=_S, tight=tight, bounded=quality is not None)
 
 
 # ------------------------------------------------------------------ units and tables
