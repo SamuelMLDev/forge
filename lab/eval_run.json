@@ -1,2 +1,2 @@
-[{"task": "data-center-site-model", "variant": "ours", "model": "groq-120b", "minutes": 90},
- {"task": "data-center-site-model", "variant": "ours", "model": "groq-qwen", "minutes": 90}]
+[{"task": "data-center-site-model", "variant": "ours", "model": "groq-120b", "minutes": 120, "rep": 2},
+ {"task": "data-center-site-model", "variant": "template", "model": "groq-120b", "minutes": 120, "rep": 2}]
