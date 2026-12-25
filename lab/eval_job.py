@@ -38,6 +38,20 @@ st = json.loads(stats.read_text()); r = {}
 try: r = json.loads((W / "out/results.json").read_text())["tasks"][0]
 except (OSError, ValueError, KeyError, IndexError): pass
 rec = dict(task=task, variant=variant, model=model, off=off, minutes=float(minutes), commit=os.environ.get("GITHUB_SHA", "")[:9], score=r.get("score"), reward=r.get("reward"), measured=r.get("measured"), kind=r.get("kind"), run_seconds=round(time.time() - t0), agent_seconds=r.get("seconds"), rc=rc, tokens=r.get("tokens"), gateway={k: round(v) if isinstance(v, float) else v for k, v in st.items()})
+rec["timed_out"] = bool(r.get("seconds") and r["seconds"] > limit - 90)
+art = next((x for x in (W / "out/artifacts" / task, entry / "artifacts" / task) if x.exists()), None); rec["files_left"] = sum(p.is_file() for p in (art / "files").rglob("*")) if art and (art / "files").exists() else 0
+# counts of passed and failed checks in the scorer's own output; no names, because they could describe the task
+def leaves(x):
+    if isinstance(x, bool): yield x
+    elif isinstance(x, dict):
+        for v in x.values(): yield from leaves(v)
+    elif isinstance(x, list):
+        for v in x: yield from leaves(v)
+for p in (W / "out").rglob("*.json"):
+    if "verifier" in p.parts:
+        try: b = list(leaves(json.loads(p.read_text())))
+        except (OSError, ValueError): continue
+        if b: rec.setdefault("checks", []).append([sum(b), len(b)])
 # harness' own numbers-only progress lines, if any (feature effects, grader-twin prediction)
 txt = "\n".join(p.read_text(errors="replace") for p in (W / "out").rglob("*") if p.is_file() and p.suffix in (".log", ".txt", ".jsonl", ".json") and p.stat().st_size < 3e7) if (W / "out").exists() else ""
 rec["harness"] = [json.loads(x.replace('\\"', '"')) for x in dict.fromkeys(re.findall(r'LAB(\{(?:[^{}]|\{[^{}]*\})*\})', txt))][:12]
