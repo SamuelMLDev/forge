@@ -1,0 +1,14 @@
+name: lab output-path check (counts only)
+on: {push: {paths: [lab/brief_check.py, .github/workflows/lab-brief.yml, lab/brief_run.txt]}, workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q huggingface_hub pyyaml openai websockets && git clone -q https://github.com/google-research/ple /tmp/ple && git -C /tmp/ple checkout -q 40357c9
+      - env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
+        run: python lab/brief_check.py 2>/tmp/e.txt || { echo "::error::$(grep -oE '\w+Error' /tmp/e.txt | tail -1)"; exit 1; }
+      - if: always()
+        run: rm -rf /tmp/b

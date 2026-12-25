@@ -131,6 +131,11 @@ class Run:
             elif not res.get("bounded"): t.append("the objective has no proven bound. Enumerate exactly if the choices are finite, otherwise search again from several different starts, and keep the better design.")
         return t
 
+    def unchecked(self):
+        """Finishing without any executable check is the commonest way to be confidently wrong, so it is questioned once."""
+        if not C.on("twin"): return []
+        return ["you finished without /tmp/pe/check.py. If any requirement can be tested by a program (values, limits, geometry, formats, totals), write that checker now, one rule per requirement with a broken design for each, run `python3 /tmp/pe/pekit.py check`, and fix what it finds. Otherwise reopen every deliverable, compare it with the brief line by line, and correct what is missing or thin."]
+
     def in_doubt(self, bad, res):
         """Worth a second pair of eyes: checks failed earlier, nothing executable backs the result, or a key value has a single source."""
         return self.facts.get("failed_before", False) or res is None or bool(res.get("single_source"))
@@ -140,7 +145,7 @@ class Run:
         brief = self.s.instruction; notes = await self.setup()
         self.paths = deliverable_paths(brief)
         if C.on("double"):
-            try: t, self.facts = await requirements(self.m, brief); notes.append("## Requirements\n" + t)
+            try: t, self.facts = await requirements(self.m, brief); notes.append("## Requirements\n" + t); self.paths += [p for p in self.facts["files"] if p not in self.paths]
             except OutOfTime: raise
             except Exception as e: await self.s.log(f"requirement reading failed: {e}")            # noqa: BLE001
         ms = [dict(role="system", content=SYSTEM.format(workdir=self.s.workdir, kit=KITNOTE if C.on("twin") or C.on("library") else "")), dict(role="user", content="\n\n".join([brief, *notes]))]
@@ -151,8 +156,8 @@ class Run:
             bad, res = await self.verdict()
             await self.s.log("LAB" + json.dumps(dict(round=i, problems=len(bad), predicted=res and res["predicted"], objective=res and res["objective"], blind=res and len(res["blind"]))))
             self.facts["failed_before"] = self.facts.get("failed_before", False) or bool(bad)
-            if not bad and not nudged and res and not self.late(total * .15):
-                nudged = True; tips = self.tips(res)
+            if not bad and not nudged and not self.late(total * .15):
+                nudged = True; tips = self.tips(res) if res else self.unchecked()
                 if tips:
                     await self.save_best(res); bad = tips
             elif not bad: nudged = True

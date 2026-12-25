@@ -3,7 +3,7 @@ import asyncio, re
 from .llm import first_json
 from . import config as C
 
-ASK = ("List every requirement in this engineering brief as JSON: {\"items\":[{\"id\":\"R1\",\"kind\":\"hard|constraint|objective|deliverable|content\",\"text\":\"one requirement\",\"quote\":\"exact words from the brief\"}]}. "
+ASK = ("List every requirement in this engineering brief as JSON: {\"items\":[{\"id\":\"R1\",\"kind\":\"hard|constraint|objective|deliverable|content\",\"text\":\"one requirement\",\"quote\":\"exact words from the brief\"}],\"files\":[\"full path of each file to deliver\"]}. "
        "Include file names and formats, limits, units, codes, assumptions to state, and anything an expert marker would look for. {angle}")
 ANGLES = ("Work from the first line to the last.", "Work from the outputs back to what each one must satisfy, and look for requirements hidden in side remarks.")
 STOP = set("the a an of to in and or for with be is are must shall should each every all any by on at as from that this it its".split())
@@ -31,12 +31,18 @@ def merge(a, b):
     return both, once + left
 
 
+def named(files, brief):
+    """Absolute output paths whose folder and file name both appear in the brief."""
+    ok = lambda p: isinstance(p, str) and re.fullmatch(r"(/[^/\s*<>{}]+)+\.\w{2,5}", p) and p.rsplit("/", 1)[1] in brief and p.rsplit("/", 1)[0] in brief
+    return [p for p in files if ok(p)] if isinstance(files, list) else []
+
+
 async def requirements(model, brief):
     async def one(angle):
         m = [dict(role="system", content="You read engineering briefs precisely."), dict(role="user", content=ASK.replace("{angle}", angle) + "\n\n" + brief)]
-        r = await model.call(m, effort=C.READ_EFFORT, reserve=C.RESERVE); d = first_json(r.message.content)
-        return clean(d.get("items") if isinstance(d, dict) else d, brief)
-    a, b = await asyncio.gather(*[one(x) for x in ANGLES])
+        r = await model.call(m, effort=C.READ_EFFORT, reserve=C.RESERVE); d = first_json(r.message.content); d = d if isinstance(d, dict) else dict(items=d)
+        return clean(d.get("items"), brief), named(d.get("files"), brief)
+    (a, f), (b, g) = await asyncio.gather(*[one(x) for x in ANGLES])
     both, once = merge(a, b)
     line = lambda i: f"- [{i.get('kind', '?')}] {i['text']}"
-    return "Agreed by two readings of the brief:\n" + "\n".join(map(line, both)) + ("\nFound by only one reading; settle these from the brief and files:\n" + "\n".join(map(line, once)) if once else ""), dict(agreed=len(both), once=len(once))
+    return "Agreed by two readings of the brief:\n" + "\n".join(map(line, both)) + ("\nFound by only one reading; settle these from the brief and files:\n" + "\n".join(map(line, once)) if once else ""), dict(agreed=len(both), once=len(once), files=[p for p in f if p in g])
