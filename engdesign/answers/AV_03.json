@@ -1,0 +1,27 @@
+{
+ "id": "AV_03",
+ "images_not_shown": false,
+ "plain": {
+  "answer": null,
+  "info": {
+   "error": "ValueError: no JSON object was printed"
+  },
+  "seconds": 340,
+  "tokens": 3300
+ },
+ "forge": {
+  "answer": null,
+  "info": {
+   "route": "write a program, run it; fell back to a direct answer",
+   "attempts": [
+    "invalid syntax (<unknown>, line 1)",
+    "invalid syntax (<unknown>, line 1)",
+    "no JSON object was printed",
+    "no JSON object was printed"
+   ],
+   "shortened": false
+  },
+  "seconds": 937,
+  "tokens": 8744
+ }
+}

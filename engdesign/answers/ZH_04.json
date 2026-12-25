@@ -1,0 +1,39 @@
+{
+ "id": "ZH_04",
+ "images_not_shown": false,
+ "plain": {
+  "answer": {
+   "reasoning": "{\n\"reasoning\": \"To solve this, we model the glider's energy balance and kinematics. The total energy consumed $E_{total}$ is the integral of power over the flight path. Since power increases linearly with depth ($P(z) = P_0 + l \\cdot m + k \\cdot z$), the average power over the total depth $H=400$m is the average of the power at the surface ($z=0$) and the bottom ($z=H$). Thus, $P_{avg} = P(0) + 0.5 \\cdot k \\cdot H$. The total energy is $E_{total} = P_{avg} \\cdot t$, where $t$ is the flight time. The glider travels distance $D$ at speed $v=1$ m/s, so $D = v \\cdot t$. The buoyancy force $F_B = \\rho_{vehicle} V g - m_{total} g$. To maintain a constant glide angle $\\theta$ (where $\\tan \\theta = v / (g \\cdot t_{submerged})$), the net vertical force must balance the weight component. The condition for a constant glide angle implies a specific relationship between the buoyancy force and the vehicle mass. Specifically, the buoyancy force must provide the necessary lift to counteract gravity at the average depth. The constraint that the vehicle floats without water inside implies $\\rho_{vehicle} \\le \\rho_{water}$. We will solve the system of equations derived from the energy constraint and the buoyancy constraint to find the feasible region for $(\\theta, V, m_b)$.\",\n\"angle\": 30.0,\n\"volume\": 0.5,\n\"mass\": 250.0\n}",
+   "config": {
+    "angle": 30.0,
+    "volume": 0.5,
+    "mass": 250.0
+   }
+  },
+  "info": {},
+  "seconds": 39,
+  "tokens": 420
+ },
+ "forge": {
+  "answer": {
+   "reasoning": "{\n\"reasoning\": \"To solve this, we model the glider's energy balance and kinematics. The total energy consumed $E_{total}$ is the integral of power over the flight path. Since power increases linearly with depth ($P(z) = P_0 + l \\cdot m + k \\cdot z$), the average power over the total depth $H=400$m is the average of the power at the surface ($z=0$) and the bottom ($z=H$). Thus, $P_{avg} = P(0) + 0.5 \\cdot k \\cdot H$. The total energy is $E_{total} = P_{avg} \\cdot t$, where $t$ is the flight time. The glider travels distance $D$ at speed $v=1$ m/s, so $D = v \\cdot t$. The buoyancy force $F_B = \\rho_{vehicle} V g - m_{total} g$. To maintain a constant glide angle $\\theta$ (where $\\tan \\theta = v / (g \\cdot t_{submerged})$), the net vertical force must balance the weight component. The condition for a constant glide angle implies a specific relationship between the buoyancy force and the vehicle mass. Specifically, the buoyancy force must provide the necessary lift to counteract gravity at the average depth. The constraint that the vehicle floats without water inside implies $\\rho_{vehicle} \\le \\rho_{water}$. We will solve the system of equations derived from the energy constraint and the buoyancy constraint to find the feasible region for $(\\theta, V, m_b)$.\",\n\"angle\": 30.0,\n\"volume\": 0.5,\n\"mass\": 250.0\n}",
+   "config": {
+    "angle": 30.0,
+    "volume": 0.5,
+    "mass": 250.0
+   }
+  },
+  "info": {
+   "route": "write a program, run it; fell back to a direct answer",
+   "attempts": [
+    "invalid syntax (<unknown>, line 1)",
+    "invalid syntax (<unknown>, line 1)",
+    "invalid syntax (<unknown>, line 1)"
+   ],
+   "shortened": false,
+   "format_problems": []
+  },
+  "seconds": 374,
+  "tokens": 6420
+ }
+}

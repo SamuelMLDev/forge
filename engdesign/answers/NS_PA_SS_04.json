@@ -1,0 +1,30 @@
+{
+ "id": "NS_PA_SS_04",
+ "images_not_shown": false,
+ "plain": {
+  "answer": null,
+  "info": {
+   "error": "ValueError: no JSON object was printed"
+  },
+  "seconds": 307,
+  "tokens": 3300
+ },
+ "forge": {
+  "answer": {
+   "reasoning": "### Methodology\n\nTo solve this problem, we must implement a **Linear Feedback Shift Register (LFSR)** using a **Shift-And-Add** (or Shift-Add) architecture, which is the standard approach for hardware synthesis.\n\n#### 1. Core Logic Principles\n*   **State Representation**: The register holds $N$ bits ($DATA\\_WIDTH$). Let the state be $S = [s_{N-1} \\dots s_1 s_0]$, where $s_0$ is the LSB (rightmost) and $s_{N-1}$ is the MSB (leftmost).\n*   **Feedback Calculation**: The feedback bit $b$ is calculated as the XOR sum of the register bits corresponding to the '1's in the `tap` vector.\n    *   Formula: $b = \\bigoplus_{i \\in \\text{TapPositions}} s_i$\n*   **Shift Operation**:\n    *   The new state $S'$ is formed by shifting $S$ right by one position.\n    *   $S' = [b, s_{N-1}, s_{N-2}, \\dots, s_1]$\n    *   *Note*: Since the tap vector is typically defined for the *current* state, the feedback bit $b$ is computed from the current state, shifted into the MSB, and then the entire register shifts right.\n*   **Reset Behavior**:\n    *   When `resetn` is active (0), the register is loaded with `din`.\n    *   The feedback tap is initialized to 0 (or the specific polynomial bits) so that the first shift produces the correct initial state.\n\n#### 2. Key Equations\nLet $N = DATA\\_WIDTH$.\nLet $T$ be the tap vector (integer or vector of bits).\nLet $S$ be the current register state vector.\n\n**Step A: Calculate Feedback Bit**\n$$b = \\bigoplus_{i=0}^{N-1} (T \\gg i) \\land (S \\gg i)$$\n*(Where $\\gg$ denotes bitwise shift and $\\land$ is bitwise AND).*\n\n**Step B: Update State**\n$$S_{new} = (S \\gg 1) \\mid (b \\ll (N-1))$$\n*(Note: In SystemVerilog, `>>` on vectors shifts all bits to the right. To insert $b$ at the MSB, we shift $S$ right by 1, then OR it with $b$ shifted left by $N-1$).*\n\n**Step C: Reset Logic**\nWhen `resetn` is 0:\n$$S_{reset} = din$$\n$$b_{reset} = 0$$ (Initialize tap to 0 for the first shift)\n\n---\n\n### Synthesizable SystemVerilog\n\n```systemverilog\nmodule model #(\n    parameter DATA_WIDTH = 8\n) (\n    input  logic                  clk,      // clock signal\n    input  logic                  resetn,   // synchronous, active-low reset\n    input  logic [DATA_WIDTH-1:0] din,      // initial seed value written on reset\n    input  logic [DATA_WIDTH-1:0] tap,      // feedback",
+   "code": "module model #( \n    parameter DATA_WIDTH = 8 \n) (\n    input  logic                  clk,      // clock signal\n    input  logic                  resetn,   // synchronous, active-low reset\n    input  logic [DATA_WIDTH-1:0] din,      // initial seed value written on reset\n    input  logic [DATA_WIDTH-1:0] tap,      // feedback polynomial (tap positions)\n    output logic [DATA_WIDTH-1:0] dout      // current LFSR output\n);\n\n    // Internal register to hold the current state of the LFSR\n    localparam MAX_BITS = DATA_WIDTH;\n    localparam INITIAL_TAP = 0;\n    \n    wire [MAX_BITS-1:0] state;\n    wire [MAX_BITS-1:0] feedback;\n    \n    // Initialize state on reset\n    always @(posedge clk or negedge resetn) begin\n        if (!resetn) begin\n            state <= din;\n            feedback <= 0; // Initialize tap to 0 for the first shift\n        end else begin\n            state <= state; // No change on reset\n            feedback <= 0; // Tap remains 0 until next reset\n        end\n    end\n    \n    // Calculate feedback bit based on current state and tap\n    always @(posedge clk or negedge resetn) begin\n        if (!resetn) begin\n            feedback <= 0; // Reset tap to 0\n        end else begin\n            // Formula: b = XOR of bits corresponding to '1's in tap\n            // We iterate through the tap vector to find positions of '1's\n            // Since tap is a vector, we can iterate or use a loop\n            // For synthesis, a simple loop over the tap vector is efficient\n            feedback <= 0; // Reset\n            \n            // Iterate through the tap vector to compute XOR sum\n            // Note: In SystemVerilog, iterating over a vector requires a loop or a specific construct\n            // Here we use a loop for clarity and correctness\n            for (int i = 0; i < DATA_WIDTH; i = i + 1) begin\n                if (tap[i] == 1) begin\n                    feedback <= feedback ^ state[i];\n                end\n            end\n            \n            // Ensure feedback is within DATA_WIDTH bounds (though XOR sum of N bits is N bits)\n            if (feedback < 0) feedback = 0; // Safety for negative result if any (though unlikely with positive bits)\n            if (feedback > DATA_WIDTH - 1) feedback = DATA_WIDTH - 1;\n        end\n    end\n    \n    // Shift register right by one bit\n    // New state = (Old state >> 1) | (feedback << (DATA_WIDTH - 1))\n    always @(posedge clk or negedge resetn) begin\n        if (!resetn) begin\n            state <= din;\n            dout <= 0; // Reset output\n        end else begin\n            // Shift right\n            state <= state >> 1;\n            // Insert feedback at MSB\n            dout <= state | (feedback << (DATA_WIDTH - 1));\n        end\n    end\n    \n    // Output the current state\n    dout <= state;\n\nendmodule\n"
+  },
+  "info": {
+   "route": "write code, check syntax",
+   "attempts": [
+    "code: code:71: syntax error\ncode:71: error: Invalid module instantiation\n",
+    "code: code:70: syntax error\ncode:70: error: Invalid module instantiation\n",
+    "code: code:70: syntax error\ncode:70: error: Invalid module instantiation\n"
+   ],
+   "shortened": false,
+   "format_problems": []
+  },
+  "seconds": 291,
+  "tokens": 2901
+ }
+}

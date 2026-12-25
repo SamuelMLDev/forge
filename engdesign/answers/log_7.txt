@@ -1,0 +1,13 @@
+CY_03 plain answer 186 s {}
+CY_03 forge answer 529 s {"route": "write code, check syntax; fell back to a direct answer", "attempts": ["no JSON object was printed", "no JSON object was printed", "no JSON object was printed"], "shortened": false, "format_problems": []}
+LX_02 plain answer 58 s {}
+LX_02 forge answer 345 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)"], "shortened": false, "format_problems": []}
+RK_01 plain answer 43 s {}
+RK_01 forge answer 301 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)"], "shortened": false, "format_problems": []}
+XW_01 plain answer 81 s {}
+XW_01 forge answer 61 s {"route": "write code, check syntax", "attempts": ["compiles or was accepted"], "shortened": false, "format_problems": []}
+XZ_03 plain answer 91 s {}
+XZ_03 forge answer 281 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["the program stopped with:   File \"/tmp/tmpg_a5xb9h/program.py\", line 67, in astar\n    path.append(temp_node)\n    ~~~~~~~~~~~^^^^^^^^^^^\nMemoryError", "the program stopped wit
+Yuqi_01 plain answer 103 s {}
+Yuqi_01 forge answer 381 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["unterminated triple-quoted string literal (detected at line 119) (<unknown>, line 6)", "unterminated triple-quoted string literal (detected at line 119) (<unknown>, line 6)", "unt
+out_of_memory=false

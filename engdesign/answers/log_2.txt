@@ -1,0 +1,15 @@
+AB_03 plain answer 89 s {}
+AB_03 forge answer 63 s {"route": "write code, check syntax", "attempts": ["compiles or was accepted"], "shortened": false, "format_problems": []}
+JY_01 plain answer 49 s {}
+JY_01 forge answer 390 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["unterminated triple-quoted string literal (detected at line 130) (<unknown>, line 48)", "unterminated triple-quoted string literal (detected at line 125) (<unknown>, line 48)", "u
+NS_PA_SS_06 plain answer 76 s {}
+NS_PA_SS_06 forge answer 193 s {"route": "write code, check syntax", "attempts": ["no JSON object was printed", "compiles or was accepted"], "shortened": false, "format_problems": []}
+RS_02 plain answer 51 s {}
+RS_02 forge answer 388 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)"], "shortened": false, "format_problems": []}
+XY_03 plain answer 93 s {}
+XY_03 forge answer 414 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)"], "shortened": false, "format_problems": []}
+YX_01 plain NO ANSWER 0 s {"error": "LLMError: model call failed: HTTP Error 400: Bad Request"}
+YX_01 forge NO ANSWER 0 s {"error": "LLMError: model call failed: HTTP Error 400: Bad Request"}
+ZH_04 plain answer 39 s {}
+ZH_04 forge answer 374 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)"], "shortened": false, "format_problems": []}
+out_of_memory=false

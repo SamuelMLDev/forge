@@ -1,0 +1,7 @@
+AB_02 plain answer 150 s {}
+AB_02 forge answer 131 s {"route": "write code, check syntax", "attempts": ["compiles or was accepted"], "shortened": false, "format_problems": []}
+HJ_01 plain answer 73 s {}
+HJ_01 forge answer 170 s {"route": "write a program, run it", "attempts": ["ran and matched the format"], "shortened": false, "format_problems": []}
+NS_PA_SS_05 plain answer 93 s {}
+NS_PA_SS_05 forge answer 809 s {"route": "write code, check syntax; fell back to a direct answer", "attempts": ["no JSON object was printed", "no JSON object was printed", "no JSON object was printed"], "shortened": false, "format_problems": []}
+RS_01 plain answer 432 s {}

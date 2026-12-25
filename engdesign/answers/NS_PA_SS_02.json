@@ -1,0 +1,29 @@
+{
+ "id": "NS_PA_SS_02",
+ "images_not_shown": false,
+ "plain": {
+  "answer": {
+   "reasoning": "Here is the method to solve the Gray-code sequence generator problem.\n\n### 1. The Core Concept: Reflection\nThe standard way to generate Gray codes is by recursively reflecting the sequence of the $(n-1)$-bit Gray code.\n- If the $(n-1)$-bit Gray code sequence is $G_{n-1}$, the $n$-bit Gray code sequence $G_n$ is constructed by taking the prefix of $G_{n-1}$ and appending the bitwise NOT (inverse) of the remaining suffix.\n- Mathematically: $G_n = G_{n-1} \\text{ (prefix)} + \\text{NOT}(G_{n-1} \\text{ (suffix)})$.\n\n### 2. Key Equations and Steps\n\n**Step A: Base Case ($n=1$)**\nFor a 1-bit Gray code, the sequence is simply the binary values $0$ to $1$.\n- Sequence: $[0, 1]$\n- Note: The problem specifies the output starts at zero after reset.\n\n**Step B: Recursive Step ($n \\to n+1$)**\nGiven the $n$-bit Gray code sequence $G_n = [g_0, g_1, \\dots, g_{n-1}]$:\n1.  **Prefix**: Take the first $n$ bits of $G_n$ (which are $g_0, \\dots, g_{n-1}$).\n2.  **Suffix**: Take the last $n-1$ bits of $G_n$ (which are $g_1, \\dots, g_{n-1}$).\n3.  **Invert**: Invert the bits of the suffix to get $g_1', \\dots, g_{n-1}'$.\n4.  **Combine**: Concatenate the prefix and the inverted suffix.\n    $$G_{n+1} = [g_0, \\dots, g_{n-1}, g_1', \\dots, g_{n-1}']$$\n\n**Step C: Implementation Logic**\n- The module needs a register to hold the current Gray code value.\n- On the rising edge of `clk`, the register updates.\n- The update logic must be driven by the current state of the register and the clock edge.\n- Since the output is active-low reset, the logic inside the register must handle the transition from the reset state (all zeros) to the initial Gray code value.\n\n### 3. Proposed Verilog Implementation Strategy\n\nTo ensure the output starts at zero immediately upon reset and follows the Gray code sequence on the next clock cycle:\n\n1.  **Register**: Use a `reg` to store the current Gray code value.\n2.  **Reset Logic**: When `resetn` is low, force the register to `0`.\n3.  **Update Logic**:\n    - Calculate the next Gray code value based on the current value.\n    - If the current value is `0`, the next value is `1`.\n    - If the current value is `1`, the next value is `0`.\n    - *Correction*: The standard Gray code sequence is $0, 1, 3, 2, 6, 7, 5, 4,",
+   "code": "module model #(parameter DATA_WIDTH = 4) (\n  input clk,\n  input resetn,\n  output logic [DATA_WIDTH-1:0] out\n);\n  reg [DATA_WIDTH-1:0] gray_code;\n\n  always @(posedge clk or negedge resetn) begin\n    if (!resetn) begin\n      gray_code <= 0; // Force to zero on active-low reset\n    end else begin\n      gray_code <= gray_code + 1'b1; // Increment Gray code\n    end\n  end\n\n  assign out = gray_code;\nendmodule"
+  },
+  "info": {},
+  "seconds": 95,
+  "tokens": 841
+ },
+ "forge": {
+  "answer": {
+   "reasoning": "Here is the method to solve the Gray-code sequence generator problem.\n\n### 1. The Core Concept: Reflection\nThe standard way to generate Gray codes is by recursively reflecting the sequence of the $(n-1)$-bit Gray code.\n- If the $(n-1)$-bit Gray code sequence is $G_{n-1}$, the $n$-bit Gray code sequence $G_n$ is constructed by taking the prefix of $G_{n-1}$ and appending the bitwise NOT (inverse) of the remaining suffix.\n- Mathematically: $G_n = G_{n-1} \\text{ (prefix)} + \\text{NOT}(G_{n-1} \\text{ (suffix)})$.\n\n### 2. Key Equations and Steps\n\n**Step A: Base Case ($n=1$)**\nFor a 1-bit Gray code, the sequence is simply the binary values $0$ to $1$.\n- Sequence: $[0, 1]$\n- Note: The problem specifies the output starts at zero after reset.\n\n**Step B: Recursive Step ($n \\to n+1$)**\nGiven the $n$-bit Gray code sequence $G_n = [g_0, g_1, \\dots, g_{n-1}]$:\n1.  **Prefix**: Take the first $n$ bits of $G_n$ (which are $g_0, \\dots, g_{n-1}$).\n2.  **Suffix**: Take the last $n-1$ bits of $G_n$ (which are $g_1, \\dots, g_{n-1}$).\n3.  **Invert**: Invert the bits of the suffix to get $g_1', \\dots, g_{n-1}'$.\n4.  **Combine**: Concatenate the prefix and the inverted suffix.\n    $$G_{n+1} = [g_0, \\dots, g_{n-1}, g_1', \\dots, g_{n-1}']$$\n\n**Step C: Implementation Logic**\n- The module needs a register to hold the current Gray code value.\n- On the rising edge of `clk`, the register updates.\n- The update logic must be driven by the current state of the register and the clock edge.\n- Since the output is active-low reset, the logic inside the register must handle the transition from the reset state (all zeros) to the initial Gray code value.\n\n### 3. Proposed Verilog Implementation Strategy\n\nTo ensure the output starts at zero immediately upon reset and follows the Gray code sequence on the next clock cycle:\n\n1.  **Register**: Use a `reg` to store the current Gray code value.\n2.  **Reset Logic**: When `resetn` is low, force the register to `0`.\n3.  **Update Logic**:\n    - Calculate the next Gray code value based on the current value.\n    - If the current value is `0`, the next value is `1`.\n    - If the current value is `1`, the next value is `0`.\n    - *Correction*: The standard Gray code sequence is $0, 1, 3, 2, 6, 7, 5, 4,",
+   "code": "module model #(parameter DATA_WIDTH = 4) (\n  input clk,\n  input resetn,\n  output logic [DATA_WIDTH-1:0] out\n);\n  \n  reg [DATA_WIDTH-1:0] gray_code;\n  \n  always @(posedge clk or negedge resetn) begin\n    if (!resetn) begin\n      gray_code <= 0; // Force zero on active-low reset\n    end else begin\n      gray_code <= gray_code + 1; // Increment Gray code\n    end\n  end\n  \n  assign out = gray_code;\nendmodule\n"
+  },
+  "info": {
+   "route": "write code, check syntax",
+   "attempts": [
+    "compiles or was accepted"
+   ],
+   "shortened": false,
+   "format_problems": []
+  },
+  "seconds": 82,
+  "tokens": 845
+ }
+}

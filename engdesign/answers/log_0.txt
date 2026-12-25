@@ -1,0 +1,9 @@
+AB_01 plain answer 102 s {}
+AB_01 forge answer 572 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["the program stopped with:   File \"/tmp/tmps0w8g6_y/program.py\", line 41, in calculate_roi_stats\n    roi_grid[r, c] = intensities[r, c]\n                     ~~~~~~~~~~~^^^^^^\n
+HC_03 plain answer 78 s {}
+HC_03 forge answer 218 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["the program stopped with:   File \"/tmp/tmp2gbgq7z9/program.py\", line 12, in least_squares_quadratic\n    sum_x2 = np.sum(x**2)\n                    ~^^~\nTypeError: unsupported 
+NS_PA_SS_04 plain NO ANSWER 307 s {"error": "ValueError: no JSON object was printed"}
+NS_PA_SS_04 forge answer 291 s {"route": "write code, check syntax", "attempts": ["code: code:71: syntax error\ncode:71: error: Invalid module instantiation\n", "code: code:70: syntax error\ncode:70: error: Invalid module instantiation\n", "code: code:70: syntax error\ncode:70: error: Inval
+RK_04 plain answer 84 s {}
+RK_04 forge answer 693 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)"], "shortened": false, "format_problems": []}
+XW_04 plain NO ANSWER 317 s {"error": "ValueError: no JSON object was printed"}

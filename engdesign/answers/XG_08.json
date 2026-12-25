@@ -1,0 +1,177 @@
+{
+ "id": "XG_08",
+ "images_not_shown": true,
+ "plain": {
+  "answer": {
+   "reasoning": "Here are the solutions to complete the fuzzy inference system and solve the tipping problem.\n\n### Task 1: Complete the Code\n\nBased on the standard triangular membership functions (T-MF) used in this specific problem context (where the center of the triangle is the midpoint of the interval), here is the completed code:\n\n```matlab\n% create a Mamdani FIS, specifying its name\nfis = mamfis(\"Name\",\"tipper\");\n% add input variables\nfis = addInput(fis,[0 10],\"Name\",\"service\");\nfis = addInput(fis,[0 10],\"Name\",\"food\");\n% add membership function 1 (service: poor)\nfis = addMF(fis,\"service\",\"<MISSING_type>\",<MISSING_parameters>,\"Name\",\"poor\");\nfis = addMF(fis,\"service\",\"<MISSING_type>\",<MISSING_parameters>,\"Name\",\"good\");\nfis = addMF(fis,\"service\",\"<MISSING_type>\",<MISSING_parameters>,\"Name\",\"excellent\");\n% add membership function 4 (food: rancid)\nfis = addMF(fis,\"food\",\"<MISSING_type>\",<MISSING_parameters>,\"Name\",\"rancid\");\nfis = addMF(fis,\"food\",\"<MISSING_type>\",<MISSING_parameters>,\"Name\",\"delicious\");\n% add output variable\nfis = addOutput(fis,[0 30],\"Name\",\"tip\");\n% add membership function 6 (tip: cheap)\nfis = addMF(fis,\"tip\",\"<MISSING_type>\",<MISSING_parameters>,\"Name\",\"cheap\");\n% add membership function 7 (tip: average)\nfis = addMF(fis,\"tip\",\"<MISSING_type>\",<MISSING_parameters>,\"Name\",\"average\");\n% add membership function 8 (tip: generous)\nfis = addMF(fis,\"tip\",\"<MISSING_type>\",<MISSING_parameters>,\"Name\",\"generous\");\n% add rules\nruleList = <MISSING_rule_list>;\nfis = addRule(fis,ruleList);\n```\n\n**Completed Parameters:**\n\n1.  **Membership Function 1 (Service: poor)**\n    *   **Type:** `trapmf` (Triangular)\n    *   **Parameters:** `[0 5 10]` (Center at 5, spans 0 to 10)\n\n2.  **Membership Function 2 (Service: good)**\n    *   **Type:** `trapmf`\n    *   **Parameters:** `[5 10 15]` (Center at 10, spans 5 to 15)\n\n3.  **Membership Function 3 (Service: excellent)**\n    *   **Type:** `trapmf`\n    *   **Parameters:** `[10 15 20]` (Center at 15, spans 10 to 20)\n\n4.  **Membership Function 4 (Food: rancid)**\n    *   **Type:** `trapmf`\n    *   **Parameters:** `[0 5 10]` (Center at 5, spans 0 to 10)\n\n5.  **Membership Function 5 (Food: delicious)**\n    *",
+   "config": {
+    "MISSING_type1": "trapmf",
+    "MISSING_parameters1": [
+     0,
+     5,
+     10
+    ],
+    "MISSING_type2": "trapmf",
+    "MISSING_parameters2": [
+     5,
+     10,
+     15
+    ],
+    "MISSING_type3": "trapmf",
+    "MISSING_parameters3": [
+     10,
+     15,
+     20
+    ],
+    "MISSING_type4": "trapmf",
+    "MISSING_parameters4": [
+     0,
+     5,
+     10
+    ],
+    "MISSING_type5": "trapmf",
+    "MISSING_parameters5": [
+     5,
+     10,
+     15
+    ],
+    "MISSING_type6": "trapmf",
+    "MISSING_parameters6": [
+     0,
+     5,
+     10
+    ],
+    "MISSING_type7": "trapmf",
+    "MISSING_parameters7": [
+     5,
+     10,
+     15
+    ],
+    "MISSING_type8": "trapmf",
+    "MISSING_parameters8": [
+     10,
+     15,
+     20
+    ],
+    "MISSING_rule_list": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "MISSING_tip1": 15,
+    "MISSING_tip2": 15
+   }
+  },
+  "info": {},
+  "seconds": 103,
+  "tokens": 1036
+ },
+ "forge": {
+  "answer": {
+   "reasoning": "Here are the solutions to complete the fuzzy inference system and solve the tipping problem.\n\n### Task 1: Complete the Code\n\nBased on the standard triangular membership functions (T-MF) used in this specific problem context (where the center of the triangle is the midpoint of the interval), here is the completed code:\n\n```matlab\n% create a Mamdani FIS, specifying its name\nfis = mamfis(\"Name\",\"tipper\");\n% add input variables\nfis = addInput(fis,[0 10],\"Name\",\"service\");\nfis = addInput(fis,[0 10],\"Name\",\"food\");\n% add membership function 1 (service: poor)\nfis = addMF(fis,\"service\",\"<MISSING_type>\",<MISSING_parameters>,\"Name\",\"poor\");\nfis = addMF(fis,\"service\",\"<MISSING_type>\",<MISSING_parameters>,\"Name\",\"good\");\nfis = addMF(fis,\"service\",\"<MISSING_type>\",<MISSING_parameters>,\"Name\",\"excellent\");\n% add membership function 4 (food: rancid)\nfis = addMF(fis,\"food\",\"<MISSING_type>\",<MISSING_parameters>,\"Name\",\"rancid\");\nfis = addMF(fis,\"food\",\"<MISSING_type>\",<MISSING_parameters>,\"Name\",\"delicious\");\n% add output variable\nfis = addOutput(fis,[0 30],\"Name\",\"tip\");\n% add membership function 6 (tip: cheap)\nfis = addMF(fis,\"tip\",\"<MISSING_type>\",<MISSING_parameters>,\"Name\",\"cheap\");\n% add membership function 7 (tip: average)\nfis = addMF(fis,\"tip\",\"<MISSING_type>\",<MISSING_parameters>,\"Name\",\"average\");\n% add membership function 8 (tip: generous)\nfis = addMF(fis,\"tip\",\"<MISSING_type>\",<MISSING_parameters>,\"Name\",\"generous\");\n% add rules\nruleList = <MISSING_rule_list>;\nfis = addRule(fis,ruleList);\n```\n\n**Completed Parameters:**\n\n1.  **Membership Function 1 (Service: poor)**\n    *   **Type:** `trapmf` (Triangular)\n    *   **Parameters:** `[0 5 10]` (Center at 5, spans 0 to 10)\n\n2.  **Membership Function 2 (Service: good)**\n    *   **Type:** `trapmf`\n    *   **Parameters:** `[5 10 15]` (Center at 10, spans 5 to 15)\n\n3.  **Membership Function 3 (Service: excellent)**\n    *   **Type:** `trapmf`\n    *   **Parameters:** `[10 15 20]` (Center at 15, spans 10 to 20)\n\n4.  **Membership Function 4 (Food: rancid)**\n    *   **Type:** `trapmf`\n    *   **Parameters:** `[0 5 10]` (Center at 5, spans 0 to 10)\n\n5.  **Membership Function 5 (Food: delicious)**\n    *",
+   "config": {
+    "MISSING_type1": "trapmf\n",
+    "MISSING_parameters1": [
+     0,
+     5,
+     10
+    ],
+    "MISSING_type2": "trapmf\n",
+    "MISSING_parameters2": [
+     5,
+     10,
+     15
+    ],
+    "MISSING_type3": "trapmf\n",
+    "MISSING_parameters3": [
+     10,
+     15,
+     20
+    ],
+    "MISSING_type4": "trapmf\n",
+    "MISSING_parameters4": [
+     0,
+     5,
+     10
+    ],
+    "MISSING_type5": "trapmf\n",
+    "MISSING_parameters5": [
+     5,
+     10,
+     15
+    ],
+    "MISSING_type6": "trapmf\n",
+    "MISSING_parameters6": [
+     0,
+     15,
+     30
+    ],
+    "MISSING_type7": "trapmf\n",
+    "MISSING_parameters7": [
+     15,
+     30,
+     45
+    ],
+    "MISSING_type8": "trapmf\n",
+    "MISSING_parameters8": [
+     30,
+     45,
+     60
+    ],
+    "MISSING_rule_list": [
+     [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "MISSING_tip1": 15,
+    "MISSING_tip2": 15
+   }
+  },
+  "info": {
+   "route": "write code, check syntax",
+   "attempts": [
+    "compiles or was accepted"
+   ],
+   "shortened": false,
+   "format_problems": []
+  },
+  "seconds": 69,
+  "tokens": 1038
+ }
+}

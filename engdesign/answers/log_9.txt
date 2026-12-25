@@ -1,0 +1,5 @@
+DL_02 plain answer 426 s {}
+DL_02 forge answer 1005 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)", "unterminated triple-quoted string literal (detected at line 154) (<unknown>, line 107)"], "shortened": 
+NS_PA_SS_03 plain answer 118 s {}
+NS_PA_SS_03 forge answer 272 s {"route": "write code, check syntax", "attempts": ["code: code:23: syntax error\ncode:1: error: Syntax error in variable list.\ncode:24: error: 'collision' has already been declared in this scope.\ncode:19:      : It was declared here as a variable.\ncode:28: 
+RK_03 plain answer 79 s {}

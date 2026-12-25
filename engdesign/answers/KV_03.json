@@ -1,0 +1,51 @@
+{
+ "id": "KV_03",
+ "images_not_shown": true,
+ "plain": {
+  "answer": {
+   "reasoning": "{\n  \"A\": \"max\",\n  \"B\": \"cellvoltage\",\n  \"C\": \"currentwhencharging\",\n  \"D\": \"currentwhendischarging\",\n  \"E\": \"relay\",\n  \"F\": \"gain\",\n  \"G\": \"constant\",\n  \"I\": \"currentoutputport\",\n  \"J\": \"currentwhencharging\"\n}",
+   "config": {
+    "A": "max",
+    "B": "cellvoltage",
+    "C": "currentwhencharging",
+    "D": "currentwhendischarging",
+    "E": "relay",
+    "F": "gain",
+    "G": "constant",
+    "I": "currentoutputport",
+    "J": "currentwhencharging"
+   }
+  },
+  "info": {},
+  "seconds": 45,
+  "tokens": 185
+ },
+ "forge": {
+  "answer": {
+   "reasoning": "{\n  \"A\": \"max\",\n  \"B\": \"cellvoltage\",\n  \"C\": \"currentwhencharging\",\n  \"D\": \"currentwhendischarging\",\n  \"E\": \"relay\",\n  \"F\": \"gain\",\n  \"G\": \"constant\",\n  \"I\": \"currentoutputport\",\n  \"J\": \"currentwhencharging\"\n}",
+   "config": {
+    "A": "max",
+    "B": "cellvoltage",
+    "C": "currentwhencharging",
+    "D": "currentwhendischarging",
+    "E": "relay",
+    "F": "gain",
+    "G": "constant",
+    "I": "currentoutputport",
+    "J": "currentwhencharging"
+   }
+  },
+  "info": {
+   "route": "write a program, run it",
+   "attempts": [
+    "the program stopped with:   File \"/tmp/tmpbl551k96/program.py\", line 95, in simulate_system\n    charging_enabled = soc > 0.5\n                       ^^^^^^^^^\nTypeError: '>' not supported between instances of 'list' and 'float'",
+    "invalid syntax (<unknown>, line 1)",
+    "ran and matched the format"
+   ],
+   "shortened": false,
+   "format_problems": []
+  },
+  "seconds": 629,
+  "tokens": 5585
+ }
+}

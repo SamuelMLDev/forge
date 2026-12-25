@@ -1,0 +1,5 @@
+AV_03 plain NO ANSWER 340 s {"error": "ValueError: no JSON object was printed"}
+AV_03 forge NO ANSWER 937 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)", "no JSON object was printed", "no JSON object was printed"], "shortened": false}
+KV_03 plain answer 45 s {}
+KV_03 forge answer 629 s {"route": "write a program, run it", "attempts": ["the program stopped with:   File \"/tmp/tmpbl551k96/program.py\", line 95, in simulate_system\n    charging_enabled = soc > 0.5\n                       ^^^^^^^^^\nTypeError: '>' not supported between instances
+NS_PA_SS_10 plain NO ANSWER 344 s {"error": "ValueError: no JSON object was printed"}

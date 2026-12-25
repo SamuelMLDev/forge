@@ -1,0 +1,11 @@
+AV_02 plain answer 67 s {}
+AV_02 forge answer 516 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["invalid syntax (<unknown>, line 1)", "unterminated string literal (detected at line 84) (<unknown>, line 84)", "unterminated string literal (detected at line 84) (<unknown>, line 
+KV_02 plain answer 72 s {}
+KV_02 forge answer 505 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)"], "shortened": false, "format_problems": []}
+NS_PA_SS_09 plain NO ANSWER 220 s {"error": "ValueError: no JSON object was printed"}
+NS_PA_SS_09 forge answer 130 s {"route": "write code, check syntax", "attempts": ["code: code:28: syntax error\ncode:28: error: Invalid module instantiation\n", "code: code:28: syntax error\ncode:28: error: Invalid module instantiation\n", "code: code:28: syntax error\ncode:28: error: Inval
+XG_08 plain answer 103 s {}
+XG_08 forge answer 69 s {"route": "write code, check syntax", "attempts": ["compiles or was accepted"], "shortened": false, "format_problems": []}
+XZ_01 plain answer 122 s {}
+XZ_01 forge answer 377 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["the program stopped with:   File \"/tmp/tmp75fc_osi/program.py\", line 101, in solve_construction_site\n    \"task1_path\": list(found_path),\n                  ~~~~^^^^^^^^^^^^\n
+Yiqi_01 plain answer 228 s {}

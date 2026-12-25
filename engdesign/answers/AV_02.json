@@ -1,0 +1,61 @@
+{
+ "id": "AV_02",
+ "images_not_shown": false,
+ "plain": {
+  "answer": {
+   "reasoning": "### Method: Bessel Filter Design\n\nTo design a digital IIR filter that minimizes phase distortion while effectively attenuating a specific resonant frequency, the **Bessel filter** is the standard choice. Unlike Butterworth filters, which prioritize a maximally flat magnitude response in the passband, the Bessel filter prioritizes a maximally flat group delay (constant group delay) in the passband. This makes it ideal for eliminating resonances where phase linearity is critical, such as in sensor signal processing.\n\n#### Key Steps and Equations\n\n**1. Determine the Normalized Resonant Frequency ($f_s$)**\nFirst, normalize the target resonant frequency ($f_r = 120$ Hz) to the Nyquist frequency of the sampling rate ($f_s = 2000$ Hz).\n$$ f_s = \\frac{f_r}{f_s} = \\frac{120}{2000} = 0.06 $$\n\n**2. Select the Filter Order ($N$)**\nChoose an integer order $N$ that satisfies the attenuation requirements. The attenuation at the resonant frequency ($A_r$) and the stopband edges ($A_s$) are related to the order by:\n$$ A_r = 20 \\log_{10} \\left( \\frac{N}{2} \\right) \\quad \\text{and} \\quad A_s = 20 \\log_{10} \\left( \\frac{N}{2} \\right) $$\n(Note: For Bessel filters, the stopband attenuation is typically much higher than the passband attenuation, so we primarily design for the passband edge to ensure the resonant frequency is suppressed).\n*   **Passband Edge:** $f_p = 115$ Hz $\\rightarrow f_{p, normalized} = 115/2000 = 0.0575$\n*   **Stopband Edge:** $f_s = 125$ Hz $\\rightarrow f_{s, normalized} = 125/2000 = 0.0625$\n*   **Resonant Frequency:** $f_r = 120$ Hz $\\rightarrow f_{r, normalized} = 0.06$\n\nWe need to select $N$ such that the attenuation at the passband edge ($f_p$) is less than 3dB, and the attenuation at the stopband edge ($f_s$) is greater than 40dB.\n*   To ensure $<3$dB attenuation at 115Hz:\n    $$ 20 \\log_{10} \\left( \\frac{N}{2} \\right) < 3 \\implies \\frac{N}{2} < 10^{0.15} \\approx 1.41 \\implies N < 2.82 $$\n    This suggests $N=2$ might be insufficient for strong attenuation, but let's check the stopband requirement first.\n*   To ensure $>40$dB attenuation at 125Hz:\n    $$ 20 \\log_{10} \\left( \\frac{N}{2} \\right) > 40 \\implies \\frac{N}{2",
+   "config": {
+    "order": 4,
+    "coeffs_numerator": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "coeffs_denominator": [
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "info": {},
+  "seconds": 67,
+  "tokens": 809
+ },
+ "forge": {
+  "answer": {
+   "reasoning": "### Method: Bessel Filter Design\n\nTo design a digital IIR filter that minimizes phase distortion while effectively attenuating a specific resonant frequency, the **Bessel filter** is the standard choice. Unlike Butterworth filters, which prioritize a maximally flat magnitude response in the passband, the Bessel filter prioritizes a maximally flat group delay (constant group delay) in the passband. This makes it ideal for eliminating resonances where phase linearity is critical, such as in sensor signal processing.\n\n#### Key Steps and Equations\n\n**1. Determine the Normalized Resonant Frequency ($f_s$)**\nFirst, normalize the target resonant frequency ($f_r = 120$ Hz) to the Nyquist frequency of the sampling rate ($f_s = 2000$ Hz).\n$$ f_s = \\frac{f_r}{f_s} = \\frac{120}{2000} = 0.06 $$\n\n**2. Select the Filter Order ($N$)**\nChoose an integer order $N$ that satisfies the attenuation requirements. The attenuation at the resonant frequency ($A_r$) and the stopband edges ($A_s$) are related to the order by:\n$$ A_r = 20 \\log_{10} \\left( \\frac{N}{2} \\right) \\quad \\text{and} \\quad A_s = 20 \\log_{10} \\left( \\frac{N}{2} \\right) $$\n(Note: For Bessel filters, the stopband attenuation is typically much higher than the passband attenuation, so we primarily design for the passband edge to ensure the resonant frequency is suppressed).\n*   **Passband Edge:** $f_p = 115$ Hz $\\rightarrow f_{p, normalized} = 115/2000 = 0.0575$\n*   **Stopband Edge:** $f_s = 125$ Hz $\\rightarrow f_{s, normalized} = 125/2000 = 0.0625$\n*   **Resonant Frequency:** $f_r = 120$ Hz $\\rightarrow f_{r, normalized} = 0.06$\n\nWe need to select $N$ such that the attenuation at the passband edge ($f_p$) is less than 3dB, and the attenuation at the stopband edge ($f_s$) is greater than 40dB.\n*   To ensure $<3$dB attenuation at 115Hz:\n    $$ 20 \\log_{10} \\left( \\frac{N}{2} \\right) < 3 \\implies \\frac{N}{2} < 10^{0.15} \\approx 1.41 \\implies N < 2.82 $$\n    This suggests $N=2$ might be insufficient for strong attenuation, but let's check the stopband requirement first.\n*   To ensure $>40$dB attenuation at 125Hz:\n    $$ 20 \\log_{10} \\left( \\frac{N}{2} \\right) > 40 \\implies \\frac{N}{2",
+   "config": {
+    "order": 4,
+    "coeffs_numerator": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "coeffs_denominator": [
+     1.0,
+     -0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "info": {
+   "route": "write a program, run it; fell back to a direct answer",
+   "attempts": [
+    "invalid syntax (<unknown>, line 1)",
+    "unterminated string literal (detected at line 84) (<unknown>, line 84)",
+    "unterminated string literal (detected at line 84) (<unknown>, line 84)"
+   ],
+   "shortened": false,
+   "format_problems": []
+  },
+  "seconds": 516,
+  "tokens": 6809
+ }
+}

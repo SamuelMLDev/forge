@@ -1,0 +1,6 @@
+DL_01 plain answer 473 s {}
+DL_01 forge answer 1105 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["invalid syntax (<unknown>, line 1)", "unterminated string literal (detected at line 185) (<unknown>, line 185)", "unterminated string literal (detected at line 187) (<unknown>, li
+NS_PA_SS_02 plain answer 95 s {}
+NS_PA_SS_02 forge answer 82 s {"route": "write code, check syntax", "attempts": ["compiles or was accepted"], "shortened": false, "format_problems": []}
+RK_02 plain answer 92 s {}
+RK_02 forge answer 732 s {"route": "write a program, run it; fell back to a direct answer", "attempts": ["invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)", "invalid syntax (<unknown>, line 1)"], "shortened": false, "format_problems": []}

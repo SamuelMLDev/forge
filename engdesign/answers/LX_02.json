@@ -1,0 +1,61 @@
+{
+ "id": "LX_02",
+ "images_not_shown": false,
+ "plain": {
+  "answer": {
+   "reasoning": "Here is the step-by-step method and key equations to solve the problem.\n\n### 1. Linearization of the Nonlinear Model\n**Method:** Perform a first-order Taylor expansion of the nonlinear function $f(y, u) = 1 - \\frac{u^2}{y^2}$ around the operating point $(y_0, u_0) = (1, 1)$.\n**Key Equations:**\nLet $x_1 = y$ and $x_2 = \\dot{y}$. The state vector is $x = [x_1, x_2]^T$.\nThe linearized dynamics are given by:\n\\[\n\\dot{x} = A x + B u\n\\]\nwhere the matrix $A$ and vector $B$ are derived as follows:\n1.  **Matrix $A$**:\n    \\[\n    A = \\begin{bmatrix}\n    \\frac{\\partial f}{\\partial x_1} & \\frac{\\partial f}{\\partial x_2} \\\\\n    \\frac{\\partial f}{\\partial x_1} & \\frac{\\partial f}{\\partial x_2}\n    \\end{bmatrix}_{(1,1)}\n    \\]\n    Calculating partial derivatives at $(1,1)$:\n    *   $\\frac{\\partial f}{\\partial x_1} = \\frac{2u^2}{y^3} \\big|_{(1,1)} = 2$\n    *   $\\frac{\\partial f}{\\partial x_2} = \\frac{2u^3}{y^4} \\big|_{(1,1)} = 2$\n    *   $\\frac{\\partial f}{\\partial u} = -\\frac{2u}{y^2} \\big|_{(1,1)} = -2$\n    *   $\\frac{\\partial f}{\\partial u} = -2$\n    Thus, $A = \\begin{bmatrix} 2 & 2 \\\\ 2 & 2 \\end{bmatrix}$.\n\n2.  **Vector $B$**:\n    \\[\n    B = \\begin{bmatrix}\n    \\frac{\\partial f}{\\partial x_1} \\\\\n    \\frac{\\partial f}{\\partial x_2}\n    \\end{bmatrix}_{(1,1)} = \\begin{bmatrix} 2 \\\\ 2 \\end{bmatrix}\n    \\]\n    *(Note: The problem statement defines the input as $u$, so $B$ represents the influence of $u$ on the states).*\n\n---\n\n### 2. Designing the Feedback Gain $K$\n**Method:** Use the **Controllability Matrix** to determine the number of independent feedback gains required.\n**Key Equations:**\nGiven $A = \\begin{bmatrix} 2 & 2 \\\\ 2 & 2 \\end{bmatrix}$ and $B = \\begin{bmatrix} 2 \\\\ 2 \\end{bmatrix}$.\n1.  Calculate the controllability matrix $M_c = [B, AB]$:\n    \\[\n    AB = \\begin{bmatrix} 2 \\\\ 2",
+   "config": {
+    "a11": 2,
+    "a12": 2,
+    "a21": 2,
+    "a22": 2,
+    "b11": 2,
+    "b21": 2,
+    "k1": 1,
+    "k2": 1,
+    "l1": 5,
+    "l2": 6,
+    "s1": 1,
+    "s2": 0,
+    "s3": 0,
+    "s4": 0
+   }
+  },
+  "info": {},
+  "seconds": 58,
+  "tokens": 844
+ },
+ "forge": {
+  "answer": {
+   "reasoning": "Here is the step-by-step method and key equations to solve the problem.\n\n### 1. Linearization of the Nonlinear Model\n**Method:** Perform a first-order Taylor expansion of the nonlinear function $f(y, u) = 1 - \\frac{u^2}{y^2}$ around the operating point $(y_0, u_0) = (1, 1)$.\n**Key Equations:**\nLet $x_1 = y$ and $x_2 = \\dot{y}$. The state vector is $x = [x_1, x_2]^T$.\nThe linearized dynamics are given by:\n\\[\n\\dot{x} = A x + B u\n\\]\nwhere the matrix $A$ and vector $B$ are derived as follows:\n1.  **Matrix $A$**:\n    \\[\n    A = \\begin{bmatrix}\n    \\frac{\\partial f}{\\partial x_1} & \\frac{\\partial f}{\\partial x_2} \\\\\n    \\frac{\\partial f}{\\partial x_1} & \\frac{\\partial f}{\\partial x_2}\n    \\end{bmatrix}_{(1,1)}\n    \\]\n    Calculating partial derivatives at $(1,1)$:\n    *   $\\frac{\\partial f}{\\partial x_1} = \\frac{2u^2}{y^3} \\big|_{(1,1)} = 2$\n    *   $\\frac{\\partial f}{\\partial x_2} = \\frac{2u^3}{y^4} \\big|_{(1,1)} = 2$\n    *   $\\frac{\\partial f}{\\partial u} = -\\frac{2u}{y^2} \\big|_{(1,1)} = -2$\n    *   $\\frac{\\partial f}{\\partial u} = -2$\n    Thus, $A = \\begin{bmatrix} 2 & 2 \\\\ 2 & 2 \\end{bmatrix}$.\n\n2.  **Vector $B$**:\n    \\[\n    B = \\begin{bmatrix}\n    \\frac{\\partial f}{\\partial x_1} \\\\\n    \\frac{\\partial f}{\\partial x_2}\n    \\end{bmatrix}_{(1,1)} = \\begin{bmatrix} 2 \\\\ 2 \\end{bmatrix}\n    \\]\n    *(Note: The problem statement defines the input as $u$, so $B$ represents the influence of $u$ on the states).*\n\n---\n\n### 2. Designing the Feedback Gain $K$\n**Method:** Use the **Controllability Matrix** to determine the number of independent feedback gains required.\n**Key Equations:**\nGiven $A = \\begin{bmatrix} 2 & 2 \\\\ 2 & 2 \\end{bmatrix}$ and $B = \\begin{bmatrix} 2 \\\\ 2 \\end{bmatrix}$.\n1.  Calculate the controllability matrix $M_c = [B, AB]$:\n    \\[\n    AB = \\begin{bmatrix} 2 \\\\ 2",
+   "config": {
+    "a11": 2,
+    "a12": 2,
+    "a21": 2,
+    "a22": 2,
+    "b11": 2,
+    "b21": 2,
+    "k1": 1,
+    "k2": 1,
+    "l1": 5,
+    "l2": 6,
+    "s1": 1,
+    "s2": 0,
+    "s3": 0,
+    "s4": 0
+   }
+  },
+  "info": {
+   "route": "write a program, run it; fell back to a direct answer",
+   "attempts": [
+    "invalid syntax (<unknown>, line 1)",
+    "invalid syntax (<unknown>, line 1)",
+    "invalid syntax (<unknown>, line 1)"
+   ],
+   "shortened": false,
+   "format_problems": []
+  },
+  "seconds": 345,
+  "tokens": 6844
+ }
+}
