@@ -1,5 +1,6 @@
 """Speed, memory and tool use of one open model on a GitHub machine. Uses neutral prompts, no competition data."""
 import json, os, re, subprocess, sys, time, urllib.request
+sys.excepthook = lambda t, v, b: print(f"::error::{t.__name__}: {v} at line {b.tb_lineno if b else 0} (last frame {[f.lineno for f in __import__(chr(116)+"raceback").extract_tb(b)]}) LLAMA={os.environ.get(chr(76)+"LAMA")!r} log: " + (open("/tmp/s.log").read()[-700:].replace(chr(10), "%0A") if os.path.exists("/tmp/s.log") else "none"))
 repo, want = sys.argv[1:3]; H = {"authorization": "Bearer " + os.environ["HF_TOKEN"]} if os.environ.get("HF_TOKEN") else {}
 get = lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers=H)))
 fs = [(f["path"], f["size"] / 1e9) for f in get(f"https://huggingface.co/api/models/{repo}/tree/main?recursive=1") if f["path"].endswith(".gguf")]
@@ -14,7 +15,7 @@ for _ in range(300):
     except Exception: time.sleep(1)
     if p.poll() is not None: sys.exit(say(f[0], "server died:", open("/tmp/s.log").read()[-600:]))
 def ask(ms, n=400, **k):
-    r = urllib.request.Request("http://127.0.0.1:8000/v1/chat/completions", json.dumps(dict(messages=ms, max_tokens=n, temperature=.2, **k)).encode(), {"content-type": "application/json"}); return json.load(urllib.request.urlopen(r, timeout=1500))
+    r = urllib.request.Request("http://127.0.0.1:8000/v1/chat/completions", json.dumps(dict(messages=ms, max_tokens=n, temperature=.2, **k)).encode(), {"content-type": "application/json"}); return json.load(urllib.request.urlopen(r, timeout=2400))
 long = "\n".join(f"Beam B{i}: span {4+i%7} m, dead load {3+i%5} kN/m, live load {2+i%9} kN/m, section W{i%30+10}." for i in range(170))
 a = ask([dict(role="user", content=long + "\nWhich beam has the longest span? One line.")], 200); T = a["timings"]
 tools = [dict(type="function", function=dict(name="bash", description="Run a command", parameters=dict(type="object", properties=dict(command=dict(type="string")), required=["command"])))]
