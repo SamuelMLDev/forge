@@ -15,8 +15,9 @@ def reply(ms):
         if len(tools) < 3: return [("bash", dict(command=f"printf %s '{w.group()}' > /app/mcp.txt"))]
         return "Wrote /app/mcp.txt with the word from the tool."
     if "hello.txt" in first:
-        if not tools: q = re.search(r"(?:containing|content|text)[^`\"]*[`\"]([^`\"]+)[`\"]", first); return [("bash", dict(command=f"printf %s '{q.group(1) if q else 'hello'}' > /app/hello.txt"))]
+        if not tools: return [("bash", dict(command="printf 'HELLO\\n' > /app/hello.txt"))]
         return "Created /app/hello.txt."
+    if "design memo" in first: return [("bash", dict(command="sleep 5; echo working >> /app/memo.md"))]      # keeps going until the kit cancels
     return "ok"
 
 
