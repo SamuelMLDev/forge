@@ -115,7 +115,7 @@ class Run:
         if code == 0: self.best = dict(score=score, message=self.s.final_message)
 
     async def restore(self):
-        code, _ = await self.sh(f"cp -a {KIT}/vault/. /")
+        code, _ = await self.sh(" && ".join(f"cp -f {KIT}/vault{shlex.quote(p)} {shlex.quote(p)}" for p in self.paths))   # file by file: an ordinary user cannot touch "/" itself
         if code == 0: self.s.final_message = self.best["message"] or self.s.final_message
         await self.s.log(f"restored the best passing files: {code == 0}")
 
