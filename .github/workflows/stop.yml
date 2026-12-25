@@ -1,0 +1,18 @@
+name: stop runs
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/stop.txt]
+permissions:
+  actions: write
+jobs:
+  stop:
+    runs-on: ubuntu-latest
+    steps:
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          for w in engdesign.yml model.yml; do
+            for s in in_progress queued waiting pending; do
+              gh run list -R "$GITHUB_REPOSITORY" -w $w -s $s --json databaseId -q '.[].databaseId' | while read i; do echo "cancel $i"; gh run cancel -R "$GITHUB_REPOSITORY" $i || true; done
+            done
+          done
