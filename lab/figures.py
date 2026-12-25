@@ -39,6 +39,49 @@ def arch():
     fig.savefig(OUT / "architecture.png", dpi=150, bbox_inches="tight", facecolor="white"); plt.close(fig)
 
 
+PRICE = dict(input=3.00, output=15.00, cached=.15)     # US$ per million tokens: Google's list price for Gemini 4 Neon, December 2026
+def cost(r):
+    g = r.get("gateway") or {}; c = min(g.get("cached", 0), g.get("input", 0)); return ((g.get("input", 0) - c) * PRICE["input"] + c * PRICE["cached"] + g.get("output", 0) * PRICE["output"]) / 1e6
+
+
+def paired(rs, key):
+    """Only (task, model) pairs that both variants attempted, so the comparison is on the same work."""
+    by = defaultdict(lambda: defaultdict(list))
+    for r in rs: by[key(r)][r["variant"]].append(r)
+    return {k: v for k, v in by.items() if {"ours", "template"} <= set(v)}
+
+
+def outcome(r):
+    if r.get("score", 0) >= .999: return "full marks"
+    if (r.get("score") or 0) > 0: return "partial score"
+    if (r.get("gateway") or {}).get("dead"): return "free quota ran out"
+    if r.get("timed_out"): return "time limit"
+    if not r.get("files_left"): return "stopped with no file written"
+    return "files written, no credit"
+
+
+def plots():
+    rs = [r for r in rows("official") if r.get("measured") and "files_left" in r]
+    pr = paired(rs, lambda r: (r["task"], r["model"])); mean = lambda x: sum(x) / len(x)
+    fig, ax = plt.subplots(figsize=(8.6, 5.2)); models = sorted({k[1] for k in pr})
+    marks = dict(zip(models, "osD^v"))
+    for v, col, name in (("ours", BLUE, "FORGE entry"), ("template", ORANGE, "official template")):
+        for m in models:
+            q = [r for k, x in pr.items() if k[1] == m for r in x[v]]; X, Y = mean([cost(r) for r in q]), mean([r["score"] for r in q])
+            ax.scatter([X], [Y], s=90, color=col, marker=marks[m], edgecolor="white", linewidth=1.5, zorder=3); ax.annotate(f"{name}, {m} (n={len(q)})", (X, Y), xytext=(8, 7 if v == "ours" else -14), textcoords="offset points", size=9.5, color=INK)
+    ax.set_xlabel("Mean cost per task if the same tokens were billed at Gemini 4 Neon list prices (US$)"); ax.set_ylabel("Mean official score, 0 to 1"); ax.grid(color=GRID, lw=.8); ax.set_axisbelow(True); ax.set_ylim(bottom=-.02); ax.set_xlim(left=0); ax.margins(x=.3, y=.25)
+    ax.set_title("Score against cost, same practice tasks and model for both", loc="left", weight="bold", size=13); fig.savefig(OUT / "score_vs_cost.png", dpi=150, bbox_inches="tight", facecolor="white"); plt.close(fig)
+    order = ["full marks", "partial score", "files written, no credit", "time limit", "free quota ran out", "stopped with no file written"]
+    tasks = {r["task"] for r in rs}; fig, axs = plt.subplots(1, 2, figsize=(11, 4), sharey=True, sharex=True)
+    for ax, v, col, name in zip(axs, ("ours", "template"), (BLUE, ORANGE), ("FORGE entry", "official template")):
+        q = [r for x in pr.values() for r in x[v]]; n = [sum(outcome(r) == o for r in q) for o in order]
+        ax.barh(order[::-1], n[::-1], color=col, height=.62); ax.set_title(f"{name}, {len(q)} runs", loc="left", weight="bold", size=12); ax.spines["left"].set_visible(False); ax.tick_params(length=0); ax.set_xticks([])
+        for i, c in enumerate(n[::-1]): ax.text(c + .08, i, str(c), va="center", color=INK)
+    fig.text(.01, -.04, f"{29 - len(tasks)} of the 29 practice tasks were not attempted: free compute could not hold them. They count as 0 in a full score.", color=SOFT, size=10)
+    fig.tight_layout(); fig.savefig(OUT / "failure_breakdown.png", dpi=150, bbox_inches="tight", facecolor="white"); plt.close(fig)
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True); w = sys.argv[1] if len(sys.argv) > 1 else "all"
     if w in ("arch", "all"): arch()
+    if w in ("plots", "all"): plots()
