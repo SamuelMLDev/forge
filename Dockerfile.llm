@@ -9,5 +9,6 @@ ARG MODEL_URL=https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.
 ARG MODEL_SHA256=aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223
 RUN curl -fL --retry 3 -o /model.gguf "$MODEL_URL" && sha256sum /model.gguf && if [ -n "$MODEL_SHA256" ]; then echo "$MODEL_SHA256  /model.gguf" | sha256sum -c -; fi
 FROM forge
+RUN apt-get update && apt-get install -y --no-install-recommends iverilog && rm -rf /var/lib/apt/lists/*
 COPY --from=build /b/bin/llama-server /usr/local/bin/llama-server
 COPY --from=build /model.gguf /models/model.gguf

@@ -1,0 +1,2 @@
+{"llm": {"provider": "llamacpp", "model_path": "/models/model.gguf", "threads": 2, "context": 16384, "max_tokens": 1500, "timeout": 2400,
+         "extra": {"chat_template_kwargs": {"enable_thinking": false}}}}
