@@ -45,7 +45,9 @@ def inventory(dirs, cap=250):
                 seen.add(q); n = os.path.getsize(p); rows.append((p, n))
                 b, x = os.path.splitext(f); stems[REV.sub("", b).lower()].append(p)
                 if 0 < n < 50_000_000: hashes[hashlib.md5(open(p, "rb").read()).hexdigest()].append(p)
-    out = [f"{len(rows)} files"] + [f"{n:>10}  {p}" for p, n in rows[:cap]] + ([f"... and {len(rows)-cap} more"] if len(rows) > cap else [])
+    kb = lambda n: f"{n / 1e6:.1f}M" if n >= 1e6 else f"{max(n // 1000, 1)}k"; by = collections.defaultdict(list)
+    for p, n in rows[:cap]: by[os.path.dirname(p)].append(f"{os.path.basename(p)} {kb(n)}")
+    out = [f"{len(rows)} files"] + [f"{d}/: " + ", ".join(v) for d, v in by.items()] + ([f"... and {len(rows)-cap} more"] if len(rows) > cap else [])
     same = [v for v in hashes.values() if len(v) > 1]; near = [v for k, v in stems.items() if len(v) > 1 and k and len({os.path.splitext(x)[0] for x in v}) > 1]
     if near: out += ["Possible revisions of the same document (check which one governs):"] + ["  " + " | ".join(v[:6]) for v in near[:15]]
     if same: out += ["Identical copies:"] + ["  " + " | ".join(v[:4]) for v in same[:10]]

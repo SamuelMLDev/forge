@@ -10,7 +10,7 @@ E = os.environ.get
 UP, KEY, MODEL = E("UPSTREAM", "http://127.0.0.1:8000/v1"), E("UPSTREAM_KEY", ""), E("UPSTREAM_MODEL", "local")
 WINDOW, MAX_OUT, TPM = int(E("WINDOW", "32768")), int(E("MAX_OUT", "4096")), int(E("TPM", "0"))
 lock, used, cut = threading.Lock(), deque(), {}
-st = dict(calls=0, input=0, output=0, cached=0, seconds=0.0, shortened=0, malformed=0, limited=0, failed=0, dead="", tools=0, blank=0)
+st = dict(calls=0, input=0, output=0, cached=0, seconds=0.0, shortened=0, malformed=0, limited=0, failed=0, dead="", tools=0, blank=0, cutoff=0, brief_cut=0, trace=[])
 size = lambda x: int(len(x if isinstance(x, str) else json.dumps(x)) / 3.2) + 8
 
 
@@ -53,7 +53,7 @@ def fit(ms, room):
             cut[keys[i]] = n; apply(i, n); st["shortened"] += 1
     for i in range(len(ms) - 1, 0, -1):                       # still too long: the brief and the newest results give way last
         if sum(map(size, ms)) <= room: break
-        n = max(400, int((room - sum(map(size, ms)) + size(ms[i])) * 3)); ms[i]["content"] = short(ms[i].get("content") or "", n)
+        st["brief_cut"] += i == 1; n = max(400, int((room - sum(map(size, ms)) + size(ms[i])) * 3)); ms[i]["content"] = short(ms[i].get("content") or "", n)
     return ms
 
 
@@ -103,6 +103,8 @@ def ask(body):
         u = d.get("usage") or {}; c = (d.get("choices") or [{}])[0].get("message") or {}
         st["calls"] += 1; st["input"] += u.get("prompt_tokens", 0); st["output"] += u.get("completion_tokens", 0)
         st["cached"] += (u.get("prompt_tokens_details") or {}).get("cached_tokens") or 0; st["seconds"] += time.time() - t
+        f = (d.get("choices") or [{}])[0].get("finish_reason"); st["cutoff"] += f == "length"
+        if len(st["trace"]) < 40: st["trace"].append([u.get("prompt_tokens", 0), u.get("completion_tokens", 0), len(c.get("tool_calls") or []), len(c.get("content") or "")])
         st["tools"] += len(c.get("tool_calls") or []); st["blank"] += not (c.get("content") or c.get("tool_calls")); save()
         return 200, d
     return 503, dict(error=dict(message="upstream kept failing"))

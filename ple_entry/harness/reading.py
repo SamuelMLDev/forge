@@ -46,5 +46,5 @@ async def requirements(model, brief):
         return clean(d.get("items"), brief), named(d.get("files"), brief)
     (a, f), (b, g) = await asyncio.gather(*[one(x) for x in ANGLES])
     both, once = merge(a, b)
-    line = lambda i: f"- [{i.get('kind', '?')}] {i['text']}"
+    line = lambda i: f"- [{i.get('kind', '?')}] {str(i['text'])[:160]}"                 # the brief itself is in the conversation, so these stay short
     return "Agreed by two readings of the brief:\n" + "\n".join(map(line, both)) + ("\nFound by only one reading; settle these from the brief and files:\n" + "\n".join(map(line, once)) if once else ""), dict(agreed=len(both), once=len(once), files=[p for p in f if p in g])
