@@ -1,0 +1,45 @@
+{
+"title": "Nozzle Diameter Calculation",
+"parameters": [
+  {
+    "name": "F",
+    "unit": "N",
+    "value": 250
+  },
+  {
+    "name": "v",
+    "unit": "m/s",
+    "value": 20
+  },
+  {
+    "name": "rho",
+    "unit": "kg/m^3",
+    "value": 1000
+  }
+],
+"variables": [
+  {
+    "name": "d",
+    "unit": "m",
+    "lo": 0.001,
+    "hi": 0.1,
+    "step": 0.001
+  }
+],
+"equations": [
+  {
+    "name": "force",
+    "unit": "N",
+    "expr":"rho * pi * d**2 / 4 * v**2"
+  }
+],
+"constraints": [
+  {
+    "out": "force",
+    "op": ">=",
+    "value": 250,
+    "unit": "N"
+  }
+],
+"objective": "d"
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Elongation of Steel Rod",
+  "parameters": [
+    {
+      "name": "F",
+      "unit": "N",
+      "value": 8000
+    },
+    {
+      "name": "d",
+      "unit": "mm",
+      "value": 10
+    },
+    {
+      "name": "E",
+      "unit": "GPa",
+      "value": 200
+    },
+    {
+      "name": "L",
+      "unit": "m",
+      "value": 5
+    }
+  ],
+  "variables": [
+    {
+      "name": "delta_L",
+      "unit": "m"
+    }
+  ],
+  "equations": [
+    {
+      "name": "stress",
+      "unit": "MPa",
+      "expr": "F / (pi * d^2 / 4)"
+    },
+    {
+      "name": "strain",
+      "unit": "MPa",
+      "expr": "stress / E"
+    },
+    {
+      "name": "delta_L",
+      "unit": "m",
+      "expr": "strain * L"
+    }
+  ],
+  "constraints": [
+    {
+      "out": "delta_L",
+      "op": "<=",
+      "value": 1000,
+      "unit": "m"
+    }
+  ],
+  "objective": "delta_L"
+}

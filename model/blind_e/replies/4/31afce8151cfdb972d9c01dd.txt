@@ -1,0 +1,45 @@
+{
+  "title": "Floor Slab Design",
+  "parameters": [
+    {
+      "name": "L",
+      "unit": "m",
+      "value": 3.2
+    },
+    {
+      "name": "F",
+      "unit": "kN",
+      "value": 430
+    },
+    {
+      "name": "f",
+      "unit": "MPa",
+      "value": 250
+    }
+  ],
+  "variables": [
+    {
+      "name": "d",
+      "unit": "mm",
+      "lo": 100,
+      "hi": 1000,
+      "step": 50
+    }
+  ],
+  "equations": [
+    {
+      "name": "stress",
+      "unit": "MPa",
+      "expr": "F / (pi * d / 1000 * d / 1000)"
+    }
+  ],
+  "constraints": [
+    {
+      "out": "stress",
+      "op": "<=",
+      "value": 250,
+      "unit": "MPa"
+    }
+  ],
+  "objective": "d"
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Spring Stiffness Calculation",
+  "parameters": [
+    {
+      "name": "F",
+      "unit": "N",
+      "value": 100
+    }
+  ],
+  "variables": [
+    {
+      "name": "k",
+      "unit": "N/mm",
+      "lo": 0,
+      "hi": 1000000,
+      "step": 1000
+    }
+  ],
+  "equations": [
+    {
+      "name": "stiffness",
+      "unit": "N/mm",
+      "expr": "F / d"
+    }
+  ],
+  "constraints": [
+    {
+      "out": "stiffness",
+      "op": ">=",
+      "value": 0,
+      "unit": "N/mm"
+    }
+  ],
+  "objective": "k"
+}

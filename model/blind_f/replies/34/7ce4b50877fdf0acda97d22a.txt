@@ -1,0 +1,40 @@
+{
+  "title": "Copper Busbar Diameter Calculation",
+  "parameters": [],
+  "variables": [
+    {
+      "name": "d",
+      "unit": "mm",
+      "lo": 1,
+      "hi": 100,
+      "step": 0.5
+    }
+  ],
+  "equations": [
+    {
+      "name": "current_density",
+      "unit": "MA/m2",
+      "expr": "I / (pi * (d_mm / 2000)^2)"
+    },
+    {
+      "name": "diameter",
+      "unit": "mm",
+      "expr": "I / (pi * (d_mm / 2000)^2)"
+    }
+  ],
+  "constraints": [
+    {
+      "out": "current_density",
+      "op": "<=",
+      "value": 2,
+      "unit": "MA/m2"
+    },
+    {
+      "out": "diameter",
+      "op": "=",
+      "value": 800,
+      "unit": "A"
+    }
+  ],
+  "objective": "d"
+}

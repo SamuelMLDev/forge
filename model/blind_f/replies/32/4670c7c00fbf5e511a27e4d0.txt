@@ -1,0 +1,29 @@
+{
+"title": "Pendulum Length Calculation",
+"parameters": [],
+"variables": [
+  {
+    "name": "L",
+    "unit": "m",
+    "lo": 0.1,
+    "hi": 10,
+    "step": 0.01
+  }
+],
+"equations": [
+  {
+    "name": "period",
+    "unit": "s",
+    "expr": "2 * pi * sqrt(L / 9.81)"
+  }
+],
+"constraints": [
+  {
+    "out": "period",
+    "op": ">=",
+    "value": 3,
+    "unit": "s"
+  }
+],
+"objective": "L"
+}

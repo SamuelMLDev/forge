@@ -1,0 +1,49 @@
+{
+"title": "Brake Disc Mass Design",
+"parameters": [],
+"variables": [],
+"equations": [
+  {
+    "name": "kinetic_energy",
+    "unit": "J",
+    "expr": "0.5 * m_car * v_car**2"
+  },
+  {
+    "name": "temperature_rise",
+    "unit": "K",
+    "expr": "Q / (m_disc * c)"
+  },
+  {
+    "name": "mass_disc",
+    "unit": "kg",
+    "expr": "Q / (m_disc * c)"
+  }
+],
+"constraints": [
+  {
+    "out": "temperature_rise",
+    "op": "<=",
+    "value": 200,
+    "unit": "K"
+  },
+  {
+    "out": "mass_disc",
+    "op": "=",
+    "value": 1500,
+    "unit": "kg"
+  },
+  {
+    "out": "v_car",
+    "op": "=",
+    "value": 25,
+    "unit": "m/s"
+  },
+  {
+    "out": "c",
+    "op": "=",
+    "value": 460,
+    "unit": "J/kg/K"
+  }
+],
+"objective": "mass_disc"
+}

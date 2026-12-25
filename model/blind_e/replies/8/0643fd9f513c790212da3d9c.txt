@@ -1,0 +1,35 @@
+{
+  "title": "Camera Blur Limit Calculation",
+  "parameters": [
+    {
+      "name": "F",
+      "unit": "N",
+      "value": 90
+    }
+  ],
+  "variables": [
+    {
+      "name": "d",
+      "unit": "mm",
+      "lo": 0,
+      "hi": 220,
+      "step": 0.1
+    }
+  ],
+  "equations": [
+    {
+      "name": "delta_d",
+      "unit": "mm",
+      "expr": "F / (0.5 * pi * d)"
+    }
+  ],
+  "constraints": [
+    {
+      "out": "delta_d",
+      "op": "<=",
+      "value": 0.2,
+      "unit": "mm"
+    }
+  ],
+  "objective": "d"
+}

@@ -1,0 +1,54 @@
+{
+"title": "Spherical Buoy Diameter Calculation",
+"parameters": [],
+"variables": [
+  {
+    "name": "d",
+    "unit": "m",
+    "lo": 0.01,
+    "hi": 10.0,
+    "step": 0.01
+  }
+],
+"equations": [
+  {
+    "name": "buoyant_force",
+    "unit": "N",
+    "expr": "4/3 * pi * d**3 * rho"
+  },
+  {
+    "name": "weight",
+    "unit": "N",
+    "expr": "150"
+  },
+  {
+    "name": "reserve_factor",
+    "unit": "dimensionless",
+    "expr": "1.5"
+  },
+  {
+    "name": "total_load",
+    "unit": "N",
+    "expr": "weight * reserve_factor"
+  },
+  {
+    "name": "buoyant_force_required",
+    "unit": "N",
+    "expr": "total_load"
+  },
+  {
+    "name": "diameter",
+    "unit": "m",
+    "expr": "cbrt(buoyant_force_required / rho)"
+  }
+],
+"constraints": [
+  {
+    "out": "diameter",
+    "op": ">=",
+    "value": 0.01,
+    "unit": "m"
+  }
+],
+"objective": "d"
+}

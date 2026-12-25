@@ -1,0 +1,52 @@
+{
+"title": "Brake Disc Mass Calculation",
+"parameters": [],
+"variables": [
+  {
+    "name": "m_car",
+    "unit": "kg",
+    "value": 1500
+  },
+  {
+    "name": "v_car",
+    "unit": "m/s",
+    "value": 25
+  },
+  {
+    "name": "C_p",
+    "unit": "J/(kg*K)",
+    "value": 460
+  },
+  {
+    "name": "T_max",
+    "unit": "K",
+    "value": 200
+  }
+],
+"equations": [
+  {
+    "name": "kinetic_energy",
+    "unit": "J",
+    "expr": "0.5 * m_car * v_car**2"
+  },
+  {
+    "name": "temperature_rise",
+    "unit": "K",
+    "expr": "kinetic_energy / (m_car * C_p)"
+  },
+  {
+    "name": "disc_mass",
+    "unit": "kg",
+    "expr": "kinetic_energy / (C_p * T_max)"
+  }
+],
+"constraints": [
+  {
+    "out": "temperature_rise",
+    "op": "<=",
+    "value": 200,
+    "unit": "K"
+  }
+],
+"objective": "disc_mass"
+}

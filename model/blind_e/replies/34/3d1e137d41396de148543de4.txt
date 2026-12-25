@@ -1,0 +1,49 @@
+{
+"title": "Long Solenoid Turns Calculation",
+"parameters": [],
+"variables": [],
+"equations": [
+  {
+    "name": "B",
+    "unit": "T",
+    "expr": "mu_0 * n * I"
+  },
+  {
+    "name": "n",
+    "unit": "turns/m",
+    "expr": "N / L"
+  },
+  {
+    "name": "L",
+    "unit": "m",
+    "expr": "0.2"
+  },
+  {
+    "name": "I",
+    "unit": "A",
+    "expr": "5"
+  },
+  {
+    "name": "mu_0",
+    "unit": "T*m/A",
+    "expr": "1.2566e-6"
+  },
+  {
+    "name": "B_req",
+    "unit": "T",
+    "expr": "0.02"
+  },
+  {
+    "name": "N",
+    "unit": "turns",
+    "expr": "B_req * L / (mu_0 * I)"
+  },
+  {
+    "name": "N_min",
+    "unit": "turns",
+    "expr": "ceil(N)"
+  }
+],
+"constraints": [],
+"objective": "N_min"
+}

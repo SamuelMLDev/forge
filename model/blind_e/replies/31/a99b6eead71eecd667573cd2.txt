@@ -1,0 +1,41 @@
+{
+"title": "Optimization of Cylindrical Tank Dimensions",
+"parameters": [],
+"variables": [
+  {
+    "name": "r",
+    "unit": "m",
+    "lo": 0.1,
+    "hi": 5.0,
+    "step": 0.1
+  },
+  {
+    "name": "h",
+    "unit": "m",
+    "lo": 0.1,
+    "hi": 20.0,
+    "step": 0.1
+  }
+],
+"equations": [
+  {
+    "name": "volume",
+    "unit": "m^3",
+    "expr": "pi * r^2 * h"
+  },
+  {
+    "name": "area",
+    "unit": "m^2",
+    "expr": "pi * r^2 + 2 * pi * r * h"
+  }
+],
+"constraints": [
+  {
+    "out": "volume",
+    "op": ">=",
+    "value": 2.0,
+    "unit": "m^3"
+  }
+],
+"objective": "area"
+}

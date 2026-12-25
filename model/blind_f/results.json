@@ -1,0 +1,1499 @@
+{
+ "without": [
+  {
+   "id": 0,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Missing: span (for example in m)', 'Missing: at least one load (permanent line load, imposed line load, uniform line load, point load)']"
+   ],
+   "seconds": 0.5,
+   "peak_mb": 175,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 1,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Missing: span (for example in m)']"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 182,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 2,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Missing: at least one load (permanent line load, imposed line load, uniform line load, point load)']"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 192,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 3,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Missing: at least one load (permanent line load, imposed line load, uniform line load, point load)']"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 192,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 4,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS",
+   "silent": false,
+   "problems": [],
+   "seconds": 1.1,
+   "peak_mb": 279,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 5,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.5,
+   "peak_mb": 285,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 6,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "dead: got 0.0, expected 12000.0"
+   ],
+   "seconds": 0.6,
+   "peak_mb": 284,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 7,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Missing: span (for example in m)', 'Missing: truss height (for example in m)']"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 284,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 8,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "limit sf >= 3 not found"
+   ],
+   "seconds": 0.6,
+   "peak_mb": 292,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 9,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "limit mass <= 0.2 not found"
+   ],
+   "seconds": 0.5,
+   "peak_mb": 297,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 10,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "limit sf_fatigue >= 2.2 not found"
+   ],
+   "seconds": 0.5,
+   "peak_mb": 298,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 11,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS",
+   "silent": true,
+   "problems": [
+    "limit twist <= 0.0139626 not found"
+   ],
+   "seconds": 0.5,
+   "peak_mb": 298,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 12,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.4,
+   "peak_mb": 299,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 13,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.4,
+   "peak_mb": 300,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 14,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Missing: pipe temperature (for example in \u00b0C)']"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 300,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 15,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Missing: pipe temperature (for example in \u00b0C)']"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 300,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 16,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "dz: got 0.0, expected 25",
+    "limit velocity <= 1.4 not found"
+   ],
+   "seconds": 0.4,
+   "peak_mb": 306,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 17,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "limit pressure_drop <= 60000.0 not found"
+   ],
+   "seconds": 0.4,
+   "peak_mb": 306,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 18,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "limit voltage_drop <= 0.03 not found"
+   ],
+   "seconds": 0.4,
+   "peak_mb": 307,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 19,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Connect a language model so FORGE can write a new design model, or supply the governing equations as a JSON model (see docs/USAGE.md).']"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 307,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 20,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "gamma: got 19000.0, expected 18000.0",
+    "q_allow: got 150000.0, expected 130000.0"
+   ],
+   "seconds": 0.6,
+   "peak_mb": 308,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 21,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "z: got 1.0, expected 2",
+    "limit velocity <= 1.5 not found"
+   ],
+   "seconds": 0.5,
+   "peak_mb": 311,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 22,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.6,
+   "peak_mb": 334,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 23,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "stress: No design, expected 70736000.0"
+   ],
+   "seconds": 0.2,
+   "peak_mb": 323,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 24,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.1,
+   "peak_mb": 323,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 25,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.1,
+   "peak_mb": 324,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 26,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.2,
+   "peak_mb": 324,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 27,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "reynolds: No design, expected 2610"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 324,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 28,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.2,
+   "peak_mb": 324,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 29,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "max_moment: No design, expected 48"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 324,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 30,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected diameter 14.51, got No design This problem does not match any design model, table format or equation chain that FORGE has."
+   ],
+   "seconds": 0.1,
+   "peak_mb": 324,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 31,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected area 3.487, got No design This problem does not match any design model, table format or equation chain that FORGE has."
+   ],
+   "seconds": 0.1,
+   "peak_mb": 324,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 32,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected length 2.2364, got No design This problem does not match any design model, table format or equation chain that FORGE has."
+   ],
+   "seconds": 0.1,
+   "peak_mb": 324,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 33,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected volume 84.95, got No design This problem does not match any design model, table format or equation chain that FORGE has. The closest was 'Pipeline and pump duty'."
+   ],
+   "seconds": 0.1,
+   "peak_mb": 324,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 34,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected diameter 0.02257, got No design This problem does not match any design model, table format or equation chain that FORGE has."
+   ],
+   "seconds": 0.1,
+   "peak_mb": 324,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 35,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected mass 5.095, got No design This problem does not match any design model, table format or equation chain that FORGE has. The closest was 'Steel beam'."
+   ],
+   "seconds": 0.1,
+   "peak_mb": 324,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  }
+ ],
+ "with": [
+  {
+   "id": 0,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "dead: got 0.0, expected 5000.0"
+   ],
+   "seconds": 43.3,
+   "peak_mb": 2553,
+   "model": {
+    "calls": 12,
+    "cached": 0,
+    "prompt_tokens": 2590,
+    "completion_tokens": 84,
+    "seconds": 40.37
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 1,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 34.9,
+   "peak_mb": 2616,
+   "model": {
+    "calls": 10,
+    "cached": 0,
+    "prompt_tokens": 2018,
+    "completion_tokens": 70,
+    "seconds": 31.51
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 2,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "dead: got 0.0, expected 6000.0"
+   ],
+   "seconds": 42.7,
+   "peak_mb": 2487,
+   "model": {
+    "calls": 14,
+    "cached": 0,
+    "prompt_tokens": 2546,
+    "completion_tokens": 98,
+    "seconds": 39.36
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 3,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "dead: got 0.0, expected 300",
+    "limit h <= 0.2 not found"
+   ],
+   "seconds": 40.4,
+   "peak_mb": 2551,
+   "model": {
+    "calls": 12,
+    "cached": 0,
+    "prompt_tokens": 2402,
+    "completion_tokens": 84,
+    "seconds": 37.09
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 4,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS",
+   "silent": false,
+   "problems": [],
+   "seconds": 8.0,
+   "peak_mb": 2478,
+   "model": {
+    "calls": 2,
+    "cached": 0,
+    "prompt_tokens": 314,
+    "completion_tokens": 14,
+    "seconds": 5.36
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 5,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 13.2,
+   "peak_mb": 2483,
+   "model": {
+    "calls": 4,
+    "cached": 0,
+    "prompt_tokens": 674,
+    "completion_tokens": 28,
+    "seconds": 10.6
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 6,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "dead: got 0.0, expected 12000.0",
+    "stray inputs: [('w', 12000.0)]"
+   ],
+   "seconds": 16.6,
+   "peak_mb": 2488,
+   "model": {
+    "calls": 4,
+    "cached": 0,
+    "prompt_tokens": 888,
+    "completion_tokens": 28,
+    "seconds": 13.9
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 7,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 28.2,
+   "peak_mb": 2487,
+   "model": {
+    "calls": 8,
+    "cached": 0,
+    "prompt_tokens": 1560,
+    "completion_tokens": 56,
+    "seconds": 24.41
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 8,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "limit sf >= 3 not found"
+   ],
+   "seconds": 8.1,
+   "peak_mb": 2485,
+   "model": {
+    "calls": 2,
+    "cached": 0,
+    "prompt_tokens": 336,
+    "completion_tokens": 14,
+    "seconds": 5.83
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 9,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 13.4,
+   "peak_mb": 2488,
+   "model": {
+    "calls": 4,
+    "cached": 0,
+    "prompt_tokens": 654,
+    "completion_tokens": 28,
+    "seconds": 10.65
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 10,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 15.2,
+   "peak_mb": 2549,
+   "model": {
+    "calls": 4,
+    "cached": 0,
+    "prompt_tokens": 798,
+    "completion_tokens": 28,
+    "seconds": 12.57
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 11,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS",
+   "silent": true,
+   "problems": [
+    "limit twist <= 0.0139626 not found"
+   ],
+   "seconds": 0.4,
+   "peak_mb": 328,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 12,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 9.7,
+   "peak_mb": 2487,
+   "model": {
+    "calls": 2,
+    "cached": 0,
+    "prompt_tokens": 468,
+    "completion_tokens": 14,
+    "seconds": 7.55
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 13,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 17.5,
+   "peak_mb": 2491,
+   "model": {
+    "calls": 4,
+    "cached": 0,
+    "prompt_tokens": 924,
+    "completion_tokens": 28,
+    "seconds": 14.88
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 14,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 19.9,
+   "peak_mb": 2486,
+   "model": {
+    "calls": 6,
+    "cached": 0,
+    "prompt_tokens": 1114,
+    "completion_tokens": 42,
+    "seconds": 17.33
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 15,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 25.7,
+   "peak_mb": 2549,
+   "model": {
+    "calls": 8,
+    "cached": 0,
+    "prompt_tokens": 1504,
+    "completion_tokens": 56,
+    "seconds": 23.16
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 16,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "limit velocity <= 1.4 not found"
+   ],
+   "seconds": 21.1,
+   "peak_mb": 2551,
+   "model": {
+    "calls": 6,
+    "cached": 0,
+    "prompt_tokens": 1168,
+    "completion_tokens": 42,
+    "seconds": 18.52
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 17,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 19.7,
+   "peak_mb": 2490,
+   "model": {
+    "calls": 6,
+    "cached": 0,
+    "prompt_tokens": 1094,
+    "completion_tokens": 42,
+    "seconds": 17.12
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 18,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 21.4,
+   "peak_mb": 2550,
+   "model": {
+    "calls": 6,
+    "cached": 0,
+    "prompt_tokens": 1192,
+    "completion_tokens": 42,
+    "seconds": 18.69
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 19,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 28.4,
+   "peak_mb": 2687,
+   "model": {
+    "calls": 8,
+    "cached": 0,
+    "prompt_tokens": 1590,
+    "completion_tokens": 60,
+    "seconds": 25.77
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 20,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 21.2,
+   "peak_mb": 2496,
+   "model": {
+    "calls": 6,
+    "cached": 0,
+    "prompt_tokens": 1190,
+    "completion_tokens": 42,
+    "seconds": 18.47
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 21,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "z: got 1.0, expected 2"
+   ],
+   "seconds": 20.9,
+   "peak_mb": 2494,
+   "model": {
+    "calls": 6,
+    "cached": 0,
+    "prompt_tokens": 1144,
+    "completion_tokens": 42,
+    "seconds": 18.18
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 22,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 14.6,
+   "peak_mb": 2494,
+   "model": {
+    "calls": 4,
+    "cached": 0,
+    "prompt_tokens": 732,
+    "completion_tokens": 28,
+    "seconds": 11.73
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 23,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 12.1,
+   "peak_mb": 2491,
+   "model": {
+    "calls": 4,
+    "cached": 0,
+    "prompt_tokens": 590,
+    "completion_tokens": 28,
+    "seconds": 9.64
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 24,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.1,
+   "peak_mb": 338,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 25,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.1,
+   "peak_mb": 338,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 26,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.1,
+   "peak_mb": 338,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 27,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 25.9,
+   "peak_mb": 2498,
+   "model": {
+    "calls": 8,
+    "cached": 0,
+    "prompt_tokens": 1502,
+    "completion_tokens": 56,
+    "seconds": 23.57
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 28,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.2,
+   "peak_mb": 343,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 29,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "max_moment: No design, expected 48"
+   ],
+   "seconds": 18.8,
+   "peak_mb": 2500,
+   "model": {
+    "calls": 6,
+    "cached": 0,
+    "prompt_tokens": 1056,
+    "completion_tokens": 42,
+    "seconds": 16.5
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 30,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected diameter 14.51, got No design This problem does not match any design model, table format or equation chain that FORGE has."
+   ],
+   "seconds": 70.9,
+   "peak_mb": 2781,
+   "model": {
+    "calls": 7,
+    "cached": 0,
+    "prompt_tokens": 1954,
+    "completion_tokens": 704,
+    "seconds": 68.56
+   },
+   "rejected": [
+    "lift uses 'rho_out' before it is defined",
+    "'expr'",
+    "Expecting ',' delimiter: line 29 column 18 (char 450)"
+   ],
+   "failed": [
+    "the model did not produce a valid answer"
+   ]
+  },
+  {
+   "id": 31,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected area 3.487, got No design This problem does not match any design model, table format or equation chain that FORGE has."
+   ],
+   "seconds": 55.6,
+   "peak_mb": 2715,
+   "model": {
+    "calls": 5,
+    "cached": 0,
+    "prompt_tokens": 1463,
+    "completion_tokens": 578,
+    "seconds": 53.31
+   },
+   "rejected": [
+    "volume uses 'r' before it is defined",
+    "constraint on unknown quantity: {'out': 'volume', 'op': '=', 'value': 0.5, 'unit': 'm^3'}",
+    "volume uses 'r' before it is defined"
+   ],
+   "failed": [
+    "the model did not produce a valid answer"
+   ]
+  },
+  {
+   "id": 32,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected length 2.2364, got No design This problem does not match any design model, table format or equation chain that FORGE has."
+   ],
+   "seconds": 57.4,
+   "peak_mb": 2648,
+   "model": {
+    "calls": 5,
+    "cached": 0,
+    "prompt_tokens": 1527,
+    "completion_tokens": 587,
+    "seconds": 55.15
+   },
+   "rejected": [
+    "units do not balance in: period = 2 * pi * sqrt(L / 9.81)",
+    "units do not balance in: period = 2 * pi * sqrt(L / 9.81)",
+    "units do not balance in: period = 2 * pi * sqrt(L / 9.81)"
+   ],
+   "failed": [
+    "the model did not produce a valid answer"
+   ]
+  },
+  {
+   "id": 33,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected volume 84.95, got No design This problem does not match any design model, table format or equation chain that FORGE has. The closest was 'Pipeline and pump duty'."
+   ],
+   "seconds": 50.6,
+   "peak_mb": 2719,
+   "model": {
+    "calls": 7,
+    "cached": 0,
+    "prompt_tokens": 1923,
+    "completion_tokens": 385,
+    "seconds": 48.31
+   },
+   "rejected": [
+    "energy uses 'density' before it is defined",
+    "energy uses 'density' before it is defined",
+    "energy uses 'density' before it is defined"
+   ],
+   "failed": [
+    "the model did not produce a valid answer"
+   ]
+  },
+  {
+   "id": 34,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected diameter 0.02257, got No design This problem does not match any design model, table format or equation chain that FORGE has."
+   ],
+   "seconds": 79.8,
+   "peak_mb": 2793,
+   "model": {
+    "calls": 9,
+    "cached": 0,
+    "prompt_tokens": 2210,
+    "completion_tokens": 818,
+    "seconds": 77.45
+   },
+   "rejected": [
+    "current_density uses 'I' before it is defined",
+    "current_density uses 'I' before it is defined",
+    "current_density uses 'I' before it is defined"
+   ],
+   "failed": [
+    "the model did not produce a valid answer"
+   ]
+  },
+  {
+   "id": 35,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected mass 5.095, got No design This problem does not match any design model, table format or equation chain that FORGE has. The closest was 'Steel beam'."
+   ],
+   "seconds": 93.5,
+   "peak_mb": 2864,
+   "model": {
+    "calls": 7,
+    "cached": 0,
+    "prompt_tokens": 1932,
+    "completion_tokens": 1079,
+    "seconds": 91.16
+   },
+   "rejected": [
+    "'lo'",
+    "kinetic_energy uses 'm_car' before it is defined",
+    "Sympify of expression 'could not parse ' temperature_rise <'' failed, because of exception being raised:\nSyntaxError: invalid syntax (<string>, line 1)"
+   ],
+   "failed": [
+    "the model did not produce a valid answer"
+   ]
+  }
+ ]
+}

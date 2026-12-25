@@ -1,0 +1,22 @@
+{
+"title": "Hot-air balloon diameter calculation",
+"parameters": [],
+"variables": [
+  {
+    "name": "d",
+    "unit": "m",
+    "lo": 1,
+    "hi": 100,
+    "step": 0.1
+  }
+],
+"equations": [
+  {
+    "name": "lift",
+    "unit": "N",
+    "expr": "rho_out * pi * (d / 2) ** 2 * d * (rho_out - rho_in)"
+  }
+],
+"constraints": [],
+"objective": "d"
+}

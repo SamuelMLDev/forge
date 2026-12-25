@@ -1,0 +1,14 @@
+{
+"title": "Hydrostatic Pressure Calculation",
+"parameters": [],
+"variables": [],
+"equations": [
+  {
+    "name": "pressure",
+    "unit": "kPa",
+    "expr": "rho * g * h"
+  }
+],
+"constraints": [],
+"objective": "pressure"
+}

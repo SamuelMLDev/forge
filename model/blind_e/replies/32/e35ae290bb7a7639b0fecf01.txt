@@ -1,0 +1,57 @@
+{
+"title": "Flywheel Design",
+"parameters": [],
+"variables": [],
+"equations": [
+  {
+    "name": "moment_of_inertia",
+    "unit": "kg*m^2",
+    "expr": "0.5 * mass * radius**2"
+  },
+  {
+    "name": "energy",
+    "unit": "J",
+    "expr": "0.5 * mass * omega**2 * radius**2"
+  },
+  {
+    "name": "density",
+    "unit": "kg/m^3",
+    "expr": "7850"
+  },
+  {
+    "name": "thickness",
+    "unit": "m",
+    "expr": "0.04"
+  },
+  {
+    "name": "mass",
+    "unit": "kg",
+    "expr": "density * thickness * pi * radius**2"
+  },
+  {
+    "name": "omega",
+    "unit": "rad/s",
+    "expr": "157"
+  },
+  {
+    "name": "required_energy",
+    "unit": "J",
+    "expr": "20000"
+  }
+],
+"constraints": [
+  {
+    "out": "radius",
+    "op": ">=",
+    "value": 0,
+    "unit": "m"
+  },
+  {
+    "out": "energy",
+    "op": ">=",
+    "value": 20000,
+    "unit": "J"
+  }
+],
+"objective": "radius"
+}

@@ -1,0 +1,44 @@
+{
+"title": "Hot-air balloon diameter calculation",
+"parameters": [],
+"variables": [
+  {
+    "name": "d",
+    "unit": "m",
+    "lo": 1,
+    "hi": 100,
+    "step": 0.1
+  }
+],
+"equations": [
+  {
+    "name": "lift",
+    "unit": "N",
+    "expr": "pi * d**3 * (rho_out - rho_in) / 6"
+  },
+  {
+    "name": "density_diff",
+    "unit": "kg/m3",
+    "expr": "rho_out - rho_in"
+  },
+  {
+    "name": "rho_out",
+    "unit": "kg/m3",
+    "value": 1.2
+  },
+  {
+    "name": "rho_in",
+    "unit": "kg/m3",
+    "value": 0.95
+  }
+],
+"constraints": [
+  {
+    "out": "lift",
+    "op": "=",
+    "value": 400,
+    "unit": "N"
+  }
+],
+"objective": "d"
+}

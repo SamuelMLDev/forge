@@ -1,0 +1,65 @@
+{
+"title": "Parachute Diameter Design",
+"parameters": [
+  {
+    "name": "weight",
+    "unit": "kg",
+    "value": 95
+  },
+  {
+    "name": "max_speed",
+    "unit": "m/s",
+    "value": 5.5
+  },
+  {
+    "name": "air_density",
+    "unit": "kg/m3",
+    "value": 1.2
+  },
+  {
+    "name": "drag_coefficient",
+    "unit": "dimensionless",
+    "value": 1.4
+  },
+  {
+    "name": "gravity",
+    "unit": "m/s2",
+    "value": 9.81
+  }
+],
+"variables": [
+  {
+    "name": "d",
+    "unit": "m",
+    "lo": 0.01,
+    "hi": 100,
+    "step": 0.01
+  }
+],
+"equations": [
+  {
+    "name": "weight",
+    "unit": "N",
+    "expr": "weight * gravity"
+  },
+  {
+    "name": "drag_force",
+    "unit": "N",
+    "expr": "0.5 * air_density * (pi * d**2) * drag_coefficient * max_speed**2"
+  },
+  {
+    "name": "equilibrium",
+    "unit": "N",
+    "expr": "weight - drag_force = 0"
+  }
+],
+"constraints": [
+  {
+    "out": "d",
+    "op": ">=",
+    "value": 0.01,
+    "unit": "m"
+  }
+],
+"objective": "d"
+}

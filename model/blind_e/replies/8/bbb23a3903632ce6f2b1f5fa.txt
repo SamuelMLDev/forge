@@ -1,0 +1,58 @@
+{
+"title": "Camera blur limit calculation",
+"parameters": [
+  {
+    "name": "F",
+    "unit": "N",
+    "value": 90
+  },
+  {
+    "name": "d",
+    "unit": "mm",
+    "lo": 0,
+    "hi": 220,
+    "step": 0.1
+  }
+],
+"variables": [
+  {
+    "name": "d",
+    "unit": "mm",
+    "lo": 0,
+    "hi": 220,
+    "step": 0.1
+  }
+],
+"equations": [
+  {
+    "name": "delta_d",
+    "unit": "mm",
+    "expr": "d - 220"
+  },
+  {
+    "name": "blur_limit",
+    "unit": "mm",
+    "expr": "0.2"
+  },
+  {
+    "name": "is_blurred",
+    "unit": "boolean",
+    "expr": "delta_d > blur_limit"
+  }
+],
+"constraints": [
+  {
+    "out": "delta_d",
+    "op": ">=",
+    "value": 0,
+    "unit": "mm"
+  },
+  {
+    "out": "blur_limit",
+    "op": "=",
+    "value": 0.2,
+    "unit": "mm"
+  }
+],
+"objective": "d"
+}

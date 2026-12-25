@@ -1,0 +1,153 @@
+{
+"title": "Spherical Buoy Diameter",
+"parameters": [],
+"variables": [
+  {
+    "name": "rho",
+    "unit": "kg/m3",
+    "lo": 1000,
+    "hi": 12000,
+    "step": 100
+  },
+  {
+    "name": "g",
+    "unit": "m/s2",
+    "value": 9.81
+  },
+  {
+    "name": "V",
+    "unit": "m3",
+    "lo": 0.000001,
+    "hi": 0.001,
+    "step": 0.000001
+  },
+  {
+    "name": "m",
+    "unit": "m",
+    "lo": 0.001,
+    "hi": 0.1,
+    "step": 0.0001
+  }
+],
+"equations": [
+  {
+    "name": "buoyancy_force",
+    "unit": "N",
+    "expr": "rho * V * g"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {
+    "name": "buoyancy_capacity",
+    "unit": "N",
+    "expr": "150 * 1.5"
+  },
+  {

@@ -1,0 +1,45 @@
+{
+"title": "Parachute Diameter Design",
+"parameters": [],
+"variables": [
+  {
+    "name": "d",
+    "unit": "m",
+    "lo": 0.1,
+    "hi": 100,
+    "step": 0.01
+  }
+],
+"equations": [
+  {
+    "name": "weight",
+    "unit": "N",
+    "expr": "95 * 9.81"
+  },
+  {
+    "name": "drag",
+    "unit": "N",
+    "expr": "0.5 * 1.2 * 1.4 * Math.pow(d, 2)"
+  },
+  {
+    "name": "equilibrium",
+    "unit": "N",
+    "expr": "drag == weight"
+  }
+],
+"constraints": [
+  {
+    "out": "d",
+    "op": ">=",
+    "value": 0.1,
+    "unit": "m"
+  },
+  {
+    "out": "d",
+    "op": "<=",
+    "value": 100,
+    "unit": "m"
+  }
+],
+"objective": "d"
+}

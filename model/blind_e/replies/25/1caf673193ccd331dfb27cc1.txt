@@ -1,0 +1,29 @@
+{
+"title": "Hydrostatic Pressure Calculation",
+"parameters": [],
+"variables": [],
+"equations": [
+  {
+    "name": "rho",
+    "unit": "kg/m^3",
+    "expr": "1000"
+  },
+  {
+    "name": "g",
+    "unit": "m/s^2",
+    "expr": "9.81"
+  },
+  {
+    "name": "h",
+    "unit": "m",
+    "expr": "30"
+  },
+  {
+    "name": "P",
+    "unit": "Pa",
+    "expr": "rho * g * h"
+  }
+],
+"constraints": [],
+"objective": "P"
+}

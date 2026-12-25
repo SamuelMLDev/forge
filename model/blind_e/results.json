@@ -1,0 +1,1515 @@
+{
+ "without": [
+  {
+   "id": 0,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Missing: span (for example in m)', 'Missing: at least one load (permanent line load, imposed line load, uniform line load, point load)']"
+   ],
+   "seconds": 0.5,
+   "peak_mb": 175,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 1,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "limit deflection <= 0.02 not found"
+   ],
+   "seconds": 1.8,
+   "peak_mb": 271,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 2,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Missing: span (for example in m)']"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 277,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 3,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Missing: at least one load (permanent line load, imposed line load, uniform line load, point load)']"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 282,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 4,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Connect a language model so FORGE can write a new design model, or supply the governing equations as a JSON model (see docs/USAGE.md).']"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 287,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 5,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "ends: got pinned-pinned, expected fixed-free"
+   ],
+   "seconds": 0.4,
+   "peak_mb": 285,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 6,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "dead: got 7000.0, expected 9000.0",
+    "live: got 0.0, expected 7000.0"
+   ],
+   "seconds": 0.7,
+   "peak_mb": 283,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 7,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Missing: span (for example in m)', 'Missing: truss height (for example in m)', 'Missing: at least one load (permanent line load, imposed line load, uniform line load, load at each loaded node)']"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 283,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 8,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Connect a language model so FORGE can write a new design model, or supply the governing equations as a JSON model (see docs/USAGE.md).']"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 283,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 9,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Connect a language model so FORGE can write a new design model, or supply the governing equations as a JSON model (see docs/USAGE.md).']"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 285,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 10,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "limit sf_fatigue >= 2 not found"
+   ],
+   "seconds": 0.5,
+   "peak_mb": 285,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 11,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.5,
+   "peak_mb": 288,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 12,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "limit sf_yield >= 3 not found"
+   ],
+   "seconds": 0.4,
+   "peak_mb": 288,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 13,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.4,
+   "peak_mb": 288,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 14,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "limit heat_loss <= 35 not found"
+   ],
+   "seconds": 0.4,
+   "peak_mb": 285,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 15,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "limit surface_temp <= 313.15 not found"
+   ],
+   "seconds": 0.4,
+   "peak_mb": 288,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 16,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.4,
+   "peak_mb": 287,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 17,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Missing: pipe length (for example in m)']"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 291,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 18,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.4,
+   "peak_mb": 292,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 19,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "limit voltage_drop <= 0.05 not found"
+   ],
+   "seconds": 0.4,
+   "peak_mb": 290,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 20,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "gamma: got 19000.0, expected 18500.0"
+   ],
+   "seconds": 0.6,
+   "peak_mb": 295,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 21,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Missing: bed slope']"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 299,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 22,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.6,
+   "peak_mb": 312,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 23,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "elongation: No design, expected 0.0025465"
+   ],
+   "seconds": 0.3,
+   "peak_mb": 296,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 24,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.1,
+   "peak_mb": 299,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 25,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "hydro_pressure: No design, expected 294300"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 304,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 26,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "spring_k: No design, expected 2500"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 310,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 27,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.2,
+   "peak_mb": 316,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 28,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "heat_rate: No design, expected 2400"
+   ],
+   "seconds": 0.1,
+   "peak_mb": 316,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 29,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.2,
+   "peak_mb": 316,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 30,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected diameter 6.835, got No design This problem does not match any design model, table format or equation chain that FORGE has."
+   ],
+   "seconds": 0.1,
+   "peak_mb": 316,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 31,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected area 6.975, got No design This problem does not match any design model, table format or equation chain that FORGE has. The closest was 'Cylindrical pressure shell'."
+   ],
+   "seconds": 0.1,
+   "peak_mb": 316,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 32,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected radius 0.2395, got No design This problem does not match any design model, table format or equation chain that FORGE has. The closest was 'Steel beam'."
+   ],
+   "seconds": 0.1,
+   "peak_mb": 322,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 33,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected diameter 0.7484, got No design This problem does not match any design model, table format or equation chain that FORGE has. The closest was 'Pipeline and pump duty'."
+   ],
+   "seconds": 0.1,
+   "peak_mb": 327,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 34,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected turns 636.6, got No design This problem does not match any design model, table format or equation chain that FORGE has."
+   ],
+   "seconds": 0.1,
+   "peak_mb": 327,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 35,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected diameter 0.02821, got No design This problem does not match any design model, table format or equation chain that FORGE has. The closest was 'Pipeline and pump duty'."
+   ],
+   "seconds": 0.1,
+   "peak_mb": 327,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  }
+ ],
+ "with": [
+  {
+   "id": 0,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "dead: got 0.0, expected 7000.0"
+   ],
+   "seconds": 44.5,
+   "peak_mb": 2557,
+   "model": {
+    "calls": 12,
+    "cached": 0,
+    "prompt_tokens": 2638,
+    "completion_tokens": 84,
+    "seconds": 41.12
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 1,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 21.8,
+   "peak_mb": 2557,
+   "model": {
+    "calls": 6,
+    "cached": 0,
+    "prompt_tokens": 1172,
+    "completion_tokens": 42,
+    "seconds": 18.56
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 2,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "live: got 0.0, expected 5000.0",
+    "limit depth <= 0.28 not found",
+    "stray inputs: [('Lb', 0.28), ('w', 5000.0)]"
+   ],
+   "seconds": 35.2,
+   "peak_mb": 2559,
+   "model": {
+    "calls": 10,
+    "cached": 0,
+    "prompt_tokens": 2034,
+    "completion_tokens": 70,
+    "seconds": 31.79
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 3,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "dead: got 0.0, expected 350"
+   ],
+   "seconds": 45.4,
+   "peak_mb": 2499,
+   "model": {
+    "calls": 12,
+    "cached": 0,
+    "prompt_tokens": 2496,
+    "completion_tokens": 84,
+    "seconds": 38.12
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 4,
+   "kind": "brief",
+   "ok": false,
+   "status": "FAIL",
+   "silent": false,
+   "problems": [
+    "used declared: FAIL No available size meets every requirement. The blocking one is C1 (Stress \u2264 250 MPa): without it, d 100 mm would pass everything else and reach 1.369e+07 MPa."
+   ],
+   "seconds": 52.4,
+   "peak_mb": 2758,
+   "model": {
+    "calls": 9,
+    "cached": 0,
+    "prompt_tokens": 1899,
+    "completion_tokens": 366,
+    "seconds": 49.99
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 5,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 18.8,
+   "peak_mb": 2493,
+   "model": {
+    "calls": 6,
+    "cached": 0,
+    "prompt_tokens": 1012,
+    "completion_tokens": 42,
+    "seconds": 16.05
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 6,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "dead: got 7000.0, expected 9000.0",
+    "live: got 0.0, expected 7000.0",
+    "stray inputs: [('w', 9000.0)]"
+   ],
+   "seconds": 17.3,
+   "peak_mb": 2497,
+   "model": {
+    "calls": 4,
+    "cached": 0,
+    "prompt_tokens": 908,
+    "completion_tokens": 28,
+    "seconds": 14.48
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 7,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "dead: got 0.0, expected 2000.0",
+    "stray inputs: [('w', 2000.0)]"
+   ],
+   "seconds": 32.6,
+   "peak_mb": 2559,
+   "model": {
+    "calls": 10,
+    "cached": 0,
+    "prompt_tokens": 1892,
+    "completion_tokens": 70,
+    "seconds": 29.12
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 8,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "used None: BLOCKED ['Connect a language model so FORGE can write a new design model, or supply the governing equations as a JSON model (see docs/USAGE.md).']"
+   ],
+   "seconds": 73.6,
+   "peak_mb": 2701,
+   "model": {
+    "calls": 5,
+    "cached": 0,
+    "prompt_tokens": 1592,
+    "completion_tokens": 848,
+    "seconds": 71.31
+   },
+   "rejected": [
+    "specification is incomplete or uses an unknown unit: 'boolean' is not defined in the unit registry",
+    "units do not balance in: delta_d = F / (0.5 * pi * d)",
+    "bad or repeated name: delta_d"
+   ],
+   "failed": [
+    "the model did not produce a valid answer"
+   ]
+  },
+  {
+   "id": 9,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 32.1,
+   "peak_mb": 2694,
+   "model": {
+    "calls": 8,
+    "cached": 0,
+    "prompt_tokens": 1804,
+    "completion_tokens": 61,
+    "seconds": 29.3
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 10,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 9.8,
+   "peak_mb": 2494,
+   "model": {
+    "calls": 2,
+    "cached": 0,
+    "prompt_tokens": 428,
+    "completion_tokens": 14,
+    "seconds": 7.19
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 11,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 9.7,
+   "peak_mb": 2493,
+   "model": {
+    "calls": 2,
+    "cached": 0,
+    "prompt_tokens": 414,
+    "completion_tokens": 14,
+    "seconds": 7.07
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 12,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 16.1,
+   "peak_mb": 2560,
+   "model": {
+    "calls": 4,
+    "cached": 0,
+    "prompt_tokens": 810,
+    "completion_tokens": 28,
+    "seconds": 13.53
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 13,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 9.5,
+   "peak_mb": 2493,
+   "model": {
+    "calls": 2,
+    "cached": 0,
+    "prompt_tokens": 406,
+    "completion_tokens": 14,
+    "seconds": 6.91
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 14,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 8.6,
+   "peak_mb": 2491,
+   "model": {
+    "calls": 2,
+    "cached": 0,
+    "prompt_tokens": 360,
+    "completion_tokens": 14,
+    "seconds": 6.08
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 15,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "limit surface_temp <= 313.15 not found"
+   ],
+   "seconds": 9.1,
+   "peak_mb": 2492,
+   "model": {
+    "calls": 2,
+    "cached": 0,
+    "prompt_tokens": 378,
+    "completion_tokens": 14,
+    "seconds": 6.49
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 16,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.4,
+   "peak_mb": 337,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 17,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 23.6,
+   "peak_mb": 2561,
+   "model": {
+    "calls": 6,
+    "cached": 0,
+    "prompt_tokens": 1288,
+    "completion_tokens": 42,
+    "seconds": 20.9
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 18,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 8.9,
+   "peak_mb": 2492,
+   "model": {
+    "calls": 2,
+    "cached": 0,
+    "prompt_tokens": 374,
+    "completion_tokens": 14,
+    "seconds": 6.33
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 19,
+   "kind": "brief",
+   "ok": false,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [
+    "limit voltage_drop <= 0.05 not found"
+   ],
+   "seconds": 8.0,
+   "peak_mb": 2489,
+   "model": {
+    "calls": 2,
+    "cached": 0,
+    "prompt_tokens": 316,
+    "completion_tokens": 14,
+    "seconds": 5.43
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 20,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 15.9,
+   "peak_mb": 2495,
+   "model": {
+    "calls": 4,
+    "cached": 0,
+    "prompt_tokens": 822,
+    "completion_tokens": 28,
+    "seconds": 13.15
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 21,
+   "kind": "brief",
+   "ok": false,
+   "status": "FAIL",
+   "silent": false,
+   "problems": [
+    "S: got 1.0, expected 0.00125"
+   ],
+   "seconds": 49.7,
+   "peak_mb": 2565,
+   "model": {
+    "calls": 14,
+    "cached": 0,
+    "prompt_tokens": 3054,
+    "completion_tokens": 98,
+    "seconds": 46.98
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 22,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 8.7,
+   "peak_mb": 2491,
+   "model": {
+    "calls": 2,
+    "cached": 0,
+    "prompt_tokens": 344,
+    "completion_tokens": 14,
+    "seconds": 5.89
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 23,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "elongation: No design, expected 0.0025465"
+   ],
+   "seconds": 130.9,
+   "peak_mb": 2652,
+   "model": {
+    "calls": 3,
+    "cached": 0,
+    "prompt_tokens": 929,
+    "completion_tokens": 2012,
+    "seconds": 128.6
+   },
+   "rejected": [
+    "Expecting ',' delimiter: line 59 column 4 (char 812)",
+    "bad or repeated name: delta_L",
+    "bad or repeated name: delta_L"
+   ],
+   "failed": [
+    "the model did not produce a valid answer"
+   ]
+  },
+  {
+   "id": 24,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.1,
+   "peak_mb": 343,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 25,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 32.2,
+   "peak_mb": 2503,
+   "model": {
+    "calls": 3,
+    "cached": 0,
+    "prompt_tokens": 890,
+    "completion_tokens": 349,
+    "seconds": 30.31
+   },
+   "rejected": [
+    "pressure uses 'rho' before it is defined",
+    "pressure uses 'rho' before it is defined"
+   ],
+   "failed": []
+  },
+  {
+   "id": 26,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "spring_k: No design, expected 2500"
+   ],
+   "seconds": 60.7,
+   "peak_mb": 2569,
+   "model": {
+    "calls": 7,
+    "cached": 4,
+    "prompt_tokens": 1488,
+    "completion_tokens": 691,
+    "seconds": 58.38
+   },
+   "rejected": [
+    "stiffness uses 'd' before it is defined",
+    "stiffness uses 'd' before it is defined",
+    "stiffness uses 'd' before it is defined"
+   ],
+   "failed": [
+    "the model did not produce a valid answer"
+   ]
+  },
+  {
+   "id": 27,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.2,
+   "peak_mb": 344,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 28,
+   "kind": "brief",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "heat_rate: No design, expected 2400"
+   ],
+   "seconds": 8.9,
+   "peak_mb": 2500,
+   "model": {
+    "calls": 2,
+    "cached": 0,
+    "prompt_tokens": 394,
+    "completion_tokens": 14,
+    "seconds": 6.6
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 29,
+   "kind": "brief",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 0.2,
+   "peak_mb": 348,
+   "model": {
+    "calls": 0,
+    "cached": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 30,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected diameter 6.835, got No design This problem does not match any design model, table format or equation chain that FORGE has."
+   ],
+   "seconds": 114.7,
+   "peak_mb": 2853,
+   "model": {
+    "calls": 11,
+    "cached": 0,
+    "prompt_tokens": 2772,
+    "completion_tokens": 1261,
+    "seconds": 112.28
+   },
+   "rejected": [
+    "Sympify of expression 'could not parse 'weight - drag_force = 0'' failed, because of exception being raised:\nSyntaxError: invalid syntax (<string>, line 1)",
+    "weight uses 'weight' before it is defined",
+    "units do not balance in: weight = 95 * 9.81"
+   ],
+   "failed": [
+    "the model did not produce a valid answer"
+   ]
+  },
+  {
+   "id": 31,
+   "kind": "novel",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 32.1,
+   "peak_mb": 2642,
+   "model": {
+    "calls": 3,
+    "cached": 0,
+    "prompt_tokens": 819,
+    "completion_tokens": 293,
+    "seconds": 29.73
+   },
+   "rejected": [],
+   "failed": []
+  },
+  {
+   "id": 32,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected radius 0.2395, got No design This problem does not match any design model, table format or equation chain that FORGE has. The closest was 'Steel beam'."
+   ],
+   "seconds": 106.8,
+   "peak_mb": 2850,
+   "model": {
+    "calls": 9,
+    "cached": 0,
+    "prompt_tokens": 2512,
+    "completion_tokens": 1195,
+    "seconds": 104.45
+   },
+   "rejected": [
+    "moment_of_inertia uses 'mass' before it is defined",
+    "'expr'",
+    "units do not balance in: kinetic_energy = 0.5 * mass * angular_velocity**2"
+   ],
+   "failed": [
+    "the model did not produce a valid answer"
+   ]
+  },
+  {
+   "id": 33,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected diameter 0.7484, got No design This problem does not match any design model, table format or equation chain that FORGE has. The closest was 'Pipeline and pump duty'."
+   ],
+   "seconds": 158.9,
+   "peak_mb": 2864,
+   "model": {
+    "calls": 11,
+    "cached": 0,
+    "prompt_tokens": 2751,
+    "completion_tokens": 2026,
+    "seconds": 156.53
+   },
+   "rejected": [
+    "Expecting ',' delimiter: line 152 column 4 (char 2435)",
+    "units do not balance in: buoyant_force = 4/3 * pi * d**3 * rho",
+    "buoyant_force uses 'rho' before it is defined"
+   ],
+   "failed": [
+    "the model did not produce a valid answer"
+   ]
+  },
+  {
+   "id": 34,
+   "kind": "novel",
+   "ok": false,
+   "status": "BLOCKED",
+   "silent": false,
+   "problems": [
+    "expected turns 636.6, got No design This problem does not match any design model, table format or equation chain that FORGE has."
+   ],
+   "seconds": 117.0,
+   "peak_mb": 2851,
+   "model": {
+    "calls": 13,
+    "cached": 0,
+    "prompt_tokens": 3441,
+    "completion_tokens": 1152,
+    "seconds": 114.67
+   },
+   "rejected": [
+    "specification is incomplete or uses an unknown unit: 'turnsecond' is not defined in the unit registry",
+    "specification is incomplete or uses an unknown unit: 'turnsecond' is not defined in the unit registry",
+    "specification is incomplete or uses an unknown unit: 'turnsecond' is not defined in the unit registry"
+   ],
+   "failed": [
+    "the model did not produce a valid answer"
+   ]
+  },
+  {
+   "id": 35,
+   "kind": "novel",
+   "ok": true,
+   "status": "PASS WITH GAPS",
+   "silent": false,
+   "problems": [],
+   "seconds": 50.4,
+   "peak_mb": 2774,
+   "model": {
+    "calls": 9,
+    "cached": 0,
+    "prompt_tokens": 1947,
+    "completion_tokens": 339,
+    "seconds": 48.54
+   },
+   "rejected": [],
+   "failed": []
+  }
+ ]
+}

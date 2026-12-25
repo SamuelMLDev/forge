@@ -1,0 +1,19 @@
+{
+"title": "Water Storage Tank Volume",
+"parameters": [],
+"variables": [],
+"equations": [
+  {
+    "name": "energy",
+    "unit": "MJ",
+    "expr": "density * gravity * height * volume"
+  },
+  {
+    "name": "volume",
+    "unit": "m3",
+    "expr": "energy / (density * gravity * height)"
+  }
+  ],
+  "constraints": [],
+  "objective": "volume"
+}
