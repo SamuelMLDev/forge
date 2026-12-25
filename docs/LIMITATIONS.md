@@ -4,7 +4,7 @@
 
 **Its range is limited.** It has 14 design models, frame and circuit analysis, and 51 equations. Outside those it says BLOCKED unless you supply equations or connect a language model. It does not design whole buildings, machines, vehicles, circuit boards or control systems.
 
-**It has not been run with a real language model.** The connection was tested against a scripted server. How well any particular model reads briefs or proposes equations is unknown until you measure it.
+**The free language model is small.** It reads everyday wording much better than the rules alone, but still got 9 of 30 new briefs wrong. It cannot reliably write equations for new kinds of problem. Anything it contributed is listed under Assumptions, and the result is never better than PASS WITH GAPS.
 
 **Equations you or a language model supply are only partly checked.** FORGE checks units and arithmetic. It cannot tell that the physics is wrong if the units balance. These results never score better than PASS WITH GAPS.
 
@@ -18,6 +18,6 @@
 
 **3-D simulation covers plate brackets only.** The other models rely on their two calculation methods.
 
-**The reader makes mistakes.** Any value with a unit that it did not use is listed and lowers the result to PASS WITH GAPS. A unitless value can still be missed without a warning. Compare the Inputs table with your brief.
+**The reader makes mistakes.** Any value with a unit that it did not use is listed and lowers the result to PASS WITH GAPS. Plain numbers without a unit are listed too. A value can still land in the wrong place without a warning. Compare the Inputs table with your brief.
 
 **Sandboxing of generated tools** uses a code allow-list, process limits and, where the system allows it, a separate network namespace. It is not a security boundary against a determined attacker.

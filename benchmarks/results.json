@@ -3,8 +3,8 @@
  "tasks": 56,
  "solved": 56,
  "infeasible_reported": 0,
- "median_seconds": 0.7,
- "max_seconds": 17.5,
+ "median_seconds": 0.8,
+ "max_seconds": 24.8,
  "peak_mb": 963,
  "rows": [
   {
@@ -14,8 +14,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 1.6,
-   "peak_mb": 256
+   "seconds": 2.1,
+   "peak_mb": 255
   },
   {
    "task": 1,
@@ -24,7 +24,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 7.1,
+   "seconds": 10.1,
    "peak_mb": 761
   },
   {
@@ -34,8 +34,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.3,
-   "peak_mb": 285
+   "seconds": 0.4,
+   "peak_mb": 284
   },
   {
    "task": 3,
@@ -44,8 +44,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.5,
-   "peak_mb": 285
+   "seconds": 0.6,
+   "peak_mb": 284
   },
   {
    "task": 4,
@@ -54,8 +54,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 1.4,
-   "peak_mb": 294
+   "seconds": 1.5,
+   "peak_mb": 293
   },
   {
    "task": 5,
@@ -64,8 +64,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 15.0,
-   "peak_mb": 900
+   "seconds": 17.0,
+   "peak_mb": 899
   },
   {
    "task": 6,
@@ -75,7 +75,7 @@
    "problems": [],
    "above_optimum": 0.043005885015844125,
    "seconds": 0.4,
-   "peak_mb": 295
+   "peak_mb": 294
   },
   {
    "task": 7,
@@ -84,8 +84,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 4.5,
-   "peak_mb": 782
+   "seconds": 5.8,
+   "peak_mb": 781
   },
   {
    "task": 8,
@@ -94,8 +94,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.3,
-   "peak_mb": 295
+   "seconds": 0.4,
+   "peak_mb": 294
   },
   {
    "task": 9,
@@ -105,7 +105,7 @@
    "problems": [],
    "above_optimum": 0.0,
    "seconds": 0.3,
-   "peak_mb": 295
+   "peak_mb": 294
   },
   {
    "task": 10,
@@ -114,8 +114,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.3,
-   "peak_mb": 296
+   "seconds": 0.4,
+   "peak_mb": 295
   },
   {
    "task": 11,
@@ -124,8 +124,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.1132075471698113,
-   "seconds": 4.2,
-   "peak_mb": 783
+   "seconds": 6.0,
+   "peak_mb": 782
   },
   {
    "task": 12,
@@ -135,7 +135,7 @@
    "problems": [],
    "above_optimum": 0.0,
    "seconds": 0.5,
-   "peak_mb": 307
+   "peak_mb": 306
   },
   {
    "task": 13,
@@ -144,8 +144,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 4.1,
-   "peak_mb": 798
+   "seconds": 6.1,
+   "peak_mb": 795
   },
   {
    "task": 14,
@@ -154,8 +154,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.9,
-   "peak_mb": 313
+   "seconds": 1.0,
+   "peak_mb": 309
   },
   {
    "task": 15,
@@ -164,8 +164,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 7.7,
-   "peak_mb": 805
+   "seconds": 9.2,
+   "peak_mb": 800
   },
   {
    "task": 16,
@@ -175,7 +175,7 @@
    "problems": [],
    "above_optimum": 0.0,
    "seconds": 0.3,
-   "peak_mb": 318
+   "peak_mb": 314
   },
   {
    "task": 17,
@@ -185,7 +185,7 @@
    "problems": [],
    "above_optimum": 0.0,
    "seconds": 0.4,
-   "peak_mb": 318
+   "peak_mb": 314
   },
   {
    "task": 18,
@@ -194,8 +194,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 1.5,
-   "peak_mb": 322
+   "seconds": 1.4,
+   "peak_mb": 323
   },
   {
    "task": 19,
@@ -204,8 +204,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 17.5,
-   "peak_mb": 940
+   "seconds": 24.5,
+   "peak_mb": 941
   },
   {
    "task": 20,
@@ -214,8 +214,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.05062499999999992,
-   "seconds": 0.3,
-   "peak_mb": 335
+   "seconds": 0.4,
+   "peak_mb": 334
   },
   {
    "task": 21,
@@ -224,8 +224,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 4.1,
-   "peak_mb": 822
+   "seconds": 5.1,
+   "peak_mb": 821
   },
   {
    "task": 22,
@@ -234,7 +234,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.2966417910447763,
-   "seconds": 0.3,
+   "seconds": 0.5,
    "peak_mb": 335
   },
   {
@@ -264,8 +264,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.11111111111111116,
-   "seconds": 4.1,
-   "peak_mb": 822
+   "seconds": 4.8,
+   "peak_mb": 821
   },
   {
    "task": 26,
@@ -274,7 +274,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "peak_mb": 335
   },
   {
@@ -284,8 +284,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 4.2,
-   "peak_mb": 822
+   "seconds": 4.8,
+   "peak_mb": 820
   },
   {
    "task": 28,
@@ -304,8 +304,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 8.1,
-   "peak_mb": 821
+   "seconds": 9.4,
+   "peak_mb": 822
   },
   {
    "task": 30,
@@ -314,8 +314,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.3,
-   "peak_mb": 336
+   "seconds": 0.4,
+   "peak_mb": 335
   },
   {
    "task": 31,
@@ -325,7 +325,7 @@
    "problems": [],
    "above_optimum": 0.0,
    "seconds": 0.4,
-   "peak_mb": 336
+   "peak_mb": 335
   },
   {
    "task": 32,
@@ -334,8 +334,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 1.4,
-   "peak_mb": 337
+   "seconds": 1.9,
+   "peak_mb": 336
   },
   {
    "task": 33,
@@ -344,8 +344,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 12.6,
-   "peak_mb": 897
+   "seconds": 15.7,
+   "peak_mb": 896
   },
   {
    "task": 34,
@@ -354,8 +354,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.07015457788347201,
-   "seconds": 0.3,
-   "peak_mb": 337
+   "seconds": 0.5,
+   "peak_mb": 336
   },
   {
    "task": 35,
@@ -364,8 +364,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 3.8,
-   "peak_mb": 823
+   "seconds": 4.3,
+   "peak_mb": 824
   },
   {
    "task": 36,
@@ -374,8 +374,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.3,
-   "peak_mb": 337
+   "seconds": 0.5,
+   "peak_mb": 336
   },
   {
    "task": 37,
@@ -384,8 +384,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.3,
-   "peak_mb": 337
+   "seconds": 0.5,
+   "peak_mb": 336
   },
   {
    "task": 38,
@@ -395,7 +395,7 @@
    "problems": [],
    "above_optimum": 0.0,
    "seconds": 0.3,
-   "peak_mb": 338
+   "peak_mb": 337
   },
   {
    "task": 39,
@@ -404,8 +404,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.11111111111111116,
-   "seconds": 5.0,
-   "peak_mb": 801
+   "seconds": 4.9,
+   "peak_mb": 824
   },
   {
    "task": 40,
@@ -415,7 +415,7 @@
    "problems": [],
    "above_optimum": 0.0,
    "seconds": 0.4,
-   "peak_mb": 338
+   "peak_mb": 337
   },
   {
    "task": 41,
@@ -424,8 +424,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 3.9,
-   "peak_mb": 818
+   "seconds": 4.8,
+   "peak_mb": 824
   },
   {
    "task": 42,
@@ -444,8 +444,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 7.5,
-   "peak_mb": 825
+   "seconds": 8.7,
+   "peak_mb": 826
   },
   {
    "task": 44,
@@ -454,8 +454,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.3,
-   "peak_mb": 340
+   "seconds": 0.4,
+   "peak_mb": 339
   },
   {
    "task": 45,
@@ -464,8 +464,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0003997444009704587,
-   "seconds": 0.4,
-   "peak_mb": 340
+   "seconds": 0.5,
+   "peak_mb": 339
   },
   {
    "task": 46,
@@ -474,8 +474,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 1.4,
-   "peak_mb": 340
+   "seconds": 1.5,
+   "peak_mb": 339
   },
   {
    "task": 47,
@@ -484,7 +484,7 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 17.2,
+   "seconds": 24.8,
    "peak_mb": 963
   },
   {
@@ -494,8 +494,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.09994051160023809,
-   "seconds": 0.3,
-   "peak_mb": 340
+   "seconds": 0.4,
+   "peak_mb": 339
   },
   {
    "task": 49,
@@ -504,8 +504,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 3.9,
-   "peak_mb": 826
+   "seconds": 6.1,
+   "peak_mb": 827
   },
   {
    "task": 50,
@@ -514,8 +514,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.3,
-   "peak_mb": 340
+   "seconds": 0.4,
+   "peak_mb": 339
   },
   {
    "task": 51,
@@ -524,8 +524,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.3,
-   "peak_mb": 340
+   "seconds": 0.5,
+   "peak_mb": 339
   },
   {
    "task": 52,
@@ -534,8 +534,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.3,
-   "peak_mb": 340
+   "seconds": 0.5,
+   "peak_mb": 339
   },
   {
    "task": 53,
@@ -544,8 +544,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.10714285714285743,
-   "seconds": 4.1,
-   "peak_mb": 827
+   "seconds": 6.2,
+   "peak_mb": 826
   },
   {
    "task": 54,
@@ -554,8 +554,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 0.3,
-   "peak_mb": 340
+   "seconds": 0.6,
+   "peak_mb": 339
   },
   {
    "task": 55,
@@ -564,8 +564,8 @@
    "solved": true,
    "problems": [],
    "above_optimum": 0.0,
-   "seconds": 4.6,
-   "peak_mb": 825
+   "seconds": 6.1,
+   "peak_mb": 826
   }
  ]
 }

@@ -150,3 +150,13 @@ def test_a_load_is_not_mistaken_for_a_catalogue_size(run):
 def test_requested_section_family_is_respected(run):
     s, _ = run("Design a simply supported steel beam, laterally restrained, span 6 m, imposed load 14 kN/m, S355. The depth must not exceed 260 mm. Use an HEB section.")
     assert s["items"][0]["design"]["section"].startswith("HEB")
+
+
+def test_dropped_limit_is_reported(run):
+    s, _ = run("A rotating shaft carries 220 N·m of torque and 140 N·m of bending. 1045 steel. In use it shows a twist of 0.8 deg/m.")
+    assert s["status"] == "PASS WITH GAPS" and any("0.8 deg/m" in w for w in s["items"][0]["unverified"])
+
+
+def test_unused_load_is_put_first(run):
+    s, _ = run("Design a simply supported steel beam, laterally restrained, span 5 m, imposed load 6 kN/m, S275. Then there is 9 kN/m from the brickwork.")
+    assert s["status"] == "PASS WITH GAPS" and "CHECK FIRST: 9 kN/m" in s["items"][0]["reason"]

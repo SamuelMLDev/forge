@@ -39,7 +39,7 @@ flowchart TD
 | Numerical precision | `court.numerics_challenger`, `solvers/formulas.py` | Jitters inputs to count trustworthy digits. Equation chains use 50-digit arithmetic |
 | Proof certificates | `forge/verify/checks.py` | Inputs, checks, sources and hashes. `forge recheck` recomputes them |
 | Tool creation | `forge/models/toolsmith.py` | Writes functions, vets the code, tests them in a sandbox. Kept only with `--learn` |
-| Language model | `forge/models/llm.py` | Fills gaps, maps odd requirements, proposes new models. Every value needs a quote from the documents |
+| Language model | `forge/models/llm.py` | Names numbers FORGE found, by multiple choice asked twice in opposite order. It cannot alter or invent a value. It may also propose equations, which must balance in units |
 | Inspection | `forge/deliver/inspect.py` | Compares reopened files with the calculations, measures drawings, weighs solids |
 | Evolution | `evolution/evolve.py` | Learns wording and tunes search on development data. Never imported at run time |
 

@@ -280,6 +280,10 @@ class Forge:
             alt = search(Evaluator(model, tests, p, scenarios), {n: f for n, f in fixed.items() if "values" in f}, cfg, seed, deadline)["candidates"]
             if alt: k["reason"] = ((reason or "") + f" The size given in the documents does not pass. {self._design_text(model, alt[0]['x'])} would pass every check.").strip()
         if k["overload"].get("mode"): k["overload"]["mode"] = next((c["label"] for c in k["checks"] if c["id"] == k["overload"]["mode"]), k["overload"]["mode"])
+        # an unused number with the unit of a load could make the design unsafe, so it is put at the top, not in a list
+        kinds = {dim(q.unit) for q in model.params if q.name in court.LOADS and q.unit}
+        lost = list(dict.fromkeys(q["raw"] for q in u["unused"] if q["dim"] in kinds))
+        if lost: k["reason"] = ((k["reason"] or "") + f" CHECK FIRST: {', '.join(lost)} could be a load, but was not used. If it is one, this design is not safe.").strip()
         k["status"] = "FAIL" if "FAIL" in st or not feasible else "PASS WITH GAPS" if "COULD NOT VERIFY" in st or k["unverified"] or spec or any(a.get("inferred") for a in k["assumptions"]) else "PASS"
         self._graph(k, model)
         self.log("solved", item=id_, status=k["status"], design=k["design_text"], rounds=len(history))

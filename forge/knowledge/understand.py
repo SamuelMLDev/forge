@@ -13,7 +13,7 @@ from forge.knowledge.materials import CONCRETE, FLUIDS, MATERIALS, find_material
 SUPERSEDE = re.compile(r"\b(supersed\w+|revised to|amended|addendum|replaces the|takes precedence|updated to|corrected to)\b", re.I)
 GE_NEG = re.compile(r"\b(?:not|never|no)\b[^.]{0,18}\b(?:less|lower|smaller|below|under|fall|drop)\b", re.I)
 LE_NEG = re.compile(r"\b(?:not|never|no|cannot|without)\b[^.]{0,18}\b(?:exceed\w*|more|greater|above|over|larger|higher|deeper|bigger|heavier|wider|longer|thicker)\b", re.I)
-LE = re.compile(r"(?:\b(?:at most|max(?:imum)?|less than|under|below|limited to|limit(?:ed|s)?|up to|within|keep\w*|restrict\w*|cap(?:ped)?|smaller than|lower than|allowable|permissible|permitted|lighter than)\b|≤|<=|<)", re.I)
+LE = re.compile(r"(?:\b(?:at most|beyond|max(?:imum)?|less than|under|below|limited to|limit(?:ed|s)?|up to|within|keep\w*|restrict\w*|cap(?:ped)?|smaller than|lower than|allowable|permissible|permitted|lighter than)\b|≤|<=|<)", re.I)
 GE = re.compile(r"(?:\b(?:at least|min(?:imum)?|exceed\w*|above|greater than|more than|higher than|or more|or higher|or better|or greater|required)\b|≥|>=|>)", re.I)
 POST_LE = re.compile(r"^\s*(?:or (?:less|lower|under|below|smaller)|max(?:imum)?\b|or thereabouts)", re.I)
 POST_GE = re.compile(r"^\s*(?:or (?:more|higher|better|greater|above)|min(?:imum)?\b)", re.I)
@@ -223,7 +223,9 @@ def read(model: DesignModel, docs: list[tuple[str, str]], pack: dict) -> dict:
                         continue
                 if role == "out" and op is None:
                     if q.kind != "ratio" and not re.search(r"\b(fos|factor|limit|criteri|target|allow|permiss|require|shall|must|ratio|efficien)\w*", s, re.I):
-                        continue                                       # a statement, not a limit
+                        # perhaps only a remark, but it is never dropped without saying so
+                        (bare if q.dim == "1" else loose).append(dict(value=q.value, dim=q.dim, raw=q.raw.strip(), doc=name, sentence=s))
+                        continue
                     op = it.sense
                 if role == "out" and op != it.sense and it.name not in TWO_WAY: op = it.sense
                 ev.append(Evidence(it.name, role, q.value, q.raw.strip(), name, s, op, q.kind == "ratio", q.hi, sup, round(d, 1)))

@@ -15,7 +15,14 @@ python -m forge run examples/platform -o out
 
 `examples/platform` is a beam, a column that carries two of those beams, and a footing under the column. Open `out/report.pdf`.
 
-With Docker, sealed off from the network and held to the resource limits:
+With the free language model, still offline and inside 4 GB:
+
+```bash
+docker build -t forge . && docker build -f Dockerfile.llm -t forge-llm .
+docker run --rm --network none --cpus 2 --memory 4g -v "$PWD/examples/bracket:/task:ro" -v "$PWD/out:/out" forge-llm run /task -o /out --config config.local-model.json
+```
+
+Without it, sealed off from the network and held to the resource limits:
 
 ```bash
 docker build -t forge .
@@ -37,8 +44,11 @@ docker run --rm --network none --cpus 2 --memory 4g -v "$PWD/examples/bracket:/t
 
 | Test | Result |
 |---|---|
-| Automated tests | 81 of 81 pass |
-| New briefs read fully correctly on first sight, no language model | 23 of 30 |
+| Automated tests | 85 of 85 pass |
+| New briefs in clear engineering wording, read right first time, no language model | 23 of 30 |
+| New briefs in everyday wording, no language model | 9 of 30 |
+| **The same everyday briefs with a small free model (Qwen3.5 2B)** | **21 of 30** |
+| New kinds of problem that need new equations, small model | 0 of 6 |
 | Generated design tasks solved end to end, 2 CPUs, 4 GB, no network | 56 of 56 |
 | Awkward projects handled as required | 19 of 19 |
 

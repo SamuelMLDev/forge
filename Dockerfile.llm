@@ -6,7 +6,7 @@ FROM python:3.13-slim AS build
 RUN apt-get update && apt-get install -y --no-install-recommends git cmake g++ make ca-certificates curl && rm -rf /var/lib/apt/lists/*
 RUN git clone --depth 1 https://github.com/ggml-org/llama.cpp /src && cmake -S /src -B /b -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF && cmake --build /b --target llama-server -j4
 ARG MODEL_URL=https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf
-ARG MODEL_SHA256=
+ARG MODEL_SHA256=aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223
 RUN curl -fL --retry 3 -o /model.gguf "$MODEL_URL" && sha256sum /model.gguf && if [ -n "$MODEL_SHA256" ]; then echo "$MODEL_SHA256  /model.gguf" | sha256sum -c -; fi
 FROM forge
 COPY --from=build /b/bin/llama-server /usr/local/bin/llama-server

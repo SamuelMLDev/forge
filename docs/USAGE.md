@@ -49,7 +49,7 @@ Edit `config.json`, or pass `--config my.json` with only the values you want to 
 
 ## Language model
 
-FORGE works without one. With one it can fill gaps, understand unusual requirements and propose models for new problems.
+FORGE works without one. With one it understands everyday wording far better. The model answers multiple-choice questions about numbers FORGE found, twice, with the options in a different order. It can also propose equations for new problems.
 
 ```json
 {"llm": {"provider": "openai", "base_url": "http://127.0.0.1:11434/v1", "model": "your-model"}}
