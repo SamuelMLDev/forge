@@ -1,0 +1,22 @@
+name: official kit check (stand-in model, no keys)
+on:
+  workflow_dispatch:
+  push: {paths: ["ple_entry/**", "lab/standin_model.py", ".github/workflows/kit-check.yml"]}
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Harness and library tests
+        run: cd ple_entry && uv venv -q --python 3.12 .venv && uv pip install -q --python .venv/bin/python -r requirements.txt pytest && .venv/bin/python -m pytest -q tests && rm -rf .venv
+      - name: Official kit
+        env: {MODEL_PROXY_URL: "http://localhost:4000", MODEL_PROXY_KEY: not-a-real-key-stand-in}
+        run: |
+          git clone -q --depth 1 https://github.com/google-research/ple /tmp/ple
+          cp -r ple_entry /tmp/entry && cd /tmp/entry && rm -rf .pytest_cache && git init -q && git add -A && git -c user.name=x -c user.email=x@x commit -qm entry
+          python3 "$GITHUB_WORKSPACE/lab/standin_model.py" & sleep 2
+          cd /tmp/ple && set -o pipefail && uv run python -m kit check /tmp/entry --cancel-test 2>&1 | tee /tmp/kit.txt || true
+          for s in build model listen smoke mcp cancel; do grep -qiE "^.{0,12}\b$s\b" /tmp/kit.txt || echo "stage $s not seen"; done

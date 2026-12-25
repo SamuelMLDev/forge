@@ -1,0 +1,4 @@
+openai==3.26.1
+websockets==15.0.1
+pypdfium2==5.16.0
+pillow==13.0.0
