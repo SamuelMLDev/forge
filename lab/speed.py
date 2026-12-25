@@ -5,11 +5,11 @@ repo, want = sys.argv[1:3]; H = {"authorization": "Bearer " + os.environ["HF_TOK
 get = lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers=H)))
 fs = [(f["path"], f["size"] / 1e9) for f in get(f"https://huggingface.co/api/models/{repo}/tree/main?recursive=1") if f["path"].endswith(".gguf")]
 say = lambda *a: print("::notice::" + " ".join(map(str, a)).replace("\n", " ")[:3500], flush=True)
-say(repo, "files under 14 GB:", [(p, round(s, 1)) for p, s in fs if 5 < s < 14][-14:])
+say(repo, "files under 14 GB:", [(p, round(s, 1)) for p, s in fs if .5 < s < 14][-14:])
 f = next(((p, s) for p, s in fs if re.search(want, p)), None)
 if not f: sys.exit(say("no file matches", want))
 t = time.time(); subprocess.run(["curl", "-sfL", "-o", "/tmp/m.gguf", *(["-H", "authorization: " + H["authorization"]] if H else []), f"https://huggingface.co/{repo}/resolve/main/{f[0]}"], check=True); dl = time.time() - t
-p = subprocess.Popen([os.environ["LLAMA"], "-m", "/tmp/m.gguf", "-c", "32768", "-np", "1", "-t", "4", "--port", "8000", "--jinja"], stdout=open("/tmp/s.log", "w"), stderr=subprocess.STDOUT)
+p = subprocess.Popen([os.environ["LLAMA"], "-m", "/tmp/m.gguf", "-c", "32768", "-np", "1", "-t", "4", "--port", "8000", "--jinja", "--reasoning-budget", "600"], stdout=open("/tmp/s.log", "w"), stderr=subprocess.STDOUT)
 for _ in range(300):
     try: urllib.request.urlopen("http://127.0.0.1:8000/health"); break
     except Exception: time.sleep(1)
