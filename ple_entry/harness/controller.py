@@ -46,7 +46,7 @@ class Run:
 
     # ---- conversation loop
     async def talk(self, ms, tools, reserve, final=False, turns=None):
-        nudges = 0
+        nudges = idle = 0
         for turn in range(turns or C.MAX_TURNS):
             stop = self.late(reserve) or turn == (turns or C.MAX_TURNS) - 1
             if stop: ms.append(dict(role="user", content="Time or budget for this step is used up. Reply now with your answer; no more tools."))
@@ -59,6 +59,8 @@ class Run:
             if stop or not msg.tool_calls:
                 keep.pop("tool_calls", None)
                 if msg.content: ms.append(keep)
+                if not stop and final and msg.content and idle < 4 and C.on("guard") and await self.nothing_written():
+                    idle += 1; ms.append(dict(role="user", content="No file has been created or changed yet, so the task is not done. Do not describe the next step: do it now with a tool call.")); continue
                 if stop or (msg.content and c.finish_reason != "length") or nudges >= 3: return msg.content or ""
                 nudges += 1; ms.append(dict(role="user", content="Continue, and finish with your answer.")); continue
             nudges = 0; ms.append(keep); pics = []
@@ -79,9 +81,14 @@ class Run:
         n = self.recent.count(key)
         return "\n[You have done exactly this several times with the same result. Change approach.]" if n >= 3 else ""
 
+    async def nothing_written(self):
+        """True only when the working folder is untouched since the start (helper files in /tmp do not count)."""
+        code, out = await self.sh(f"find {shlex.quote(self.s.workdir)} /app /filesystem -type f -newer {KIT}/start -print -quit 2>/dev/null; echo end")
+        return code == 0 and out.strip() == "end" and (await self.sh(f"test -f {KIT}/start"))[0] == 0
+
     # ---- code-only steps
     async def setup(self):
-        note = []
+        note = []; await self.sh(f"mkdir -p {KIT} && touch {KIT}/start")
         if C.on("library") or C.on("twin") or C.on("scout"):
             for f in PAYLOAD.glob("*.py"): await self.s.write_file(f"{KIT}/{f.name}", f.read_bytes())
         if C.on("scout"):

@@ -47,7 +47,7 @@ def run_one(family, seed, variant, minutes, off, env, py, src):
     subprocess.run(["docker", "rm", "-f", name], capture_output=True); subprocess.run(["docker", "run", "-d", "--name", name, "--network", "none", "-w", "/app", "forge-gen", "sleep", "infinity"], check=True, capture_output=True)
     for f, text in {**{f"/app/files/{f}": t for f, t in k["files"].items()}}.items(): subprocess.run(["docker", "exec", "-i", name, "bash", "-c", 'mkdir -p "$(dirname "$1")"; cat > "$1"', "_", f], input=text.encode(), check=True)
     s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close(); t = time.time()
-    p = subprocess.Popen([py, str(src / "serve.py")], env=env | dict(PORT=str(port), FORGE_OFF=off), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    env = dict(env); p = subprocess.Popen([py, str(src / "serve.py")], env=env | dict(PORT=str(port), FORGE_OFF=off), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try: end, logs, usage = asyncio.run(evaluate(port, k["brief"], name, minutes * 60))
     finally: p.kill()
     o = subprocess.run(["docker", "exec", name, "cat", "/app/output/design.json"], capture_output=True, text=True).stdout
@@ -55,7 +55,7 @@ def run_one(family, seed, variant, minutes, off, env, py, src):
     except ValueError: d = {}
     r = k["score"](d); subprocess.run(["docker", "rm", "-f", name], capture_output=True)
     lab = [json.loads(x[3:]) for x in logs if x.startswith("LAB{")]; pred = [x["predicted"] for x in lab if x.get("predicted") is not None]
-    return dict(family=family, seed=seed, variant=variant, off=off, score=r["score"], hard_ok=r["hard_ok"], gap=r.get("gap"), broken=[a for a, b in r["rules"].items() if not b], note=r.get("note"), predicted=pred[-1] if pred else None, wrote=bool(o), end=end, seconds=round(time.time() - t), calls=len(usage), tokens_in=sum(u.get("input_tokens", 0) for u in usage), tokens_out=sum(u.get("output_tokens", 0) for u in usage), lab=lab[-3:])
+    return dict(family=family, seed=seed, variant=variant, off=off, score=r["score"], hard_ok=r["hard_ok"], gap=r.get("gap"), broken=[a for a, b in r["rules"].items() if not b], note=r.get("note"), predicted=pred[-1] if pred else None, wrote=bool(o), end=end, seconds=round(time.time() - t), calls=len(usage), tokens_in=sum(u.get("input_tokens", 0) for u in usage), tokens_out=sum(u.get("output_tokens", 0) for u in usage), lab=lab[-3:], started=time.strftime("%H:%M", time.gmtime(t)))
 
 
 if __name__ == "__main__":
@@ -68,5 +68,5 @@ if __name__ == "__main__":
     env = {k: v for k, v in os.environ.items() if k not in ("HF_TOKEN", "GROQ_API_KEY")} | dict(OPENAI_BASE_URL="http://127.0.0.1:4000/v1", OPENAI_API_KEY=key, MODEL_NAME=mid, MODEL_BASE_URL="http://127.0.0.1:4000/v1", MODEL_API_KEY=key)
     out = []
     for s in map(int, seeds.split(",")):
-        r = run_one(fam, s, variant, float(minutes), off, env, venv + "/bin/python", src) | dict(model=model, commit=os.environ.get("GITHUB_SHA", "")[:9]); out.append(r)
+        r = run_one(fam, s, variant, float(minutes), off, env, venv + "/bin/python", src) | dict(model=model, gateway=json.loads(Path(stats).read_text()), commit=os.environ.get("GITHUB_SHA", "")[:9]); out.append(r)
         print("::notice::GEN " + json.dumps(r), flush=True); Path("/tmp/result.json").write_text(json.dumps(out))

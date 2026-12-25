@@ -182,5 +182,10 @@ def test_read_drawing_keeps_only_values_read_twice(go, tmp_path):
 
 
 def test_relative_deliverable_is_found_and_a_wrong_guess_is_dropped(go, tmp_path):
-    d, _, _, m = go("Write the result to out/a.json. See notes.txt.", script(["done", [("write_file", dict(path="out/a.json", content="{}"))], "written"], files=["out/a.json", "notes.txt", "invented/b.json"]))
+    d, _, _, m = go("Write the result to out/a.json. See notes.txt.", script([[("write_file", dict(path="scratch.txt", content="x"))], "done", [("write_file", dict(path="out/a.json", content="{}"))], "written"], files=["out/a.json", "notes.txt", "invented/b.json"]))
     said = [str(q["messages"][-1]["content"]) for q in m.seen]; assert sum("a.json does not exist" in x for x in said) == 1 and not any("invented" in x for x in said) and d["final_message"] == "written"
+
+
+def test_announcing_work_is_not_finishing(go, tmp_path):
+    d, _, _, m = go(f"Write x to {tmp_path}/output/a.json", script(["I will now write the file.", [("write_file", dict(path="output/a.json", content="{}"))], "written"]))
+    assert sum("No file has been created" in str(q["messages"][-1]["content"]) for q in m.seen) == 1 and d["final_message"] == "written"
