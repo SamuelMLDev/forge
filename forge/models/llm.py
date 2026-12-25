@@ -109,19 +109,27 @@ class LLM:
         raise LLMError("the model did not produce a valid answer")
 
 
+def _round(llm, prompt, context, question, options, order) -> int | None:
+    letters = [chr(65 + i) for i in range(len(order))]
+    t = llm.chat(prompt, f"{context}\n\n{question}\n" + "\n".join(f"{l}) {options[o]}" for l, o in zip(letters, order)) + '\n\nReply as JSON with the letter of the best option: {"answer": "' + "|".join(letters) + '"}', 24,
+                 dict(type="object", properties=dict(answer=dict(type="string", enum=letters)), required=["answer"], additionalProperties=False))
+    t = re.sub(r"<think>[\s\S]*?</think>", "", t)
+    m = re.search(r'"answer"\s*:\s*"?([A-Z])\b', t) or re.fullmatch(r"\W*([A-Z])\W*", t.strip())
+    return order[letters.index(m.group(1))] if m and m.group(1) in letters else None
+
+
 def pick(llm: LLM, prompt: str, context: str, question: str, options: list[str]) -> int | None:
     """Multiple choice, asked twice with the options in opposite order. An answer counts only if both rounds agree.
+    Two different real answers get a run-off between just those two, again in both orders.
     The last option must be the 'none of these' one; it comes back as None."""
-    n, got = len(options), []
-    for order in (list(range(n)), list(range(n))[::-1]):
-        letters = [chr(65 + i) for i in range(n)]
-        t = llm.chat(prompt, f"{context}\n\n{question}\n" + "\n".join(f"{l}) {options[o]}" for l, o in zip(letters, order)) + '\n\nReply as JSON with the letter of the best option: {"answer": "' + "|".join(letters) + '"}', 24,
-                     dict(type="object", properties=dict(answer=dict(type="string", enum=letters)), required=["answer"], additionalProperties=False))
-        t = re.sub(r"<think>[\s\S]*?</think>", "", t)
-        m = re.search(r'"answer"\s*:\s*"?([A-Z])\b', t) or re.fullmatch(r"\W*([A-Z])\W*", t.strip())
-        if not m or m.group(1) not in letters: return None
-        got.append(order[letters.index(m.group(1))])
-    return got[0] if got[0] == got[1] and got[0] != n - 1 else None
+    none = len(options) - 1
+    ask = lambda o: _round(llm, prompt, context, question, options, o)
+    every = list(range(len(options)))
+    a, b = ask(every), ask(every[::-1])
+    if a is None or b is None: return None
+    if a != b and none not in (a, b) and len(options) > 3:
+        a, b = ask([a, b, none]), ask([none, b, a])
+    return a if a == b and a != none else None
 
 
 def classify(llm: LLM, prompt: str, text: str, number: dict, choices: list[tuple]) -> tuple | None:

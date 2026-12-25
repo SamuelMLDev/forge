@@ -68,7 +68,7 @@ def test_model_cannot_change_a_number_and_must_be_consistent(model_server):
 
 def test_model_names_a_quantity_in_a_calculation(run, model_server):
     cfg, replies, _ = model_server
-    replies.append(chooser([("value 40 mm", "spring defl"), ("value 100 N", "force")]))
+    replies.append(chooser([("value 40 mm", "spring deflection"), ("value 100 N", "force")]))
     s, _ = run("A spring goes 40 mm longer under 100 N. What is its stiffness?", llm=cfg)
     assert s["items"][0]["answers"]["spring_k"]["value_si"] == pytest.approx(2500) and s["status"] == "PASS WITH GAPS"
 
@@ -144,3 +144,21 @@ def test_calculation_without_anything_to_choose(run, model_server):
     replies.append(chooser([], [dict(title="Pendulum", parameters=[dict(name="L", unit="m", value=2), dict(name="g", unit="m/s2", value=9.81)], variables=[], equations=[dict(name="period", unit="s", expr="2*pi*sqrt(L/g)")], constraints=[], objective="period")]))
     s, _ = run("A pendulum hangs on a 2 m string and swings freely under 9.81 m/s2. How often does it come back?", llm=cfg)
     assert s["items"][0]["results_si"]["period"] == pytest.approx(2.837, abs=.001)
+
+
+def test_run_off_between_two_answers(model_server):
+    cfg, replies, _ = model_server
+    m = LLM(cfg); q = ("s", "doc", "q", ["span", "height", "width", "none of these"])
+    replies += [{"answer": "A"}, {"answer": "C"}, {"answer": "B"}, {"answer": "B"}]   # span, then height; the run-off agrees on height
+    assert pick(m, *q) == 1
+    replies += [{"answer": "A"}, {"answer": "C"}, {"answer": "A"}, {"answer": "B"}]   # the run-off disagrees too: no answer
+    assert pick(m, *q) is None
+
+
+def test_correct_proposal_is_not_contradicted_by_rereading(run, model_server):
+    cfg, replies, _ = model_server
+    spec = dict(title="Nozzle", parameters=[dict(name="F", unit="N", value=250), dict(name="v", unit="m/s", value=20), dict(name="rho", unit="kg/m^3", value=1000)], variables=[dict(name="d", unit="m", lo=.001, hi=.1, step=.0005)],
+                equations=[dict(name="force", unit="N", expr="rho*pi*d**2/4*v**2")], constraints=[dict(out="force", op=">=", value=250, unit="N")], objective="d")
+    replies.append(chooser([("What has to be designed", "Cylindrical pressure shell"), ("value 250 N", "largest")], [spec]))
+    s, _ = run("A jet of liquid must push with at least 250 N. It moves at 20 m/s and weighs 1000 kg/m3. Force is density times area times speed squared. Find the smallest hole diameter.", llm=cfg)
+    assert s["status"] == "PASS WITH GAPS" and s["items"][0]["design"]["d"] == pytest.approx(.0285)

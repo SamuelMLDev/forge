@@ -21,8 +21,11 @@ jobs:
       - name: Compare
         run: |
           set -o pipefail
-          docker run --name modeltest --network none --cpus 2 --memory 4g --memory-swap 4g -v "$PWD/res:/res" --entrypoint python forge-llm -m benchmarks.model_eval --config config.local-model.json --out /res 2>&1 | tee res/log.txt
-          docker inspect modeltest --format 'exit={{.State.ExitCode}} out_of_memory={{.State.OOMKilled}}' | tee -a res/log.txt
+          for s in blind_f blind_e; do
+            mkdir -p res/$s && chmod 777 res/$s
+            docker run --name $s --network none --cpus 2 --memory 4g --memory-swap 4g -v "$PWD/res:/res" --entrypoint python forge-llm -m benchmarks.model_eval --set $s --config config.local-model.json --out /res/$s 2>&1 | tee res/$s/log.txt
+            docker inspect $s --format 'exit={{.State.ExitCode}} out_of_memory={{.State.OOMKilled}}' | tee -a res/$s/log.txt
+          done
       - name: Save results
         if: always()
         run: |

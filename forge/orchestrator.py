@@ -131,10 +131,14 @@ class Forge:
         if self.llm.on:
             try:
                 m = None if want and not asks_design else L.choose_model(self.llm, MODELS, text, self.pack["prompts"]["route"])
-                if m: return self._design(it, MODELS[m], solved, until, notes=[f"the language model decided that this is a {MODELS[m].title.lower()} problem"])
+                if m:
+                    k = self._design(it, MODELS[m], solved, until, notes=[f"the language model decided that this is a {MODELS[m].title.lower()} problem"])
+                    if k["kind"] == "design" or re.search(MODELS[m].title.split()[-1], text, re.I): return k
+                    self.log("wrong_problem_type", item=it["id"], tried=m)       # its inputs do not fit the text: write a new model instead
                 spec, notes = L.propose_spec(self.llm, text, self.pack["prompts"]["spec"])
                 self.log("new_model_accepted", title=spec.get("title"))
-                return self._design(it, build(spec), solved, until, spec=spec, notes=notes)
+                # the proposal already contains the values; reading them again would only create duplicates
+                return self._design(dict(it, docs=[]), build(spec), solved, until, spec=spec, notes=[*notes, "the equations were proposed by a language model; FORGE checked their units, not their physics"])
             except (L.LLMError, SpecError) as e:
                 self.log("model_failed", error=str(e)[:200])
         near = f" The closest was '{MODELS[r[0][1]].title}'." if r else ""
@@ -146,7 +150,7 @@ class Forge:
         raw = read(model, it["docs"], self.pack)
         u = resolve(model, it["docs"], raw)
         text, extra = "\n".join(t for _, t in it["docs"]), []
-        if self.llm.on:
+        if self.llm.on and it["docs"]:
             try: u = self._ask_model(it, model, raw, u, text)
             except L.LLMError as e: self.log("model_failed", error=str(e)[:200])
         return u
@@ -363,10 +367,11 @@ class Forge:
         if self.llm.on and not any(k in known for ks, _ in want for k in ks) and not any(formulas.solve_chain(known, text, ks, self.lib.equations())[0] for ks, _ in want):
             ask = {k for ks, _ in want for k in ks}
             from forge.knowledge.understand import quantities
+            near = {w for _, e, ctx in formulas.F if ctx is None or re.search(ctx, text, re.I) for w in re.findall(r"[A-Za-z]\w*", e)}   # only quantities the relevant equations use
             every = [dict(value=q.value, raw=q.raw.strip(), dim=q.dim, sentence=x, doc=n) for n, t in it["docs"] for x in sentences(t) for q in quantities(x) if q.dim != "1" and q.kind == "value"]
             for q in every:                                              # the rules led nowhere, so their guesses are reopened too
                 for k in [k for k, v in known.items() if v == q["value"] and src[k][0] == q["raw"]]: known.pop(k); src.pop(k)
-                opts = [("c", k, None, k.replace("_", " ") + (f" ({al[0]})" if al[0] != k.replace("_", " ") else "")) for k, (un, al) in formulas.C.items() if dim(un) == q["dim"] and k not in known and k not in ask]
+                opts = [("c", k, None, al[0]) for k, (un, al) in formulas.C.items() if k in near and dim(un) == q["dim"] and k not in known and k not in ask]
                 try: c = L.classify(self.llm, self.pack["prompts"]["read"], text, q, opts)
                 except L.LLMError as e: self.log("model_failed", error=str(e)[:200]); break
                 if c: known[c[1]] = q["value"]; src[c[1]] = (q["raw"], f"{q['doc']}: {q['sentence']} (named by the language model)"); named.append(c[1])

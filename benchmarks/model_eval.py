@@ -1,4 +1,4 @@
-"""Full runs of blind set E with and without a language model. usage: python -m benchmarks.model_eval --config my.json --out DIR"""
+"""Full runs of a blind set (default F) with and without a language model. usage: python -m benchmarks.model_eval --config my.json --out DIR"""
 import argparse, json, shutil, tempfile, time
 from pathlib import Path
 
@@ -26,9 +26,10 @@ def judge(case, s, out):
 
 
 def main():
-    from benchmarks.blind_e import B, NOVEL
     from forge.orchestrator import Forge, load_config
-    a = argparse.ArgumentParser(); a.add_argument("--config"); a.add_argument("--out", default="model_eval"); a.add_argument("--only"); a.add_argument("--limit", type=int); n = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("--config"); a.add_argument("--out", default="model_eval"); a.add_argument("--only"); a.add_argument("--limit", type=int); a.add_argument("--set", default="blind_f"); n = a.parse_args()
+    import importlib
+    S = importlib.import_module(f"benchmarks.{n.set}"); B, NOVEL = S.B, S.NOVEL
     root = Path(n.out); root.mkdir(parents=True, exist_ok=True)
     tasks = [("brief", c) for c in B[:n.limit]] + [("novel", c) for c in NOVEL[:n.limit]]
     res = {}
@@ -41,7 +42,7 @@ def main():
             if kind == "brief": bad = judge(c, s, td / "out")
             else:
                 vals = [v for v in [*it.get("results_si", {}).values(), *it.get("design", {}).values(), *[a["value_si"] for a in it.get("answers", {}).values()]] if isinstance(v, (int, float))]
-                bad = [] if any(abs(v - c[2]) <= c[3] * c[2] for v in vals) else [f"expected {c[1]} {c[2]}, got {it['design_text']} {it.get('reason', '')[:200]}"]
+                bad = [] if s["status"].startswith("PASS") and any(abs(v - c[2]) <= c[3] * c[2] for v in vals) else [f"expected {c[1]} {c[2]}, got {it['design_text']} {it.get('reason', '')[:200]}"]
             warned = s["status"] in ("BLOCKED", "PASS WITH GAPS", "FAIL")
             m = s["resources"]["language_model"]
             log = [json.loads(l) for l in (td / "out/work/log.jsonl").read_text().splitlines()]
