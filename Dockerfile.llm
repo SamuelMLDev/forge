@@ -1,0 +1,12 @@
+# FORGE plus a local language model. Pass the address of a GGUF file you are licensed to use, and its checksum:
+#   docker build -f Dockerfile.llm -t forge-llm --build-arg MODEL_URL=... --build-arg MODEL_SHA256=... .
+#   docker run --rm --network none --cpus 2 --memory 4g -v "$PWD/task:/task:ro" -v "$PWD/out:/out" forge-llm run /task -o /out --config config.local-model.json
+FROM debian:trixie-slim AS build
+RUN apt-get update && apt-get install -y --no-install-recommends git cmake g++ make ca-certificates curl && rm -rf /var/lib/apt/lists/*
+RUN git clone --depth 1 https://github.com/ggml-org/llama.cpp /src && cmake -S /src -B /b -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DLLAMA_CURL=OFF && cmake --build /b --target llama-server -j2
+ARG MODEL_URL
+ARG MODEL_SHA256
+RUN curl -fL "$MODEL_URL" -o /model.gguf && echo "$MODEL_SHA256  /model.gguf" | sha256sum -c -
+FROM forge
+COPY --from=build /b/bin/llama-server /usr/local/bin/llama-server
+COPY --from=build /model.gguf /models/model.gguf

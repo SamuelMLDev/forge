@@ -1,0 +1,29 @@
+name: checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: sudo apt-get update && sudo apt-get install -y libglu1-mesa libxcursor1 libxft2 libxinerama1 tesseract-ocr
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+      - run: python -m benchmarks.trouble
+  limited:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t forge .
+      - name: Run offline with 2 CPUs and 4 GB
+        run: |
+          mkdir -p out && chmod 777 out
+          docker run --rm --network none --cpus 2 --memory 4g --memory-swap 4g -v "$PWD/examples/bracket:/task:ro" -v "$PWD/out:/out" forge run /task -o /out
+          docker run --rm --network none --cpus 2 --memory 4g --memory-swap 4g --entrypoint python forge -m benchmarks.run -n 28
+      - uses: actions/upload-artifact@v4
+        with: {name: example-output, path: out}

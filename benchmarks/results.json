@@ -1,0 +1,571 @@
+{
+ "seed": 20261225,
+ "tasks": 56,
+ "solved": 56,
+ "infeasible_reported": 0,
+ "median_seconds": 0.9,
+ "max_seconds": 23.5,
+ "peak_mb": 965,
+ "rows": [
+  {
+   "task": 0,
+   "kind": "beam",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 2.5,
+   "peak_mb": 256
+  },
+  {
+   "task": 1,
+   "kind": "timber_beam",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 9.7,
+   "peak_mb": 761
+  },
+  {
+   "task": 2,
+   "kind": "column",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.4,
+   "peak_mb": 285
+  },
+  {
+   "task": 3,
+   "kind": "rc_beam",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.7,
+   "peak_mb": 285
+  },
+  {
+   "task": 4,
+   "kind": "truss",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 2.1,
+   "peak_mb": 294
+  },
+  {
+   "task": 5,
+   "kind": "bracket",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 17.9,
+   "peak_mb": 900
+  },
+  {
+   "task": 6,
+   "kind": "shaft",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.043005885015844125,
+   "seconds": 0.4,
+   "peak_mb": 295
+  },
+  {
+   "task": 7,
+   "kind": "pressure_vessel",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 5.1,
+   "peak_mb": 782
+  },
+  {
+   "task": 8,
+   "kind": "insulation",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.5,
+   "peak_mb": 295
+  },
+  {
+   "task": 9,
+   "kind": "pipe_flow",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.5,
+   "peak_mb": 295
+  },
+  {
+   "task": 10,
+   "kind": "cable",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.4,
+   "peak_mb": 296
+  },
+  {
+   "task": 11,
+   "kind": "retaining_wall",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.1132075471698113,
+   "seconds": 5.3,
+   "peak_mb": 783
+  },
+  {
+   "task": 12,
+   "kind": "channel",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.4,
+   "peak_mb": 307
+  },
+  {
+   "task": 13,
+   "kind": "footing",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 5.2,
+   "peak_mb": 799
+  },
+  {
+   "task": 14,
+   "kind": "beam",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 1.7,
+   "peak_mb": 314
+  },
+  {
+   "task": 15,
+   "kind": "timber_beam",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 12.4,
+   "peak_mb": 805
+  },
+  {
+   "task": 16,
+   "kind": "column",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.5,
+   "peak_mb": 319
+  },
+  {
+   "task": 17,
+   "kind": "rc_beam",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.5,
+   "peak_mb": 319
+  },
+  {
+   "task": 18,
+   "kind": "truss",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 2.0,
+   "peak_mb": 324
+  },
+  {
+   "task": 19,
+   "kind": "bracket",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 21.6,
+   "peak_mb": 943
+  },
+  {
+   "task": 20,
+   "kind": "shaft",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.05062499999999992,
+   "seconds": 0.4,
+   "peak_mb": 335
+  },
+  {
+   "task": 21,
+   "kind": "pressure_vessel",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 6.1,
+   "peak_mb": 823
+  },
+  {
+   "task": 22,
+   "kind": "insulation",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.2966417910447763,
+   "seconds": 0.5,
+   "peak_mb": 336
+  },
+  {
+   "task": 23,
+   "kind": "pipe_flow",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.4,
+   "peak_mb": 336
+  },
+  {
+   "task": 24,
+   "kind": "cable",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.6,
+   "peak_mb": 336
+  },
+  {
+   "task": 25,
+   "kind": "retaining_wall",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.11111111111111116,
+   "seconds": 5.3,
+   "peak_mb": 823
+  },
+  {
+   "task": 26,
+   "kind": "channel",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.5,
+   "peak_mb": 336
+  },
+  {
+   "task": 27,
+   "kind": "footing",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 4.9,
+   "peak_mb": 822
+  },
+  {
+   "task": 28,
+   "kind": "beam",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 1.1,
+   "peak_mb": 336
+  },
+  {
+   "task": 29,
+   "kind": "timber_beam",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 9.5,
+   "peak_mb": 823
+  },
+  {
+   "task": 30,
+   "kind": "column",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.4,
+   "peak_mb": 336
+  },
+  {
+   "task": 31,
+   "kind": "rc_beam",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.4,
+   "peak_mb": 336
+  },
+  {
+   "task": 32,
+   "kind": "truss",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 1.4,
+   "peak_mb": 337
+  },
+  {
+   "task": 33,
+   "kind": "bracket",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 15.4,
+   "peak_mb": 898
+  },
+  {
+   "task": 34,
+   "kind": "shaft",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.07015457788347201,
+   "seconds": 0.4,
+   "peak_mb": 338
+  },
+  {
+   "task": 35,
+   "kind": "pressure_vessel",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 5.5,
+   "peak_mb": 825
+  },
+  {
+   "task": 36,
+   "kind": "insulation",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.3,
+   "peak_mb": 338
+  },
+  {
+   "task": 37,
+   "kind": "pipe_flow",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.4,
+   "peak_mb": 338
+  },
+  {
+   "task": 38,
+   "kind": "cable",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.3,
+   "peak_mb": 338
+  },
+  {
+   "task": 39,
+   "kind": "retaining_wall",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.11111111111111116,
+   "seconds": 5.9,
+   "peak_mb": 825
+  },
+  {
+   "task": 40,
+   "kind": "channel",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.4,
+   "peak_mb": 338
+  },
+  {
+   "task": 41,
+   "kind": "footing",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 5.1,
+   "peak_mb": 824
+  },
+  {
+   "task": 42,
+   "kind": "beam",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 1.2,
+   "peak_mb": 339
+  },
+  {
+   "task": 43,
+   "kind": "timber_beam",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 10.3,
+   "peak_mb": 827
+  },
+  {
+   "task": 44,
+   "kind": "column",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.5,
+   "peak_mb": 340
+  },
+  {
+   "task": 45,
+   "kind": "rc_beam",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0003997444009704587,
+   "seconds": 0.6,
+   "peak_mb": 340
+  },
+  {
+   "task": 46,
+   "kind": "truss",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 1.3,
+   "peak_mb": 340
+  },
+  {
+   "task": 47,
+   "kind": "bracket",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 23.5,
+   "peak_mb": 965
+  },
+  {
+   "task": 48,
+   "kind": "shaft",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.09994051160023809,
+   "seconds": 0.3,
+   "peak_mb": 340
+  },
+  {
+   "task": 49,
+   "kind": "pressure_vessel",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 4.9,
+   "peak_mb": 828
+  },
+  {
+   "task": 50,
+   "kind": "insulation",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.3,
+   "peak_mb": 340
+  },
+  {
+   "task": 51,
+   "kind": "pipe_flow",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.3,
+   "peak_mb": 340
+  },
+  {
+   "task": 52,
+   "kind": "cable",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.3,
+   "peak_mb": 340
+  },
+  {
+   "task": 53,
+   "kind": "retaining_wall",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.10714285714285743,
+   "seconds": 4.9,
+   "peak_mb": 827
+  },
+  {
+   "task": 54,
+   "kind": "channel",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 0.4,
+   "peak_mb": 340
+  },
+  {
+   "task": 55,
+   "kind": "footing",
+   "status": "PASS",
+   "solved": true,
+   "problems": [],
+   "above_optimum": 0.0,
+   "seconds": 4.4,
+   "peak_mb": 828
+  }
+ ]
+}

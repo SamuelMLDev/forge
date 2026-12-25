@@ -1,0 +1,414 @@
+{
+ "tasks": 40,
+ "compared": 32,
+ "no_design_survives": 8,
+ "broken_without": 0.243,
+ "broken_with": 0.0,
+ "extra_cost": 0.191,
+ "rows": [
+  {
+   "model": "retaining_wall",
+   "without": {
+    "broken": 0.5033333333333333,
+    "cost": 4.8999999999999995
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 6.2125
+   }
+  },
+  {
+   "model": "channel",
+   "without": {
+    "broken": 0.43333333333333335,
+    "cost": 2.7201070816785524
+   },
+   "with": null
+  },
+  {
+   "model": "insulation",
+   "without": {
+    "broken": 0.37,
+    "cost": 0.006675884388878311
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 0.010445795573186064
+   }
+  },
+  {
+   "model": "bracket",
+   "without": {
+    "broken": 0.0,
+    "cost": 1.354125
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 1.354125
+   }
+  },
+  {
+   "model": "shaft",
+   "without": {
+    "broken": 0.09666666666666666,
+    "cost": 4.494558799766407
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 4.833654456813256
+   }
+  },
+  {
+   "model": "retaining_wall",
+   "without": {
+    "broken": 0.43,
+    "cost": 3.599999999999999
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 4.574999999999999
+   }
+  },
+  {
+   "model": "channel",
+   "without": {
+    "broken": 0.4,
+    "cost": 2.7201070816785524
+   },
+   "with": null
+  },
+  {
+   "model": "insulation",
+   "without": {
+    "broken": 0.36666666666666664,
+    "cost": 0.06232919824722151
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 0.07849269244994098
+   }
+  },
+  {
+   "model": "bracket",
+   "without": {
+    "broken": 0.0,
+    "cost": 0.90275
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 0.90275
+   }
+  },
+  {
+   "model": "shaft",
+   "without": {
+    "broken": 0.4666666666666667,
+    "cost": 4.833654456813256
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 5.185080865025444
+   }
+  },
+  {
+   "model": "retaining_wall",
+   "without": {
+    "broken": 0.43666666666666665,
+    "cost": 3.599999999999999
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 4.574999999999999
+   }
+  },
+  {
+   "model": "channel",
+   "without": null,
+   "with": null
+  },
+  {
+   "model": "insulation",
+   "without": {
+    "broken": 0.36333333333333334,
+    "cost": 0.006675884388878311
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 0.010445795573186064
+   }
+  },
+  {
+   "model": "bracket",
+   "without": {
+    "broken": 0.0,
+    "cost": 1.354125
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 1.354125
+   }
+  },
+  {
+   "model": "shaft",
+   "without": {
+    "broken": 0.0,
+    "cost": 6.313344596654049
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 6.714094009527597
+   }
+  },
+  {
+   "model": "retaining_wall",
+   "without": {
+    "broken": 0.4266666666666667,
+    "cost": 2.5
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 3.1875
+   }
+  },
+  {
+   "model": "channel",
+   "without": null,
+   "with": null
+  },
+  {
+   "model": "insulation",
+   "without": {
+    "broken": 0.24,
+    "cost": 0.02920110371511713
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 0.03655243052451724
+   }
+  },
+  {
+   "model": "bracket",
+   "without": {
+    "broken": 0.0,
+    "cost": 1.0362
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 1.0362
+   }
+  },
+  {
+   "model": "shaft",
+   "without": {
+    "broken": 0.31333333333333335,
+    "cost": 5.92492593494584
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 6.313344596654049
+   }
+  },
+  {
+   "model": "retaining_wall",
+   "without": {
+    "broken": 0.41,
+    "cost": 4.8999999999999995
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 6.2125
+   }
+  },
+  {
+   "model": "channel",
+   "without": {
+    "broken": 0.46,
+    "cost": 6.022247508612777
+   },
+   "with": null
+  },
+  {
+   "model": "insulation",
+   "without": {
+    "broken": 0.38333333333333336,
+    "cost": 0.006675884388878311
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 0.010445795573186064
+   }
+  },
+  {
+   "model": "bracket",
+   "without": {
+    "broken": 0.0,
+    "cost": 2.16189
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 2.16189
+   }
+  },
+  {
+   "model": "shaft",
+   "without": {
+    "broken": 0.0,
+    "cost": 5.548838024402972
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 5.92492593494584
+   }
+  },
+  {
+   "model": "retaining_wall",
+   "without": {
+    "broken": 0.38666666666666666,
+    "cost": 3.599999999999999
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 4.574999999999999
+   }
+  },
+  {
+   "model": "channel",
+   "without": {
+    "broken": 0.4866666666666667,
+    "cost": 6.022247508612777
+   },
+   "with": null
+  },
+  {
+   "model": "insulation",
+   "without": {
+    "broken": 0.43,
+    "cost": 0.006675884388878311
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 0.010445795573186064
+   }
+  },
+  {
+   "model": "bracket",
+   "without": {
+    "broken": 0.0,
+    "cost": 1.1284375
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 1.1284375
+   }
+  },
+  {
+   "model": "shaft",
+   "without": {
+    "broken": 0.14333333333333334,
+    "cost": 5.185080865025444
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 5.548838024402972
+   }
+  },
+  {
+   "model": "retaining_wall",
+   "without": {
+    "broken": 0.4533333333333333,
+    "cost": 1.6
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 2.05
+   }
+  },
+  {
+   "model": "channel",
+   "without": null,
+   "with": null
+  },
+  {
+   "model": "insulation",
+   "without": {
+    "broken": 0.35,
+    "cost": 0.016210618092523332
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 0.021834068942449065
+   }
+  },
+  {
+   "model": "bracket",
+   "without": {
+    "broken": 0.0,
+    "cost": 1.6484999999999999
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 1.6484999999999999
+   }
+  },
+  {
+   "model": "shaft",
+   "without": {
+    "broken": 0.36333333333333334,
+    "cost": 5.185080865025444
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 5.548838024402972
+   }
+  },
+  {
+   "model": "retaining_wall",
+   "without": {
+    "broken": 0.42,
+    "cost": 6.4
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 8.1
+   }
+  },
+  {
+   "model": "channel",
+   "without": null,
+   "with": null
+  },
+  {
+   "model": "insulation",
+   "without": {
+    "broken": 0.38333333333333336,
+    "cost": 0.06232919824722151
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 0.07849269244994098
+   }
+  },
+  {
+   "model": "bracket",
+   "without": {
+    "broken": 0.0,
+    "cost": 0.77715
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 0.77715
+   }
+  },
+  {
+   "model": "shaft",
+   "without": {
+    "broken": 0.02666666666666667,
+    "cost": 5.548838024402972
+   },
+   "with": {
+    "broken": 0.0,
+    "cost": 5.92492593494584
+   }
+  }
+ ]
+}

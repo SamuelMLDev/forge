@@ -1,0 +1,3 @@
+{"time_limit_s": 18900, "memory_limit_mb": 3800, "seed": 0, "court_rounds": 8, "simulate_3d": true, "learn": false,
+ "pack": "packs/active.json", "library": "library/library.json",
+ "llm": {"provider": "none"}}
