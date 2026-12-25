@@ -1,0 +1,19 @@
+name: llama.cpp server
+description: Builds llama-server once, caches it, and sets LLAMA to its path
+runs:
+  using: composite
+  steps:
+    - id: c
+      uses: actions/cache@v4
+      with: {path: /tmp/llama-bin, key: llama-server-avx2-20261225}
+    - if: steps.c.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        git clone -q --depth 1 https://github.com/ggml-org/llama.cpp /tmp/ls
+        cmake -S /tmp/ls -B /tmp/lb -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_BMI2=ON > /tmp/cm.txt 2>&1 || { tail -5 /tmp/cm.txt; exit 1; }
+        cmake --build /tmp/lb --target llama-server -j4 > /tmp/cb.txt 2>&1 || { tail -5 /tmp/cb.txt; exit 1; }
+        mkdir -p /tmp/llama-bin && cp "$(find /tmp/lb -name llama-server -type f | head -1)" /tmp/llama-bin/
+    - shell: bash
+      run: |
+        echo "LLAMA=/tmp/llama-bin/llama-server" >> "$GITHUB_ENV"
+        sudo fallocate -l 12G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 >/dev/null && sudo swapon /swap2 || true
