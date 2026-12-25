@@ -1,0 +1,4 @@
+[{"task": "data-center-site-model", "variant": "ours", "model": "lfm-24b", "minutes": 100},
+ {"task": "data-center-site-model", "variant": "template", "model": "lfm-24b", "minutes": 100},
+ {"task": "data-center-site-model", "variant": "ours", "model": "gpt-oss-20b", "minutes": 100},
+ {"task": "data-center-site-model", "variant": "template", "model": "gpt-oss-20b", "minutes": 100}]

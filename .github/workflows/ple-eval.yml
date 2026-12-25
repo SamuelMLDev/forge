@@ -1,0 +1,36 @@
+name: practice tasks (official evaluator)
+on: {push: {paths: [lab/eval_run.json]}, workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.x.outputs.m }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: x
+        run: echo "m=$(jq -c . lab/eval_run.json)" >> "$GITHUB_OUTPUT"
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    strategy: {fail-fast: false, max-parallel: 20, matrix: {j: "${{ fromJSON(needs.plan.outputs.m) }}"}}
+    name: ${{ matrix.j.task }} / ${{ matrix.j.variant }} / ${{ matrix.j.model }} / ${{ matrix.j.rep || 1 }} ${{ matrix.j.off }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - if: ${{ !startsWith(matrix.j.model, 'groq') }}
+        uses: ./.github/actions/llama
+      - name: Tools
+        run: |
+          pip install -q huggingface_hub 2>&1 | tail -1
+          uv tool install -q harbor==0.20.0 --with websockets
+          git clone -q https://github.com/google-research/ple /tmp/ple && git -C /tmp/ple checkout -q 40357c9
+      - name: Run
+        env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}", GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}"}
+        run: python lab/eval_job.py "${{ matrix.j.task }}" "${{ matrix.j.variant }}" "${{ matrix.j.model }}" "${{ matrix.j.minutes }}" "${{ matrix.j.off }}"
+      - if: always()
+        name: Delete practice material
+        run: sudo rm -rf /tmp/tasks /tmp/run
+      - if: ${{ matrix.j.variant == 'ours' }}
+        uses: actions/upload-artifact@v4
+        with: {name: "artifacts-${{ matrix.j.task }}-${{ matrix.j.model }}-${{ matrix.j.rep || 1 }}-${{ matrix.j.off || 'all' }}", path: /tmp/artifacts_out, if-no-files-found: ignore, retention-days: 5}

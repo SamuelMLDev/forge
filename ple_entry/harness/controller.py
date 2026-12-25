@@ -137,7 +137,7 @@ class Run:
         reviewed = False
         for i in range(C.FIX_ROUNDS + 1):
             bad, res = await self.verdict()
-            await self.s.log(json.dumps(dict(round=i, problems=len(bad), checker=res and {k: res[k] for k in ("predicted", "objective", "blind")})))
+            await self.s.log("LAB" + json.dumps(dict(round=i, problems=len(bad), predicted=res and res["predicted"], objective=res and res["objective"], blind=res and len(res["blind"]))))
             self.facts["failed_before"] = self.facts.get("failed_before", False) or bool(bad)
             if not bad:
                 await self.save_best(res)
@@ -171,6 +171,6 @@ async def solve(session):
         if not run.m.used["calls"]: raise                                        # nothing was produced: let the evaluator see the failure
     try:
         if run.best is not None and not session.cancelled.is_set() and (await run.verdict())[0]: await run.restore()
-        await session.log("totals " + json.dumps(run.m.used))
+        await session.log("LAB" + json.dumps(dict(totals=run.m.used)))
     except Exception: pass                                                       # noqa: BLE001,E701
     return session.final_message or "The files written so far are at the paths the task asked for."
