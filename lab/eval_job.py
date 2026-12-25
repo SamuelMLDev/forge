@@ -2,28 +2,17 @@
 
 usage: eval_job.py TASK VARIANT MODEL MINUTES [FORGE_OFF]     VARIANT: ours | template | plan-verify
 The agent time limit is lowered in the downloaded copy of the task, equally for every variant; the entry itself is not changed."""
-import json, os, re, secrets, shutil, subprocess, sys, time, tomllib, urllib.request
+import json, os, re, shutil, subprocess, sys, time, tomllib
 from pathlib import Path
 task, variant, model, minutes = sys.argv[1:5]; off = sys.argv[5] if len(sys.argv) > 5 else ""
 ROOT, W, PLE = Path(__file__).resolve().parents[1], Path("/tmp/run"), Path("/tmp/ple"); W.mkdir(exist_ok=True)
 say = lambda *a, k="notice": print(f"::{k}::" + " ".join(map(str, a)).replace("\n", " ")[:3000], flush=True)
 sys.excepthook = lambda t, v, b: say(f"{t.__name__} at line {b.tb_lineno}", k="error")          # never the message: it could hold task text
-LOCAL = dict(json.load(open(ROOT / "lab/models.json")))
-m = LOCAL[model]; quiet = dict(stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); hf = os.environ.get("HF_TOKEN", "")
-key = secrets.token_hex(16); stats = W / "stats.json"
+quiet = dict(stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); hf = os.environ.get("HF_TOKEN", "")
 
 # --- model
-env = {k: v for k, v in os.environ.items() if k not in ("HF_TOKEN", "GROQ_API_KEY")}
-penv = env | dict(STATS=str(stats), GATE_KEY=key, UPSTREAM_MODEL=m["id"], WINDOW=str(m["window"]), MAX_OUT=str(m["max_out"]), TPM=str(m.get("tpm", 0)), EFFORT=m.get("effort", ""))
-if m["kind"] == "groq": penv |= dict(UPSTREAM="https://api.groq.com/openai/v1", UPSTREAM_KEY=os.environ["GROQ_API_KEY"])
-else:
-    subprocess.run(["curl", "-sfL", "--retry", "4", "-o", "/tmp/m.gguf", "-H", "authorization: Bearer " + hf, f"https://huggingface.co/{m['repo']}/resolve/main/{m['file']}"], check=True)
-    srv = subprocess.Popen([os.environ["LLAMA"], "-m", "/tmp/m.gguf", "-c", str(m["window"]), "-np", "1", "-t", "4", "--port", "8000", "--jinja", "--no-webui", "--log-disable", *m.get("args", [])], env=env, **quiet)
-    for _ in range(600):
-        try: urllib.request.urlopen("http://127.0.0.1:8000/health"); break
-        except Exception: time.sleep(1)
-        if srv.poll() is not None: say("model server stopped", srv.returncode, k="error"); sys.exit(1)
-subprocess.Popen([sys.executable, str(ROOT / "lab/proxy.py")], env=penv, **quiet)
+sys.path.insert(0, str(ROOT / "lab")); from serve_model import start
+env = {k: v for k, v in os.environ.items() if k not in ("HF_TOKEN", "GROQ_API_KEY")}; key, mid, stats = start(model, say)
 
 # --- task folder, with the shorter time limit
 from huggingface_hub import snapshot_download
@@ -36,10 +25,10 @@ new = re.sub(r"(?ms)(^\[agent\]\s*$.*?^\s*timeout_sec\s*=\s*)[\d.]+", rf"\g<1>{l
 # --- entry copy pointing at the lab model
 src = ROOT / "ple_entry" if variant == "ours" else PLE / "sample_submissions" / {"template": "minimal"}.get(variant, variant)
 entry = W / "entry"; shutil.copytree(src, entry, ignore=shutil.ignore_patterns("artifacts", ".venv", "tests"))
-y = (entry / "submission.yaml").read_text(); y = re.sub(r"(?m)^model_api:.*$", f"model_api: openai-compatible/{m['id']}\nmodel_base_url: https://llm.example.org/v1", y); y = re.sub(r'FORGE_OFF: ".*"', f'FORGE_OFF: "{off}"', y); (entry / "submission.yaml").write_text(y)
+y = (entry / "submission.yaml").read_text(); y = re.sub(r"(?m)^model_api:.*$", f"model_api: openai-compatible/{mid}\nmodel_base_url: https://llm.example.org/v1", y); y = re.sub(r'FORGE_OFF: ".*"', f'FORGE_OFF: "{off}"', y); (entry / "submission.yaml").write_text(y)
 g = lambda *a: subprocess.run(["git", "-c", "user.name=lab", "-c", "user.email=lab@lab", *a], cwd=entry, check=True, **quiet)
 g("init", "-q"); g("add", "-A"); g("commit", "-qm", "lab copy")
-ef = W / "run.env"; ef.write_text(f"MODEL_API_KEY={key}\nHF_TOKEN={hf}\nJUDGE_BASE_URL=http://localhost:4000/v1\nJUDGE_API_KEY={key}\nJUDGE_MODEL={m['id']}\n")
+ef = W / "run.env"; ef.write_text(f"MODEL_API_KEY={key}\nHF_TOKEN={hf}\nJUDGE_BASE_URL=http://localhost:4000/v1\nJUDGE_API_KEY={key}\nJUDGE_MODEL={mid}\n")
 
 # --- run
 t0 = time.time()
