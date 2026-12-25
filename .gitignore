@@ -7,3 +7,4 @@ library/library.json
 *.egg-info/
 .venv/
 *.gguf
+__pycache__/

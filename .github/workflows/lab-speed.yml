@@ -1,0 +1,19 @@
+name: lab model speed
+on: {push: {paths: [lab/speed_run.txt]}, workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  speed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        m: ["unsloth/gemma-4-26B-A4B-it-qat-GGUF (Q2|Q3|IQ).*gguf", "unsloth/gemma-4-26B-A4B-it-GGUF UD-(IQ3_S|Q2_K_XL|IQ3_XXS)", "unsloth/Qwen4-35B-A3B-GGUF UD-(IQ2_M|Q2_K_XL|IQ3_XXS)", "unsloth/gpt-oss-20b-GGUF gpt-oss-20b-(F16|Q4_K_M)", "unsloth/LFM2.5-24B-A2B-GGUF (UD-)?(Q3_K_M|IQ3|Q4_0|Q3_K_XL)", "unsloth/Qwen3.5-9B-GGUF Q4_K_M"]
+    steps:
+      - uses: actions/checkout@v4
+      - env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}", GH_TOKEN: "${{ github.token }}", M: "${{ matrix.m }}"}
+        run: |
+          gh release view -R ggml-org/llama.cpp --json tagName,assets -q '.tagName + " " + ([.assets[].name | select(test("ubuntu-x64\\.(tar\\.gz|zip)$"))] | join(","))'
+          mkdir /tmp/l && gh release download -R ggml-org/llama.cpp -p '*bin-ubuntu-x64.tar.gz' -D /tmp/l && tar -C /tmp/l -xzf /tmp/l/*.tar.gz
+          export LLAMA=$(find /tmp/l -name llama-server -type f | head -1); echo $LLAMA; sudo fallocate -l 12G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 >/dev/null && sudo swapon /swap2 || true
+          python lab/speed.py $M
