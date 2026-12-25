@@ -1,11 +1,11 @@
 {
- "lfm-24b": {"kind": "local", "id": "lfm2.5-24b-a2b", "repo": "unsloth/LFM2.5-24B-A2B-GGUF", "file": "LFM2.5-24B-A2B-UD-Q3_K_XL.gguf", "window": 32768, "max_out": 5000, "args": ["--reasoning-budget", "600"]},
- "qwen-9b": {"kind": "local", "id": "qwen3.5-9b", "repo": "unsloth/Qwen3.5-9B-GGUF", "file": "Qwen3.5-9B-Q4_K_M.gguf", "window": 32768, "max_out": 5000, "args": ["--reasoning-budget", "600"]},
- "gpt-oss-20b": {"kind": "local", "id": "gpt-oss-20b", "repo": "unsloth/gpt-oss-20b-GGUF", "file": "gpt-oss-20b-Q4_K_M.gguf", "window": 32768, "max_out": 6000, "effort": "low"},
- "gemma-26b": {"kind": "local", "id": "gemma-4-26b", "repo": "unsloth/gemma-4-26B-A4B-it-GGUF", "file": "gemma-4-26B-A4B-it-UD-IQ3_S.gguf", "window": 32768, "max_out": 6000},
+ "lfm-24b": {"kind": "local", "id": "lfm2.5-24b-a2b", "repo": "unsloth/LFM2.5-24B-A2B-GGUF", "file": "LFM2.5-24B-A2B-UD-Q3_K_XL.gguf", "window": 32768, "max_out": 5000, "args": ["--reasoning-budget", "600", "--spec-type", "ngram-simple"]},
+ "qwen-9b": {"kind": "local", "id": "qwen3.5-9b", "repo": "unsloth/Qwen3.5-9B-GGUF", "file": "Qwen3.5-9B-Q4_K_M.gguf", "window": 32768, "max_out": 5000, "args": ["--reasoning-budget", "600", "--spec-type", "ngram-simple"]},
+ "gpt-oss-20b": {"kind": "local", "id": "gpt-oss-20b", "repo": "unsloth/gpt-oss-20b-GGUF", "file": "gpt-oss-20b-Q4_K_M.gguf", "window": 32768, "max_out": 6000, "effort": "low", "args": ["--spec-type", "ngram-simple"]},
+ "gemma-26b": {"kind": "local", "id": "gemma-4-26b", "repo": "unsloth/gemma-4-26B-A4B-it-GGUF", "file": "gemma-4-26B-A4B-it-UD-IQ3_S.gguf", "window": 32768, "max_out": 6000, "args": ["--spec-type", "ngram-simple"]},
  "groq-120b": {"kind": "groq", "id": "openai/gpt-oss-120b", "window": 7600, "max_out": 2600, "tpm": 7900, "effort": "medium"},
  "groq-20b": {"kind": "groq", "id": "openai/gpt-oss-20b", "window": 7600, "max_out": 2600, "tpm": 7900, "effort": "medium"},
  "groq-qwen": {"kind": "groq", "id": "qwen/qwen3.8-27b", "window": 7600, "max_out": 2600, "tpm": 7900},
- "qwen-4b": {"kind": "local", "id": "qwen3.5-4b", "repo": "unsloth/Qwen3.5-4B-GGUF", "file": "Qwen3.5-4B-UD-Q6_K_XL.gguf", "window": 32768, "max_out": 5000, "args": ["--reasoning-budget", "600"]},
- "lfm-8b": {"kind": "local", "id": "lfm2.5-8b-a1b", "repo": "LiquidAI/LFM2.5-8B-A1B-GGUF", "file": "LFM2.5-8B-A1B-Q6_K.gguf", "window": 32768, "max_out": 5000, "args": ["--reasoning-budget", "600"]}
+ "qwen-4b": {"kind": "local", "id": "qwen3.5-4b", "repo": "unsloth/Qwen3.5-4B-GGUF", "file": "Qwen3.5-4B-Q4_K_M.gguf", "window": 32768, "max_out": 5000, "args": ["--reasoning-budget", "600", "--spec-type", "ngram-simple"]},
+ "lfm-8b": {"kind": "local", "id": "lfm2.5-8b-a1b", "repo": "LiquidAI/LFM2.5-8B-A1B-GGUF", "file": "LFM2.5-8B-A1B-Q5_K_M.gguf", "window": 32768, "max_out": 5000, "args": ["--reasoning-budget", "600", "--spec-type", "ngram-simple"]}
 }
