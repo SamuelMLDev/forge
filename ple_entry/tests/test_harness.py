@@ -73,11 +73,11 @@ is_reading = lambda q: "requirement in this engineering brief" in q["messages"][
 is_review = lambda q: "fresh eyes" in q["messages"][0]["content"]
 
 
-def script(steps, items=()):
+def script(steps, items=(), files=()):
     """Reading calls get `items`; the reviewer passes; every other call takes the next step, repeating the last."""
     st = iter(steps); last = [None]
     def reply(q, n):
-        if is_reading(q): return json.dumps(dict(items=list(items)))
+        if is_reading(q): return json.dumps(dict(items=list(items), files=list(files)))
         if is_review(q): return "PASS"
         last[0] = next(st, last[0]); return last[0]
     return reply
@@ -179,3 +179,8 @@ def test_read_drawing_keeps_only_values_read_twice(go, tmp_path):
         return next(st, "ok")
     _, _, _, m = go("Read the drawing.", reply)
     assert any('"agreed": {"a": "3 m"}' in str(x.get("content")) for q in m.seen for x in q["messages"] if x["role"] == "tool")
+
+
+def test_relative_deliverable_is_found_and_a_wrong_guess_is_dropped(go, tmp_path):
+    d, _, _, m = go("Write the result to out/a.json. See notes.txt.", script(["done", [("write_file", dict(path="out/a.json", content="{}"))], "written"], files=["out/a.json", "notes.txt", "invented/b.json"]))
+    said = [str(q["messages"][-1]["content"]) for q in m.seen]; assert sum("a.json does not exist" in x for x in said) == 1 and not any("invented" in x for x in said) and d["final_message"] == "written"

@@ -32,9 +32,11 @@ def merge(a, b):
 
 
 def named(files, brief):
-    """Absolute output paths whose folder and file name both appear in the brief."""
-    ok = lambda p: isinstance(p, str) and re.fullmatch(r"(/[^/\s*<>{}]+)+\.\w{2,5}", p) and p.rsplit("/", 1)[1] in brief and p.rsplit("/", 1)[0] in brief
-    return [p for p in files if ok(p)] if isinstance(files, list) else []
+    """Output paths the reading gives, if the file name (and the folder, when there is one) really appears in the brief. May be relative."""
+    def ok(p):
+        if not isinstance(p, str) or not re.fullmatch(r"/?([^/\s*<>{}]+/)*[^/\s*<>{}]+\.\w{2,5}", p): return False
+        d, _, f = p.removeprefix("./").rpartition("/"); return f in brief and d.strip("/") in brief
+    return [p.removeprefix("./") for p in files if ok(p)] if isinstance(files, list) else []
 
 
 async def requirements(model, brief):

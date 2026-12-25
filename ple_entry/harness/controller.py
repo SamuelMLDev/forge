@@ -1,5 +1,5 @@
 """Runs one task: scout, read, work, check, repair, restore the best answer, finish. Always ends with an answer."""
-import asyncio, json, re, shlex
+import asyncio, json, posixpath, re, shlex
 from pathlib import Path
 import taskbridge
 from . import config as C
@@ -34,7 +34,7 @@ class Run:
     def __init__(self, session):
         self.s, self.m, self.t = session, Model(session), None
         self.t = Toolbox(session, self.m)
-        self.paths, self.best, self.facts, self.recent = [], None, {}, []
+        self.paths, self.best, self.facts, self.recent, self.guess = [], None, {}, [], set()
 
     async def sh(self, cmd, t=120):
         try: r = await self.s.exec(cmd, t); return r["exit_code"], r["output"]
@@ -101,9 +101,12 @@ class Run:
                 bad += [f"rule {r['id']} fails: {r['note']}" for r in res["rules"] if not r["ok"] and r["kind"] == "hard"]
                 bad += [f"the checker accepts a design that breaks {x}, so it cannot be trusted there" for x in res["blind"]]
         if C.on("guard"):
-            for p in self.paths:
+            for p in list(self.paths):
                 code, out = await self.sh(f"python3 {KIT}/scout.py --guard {shlex.quote(p)}")
-                if code: bad.append(out.strip()[-400:] or f"{p} is missing")
+                if not code: continue
+                if p in self.guess and "is missing" in out:                      # the location was inferred: mention it once, then let it go
+                    self.paths.remove(p); bad.append(f"{p} does not exist. If the brief asks for this file there, write it"); continue
+                bad.append(out.strip()[-400:] or f"{p} is missing")
         return bad, res
 
     async def save_best(self, res):
@@ -145,7 +148,7 @@ class Run:
         brief = self.s.instruction; notes = await self.setup()
         self.paths = deliverable_paths(brief)
         if C.on("double"):
-            try: t, self.facts = await requirements(self.m, brief); notes.append("## Requirements\n" + t); self.paths += [p for p in self.facts["files"] if p not in self.paths]
+            try: t, self.facts = await requirements(self.m, brief); notes.append("## Requirements\n" + t); self.guess = {posixpath.join(self.s.workdir, p) for p in self.facts["files"]} - set(self.paths); self.paths += sorted(self.guess)
             except OutOfTime: raise
             except Exception as e: await self.s.log(f"requirement reading failed: {e}")            # noqa: BLE001
         ms = [dict(role="system", content=SYSTEM.format(workdir=self.s.workdir, kit=KITNOTE if C.on("twin") or C.on("library") else "")), dict(role="user", content="\n\n".join([brief, *notes]))]
