@@ -23,7 +23,7 @@ def test_search_never_beats_the_optimum(f, seed):
     k = make(f, seed); sp, build = space(f, k); r = random.Random(seed); best = 1e18
     def val(x):
         s = k["score"](build(x)); broken = [n for n, ok in s["rules"].items() if not ok and n != "total"]; return s["objective"] * (1 + 3 * len(broken)), not broken
-    for start in range(14):
+    for start in range(60):
         x = [r.choice(o) for o in sp] if start % 2 else [sp[-1][start // 2 % len(sp[-1])]] * len(sp); v, ok = val(x)
         for sweep in range(12):
             moved = False
