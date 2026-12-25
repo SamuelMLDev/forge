@@ -1,0 +1,38 @@
+without  0 BAD BLOCKED           1.2s calls=0 used None: BLOCKED ['Missing: span (for example in m)', 'Missing: at least one load (permanent line load, imposed line load, uniform line load, point load)']
+without  1 BAD PASS WITH GAPS    1.7s calls=0 limit deflection <= 0.02 not found
+without  2 BAD BLOCKED           0.1s calls=0 used None: BLOCKED ['Missing: span (for example in m)']
+without  3 BAD BLOCKED           0.1s calls=0 used None: BLOCKED ['Missing: at least one load (permanent line load, imposed line load, uniform line load, point load)']
+without  4 BAD BLOCKED           0.1s calls=0 used None: BLOCKED ['Connect a language model so FORGE can write a new design model, or supply the governing equations as a JSON model (see docs/USAGE.md).']
+without  5 BAD PASS WITH GAPS    0.3s calls=0 ends: got pinned-pinned, expected fixed-free
+without  6 BAD PASS WITH GAPS    0.5s calls=0 dead: got 7000.0, expected 9000.0; live: got 0.0, expected 7000.0
+without  7 BAD BLOCKED           0.1s calls=0 used None: BLOCKED ['Missing: span (for example in m)', 'Missing: truss height (for example in m)', 'Missing: at least one load (permanent line load, imposed line load, uniform line load, load at each loaded node)']
+without  8 BAD BLOCKED           0.1s calls=0 used None: BLOCKED ['Connect a language model so FORGE can write a new design model, or supply the governing equations as a JSON model (see docs/USAGE.md).']
+without  9 BAD BLOCKED           0.1s calls=0 used None: BLOCKED ['Connect a language model so FORGE can write a new design model, or supply the governing equations as a JSON model (see docs/USAGE.md).']
+without 10 BAD PASS              0.3s calls=0 limit sf_fatigue >= 2 not found
+without 11 ok  PASS WITH GAPS    0.3s calls=0 
+without 12 BAD PASS WITH GAPS    0.3s calls=0 limit sf_yield >= 3 not found
+without 13 ok  PASS WITH GAPS    0.3s calls=0 
+without 14 BAD PASS WITH GAPS    0.3s calls=0 limit heat_loss <= 35 not found
+without 15 BAD PASS WITH GAPS    0.3s calls=0 limit surface_temp <= 313.15 not found
+without 16 ok  PASS              0.4s calls=0 
+without 17 BAD BLOCKED           0.1s calls=0 used None: BLOCKED ['Missing: pipe length (for example in m)']
+without 18 BAD FAIL              0.4s calls=0 limit voltage_drop <= 0.04 not found; invented limits: ['Voltage drop ≥ 0.04']
+without 19 BAD PASS WITH GAPS    0.3s calls=0 limit voltage_drop <= 0.05 not found
+without 20 BAD PASS WITH GAPS    0.4s calls=0 gamma: got 19000.0, expected 18500.0
+without 21 BAD BLOCKED           0.1s calls=0 used None: BLOCKED ['Missing: bed slope']
+without 22 ok  PASS WITH GAPS    0.5s calls=0 
+without 23 BAD BLOCKED           0.4s calls=0 elongation: No design, expected 0.0025465
+without 24 ok  PASS              0.1s calls=0 
+without 25 BAD BLOCKED           0.1s calls=0 hydro_pressure: No design, expected 294300
+without 26 BAD BLOCKED           0.1s calls=0 spring_k: No design, expected 2500
+without 27 ok  PASS WITH GAPS    0.2s calls=0 
+without 28 BAD BLOCKED           0.1s calls=0 heat_rate: No design, expected 2400
+without 29 ok  PASS WITH GAPS    0.3s calls=0 
+without 30 BAD BLOCKED           0.1s calls=0 expected diameter 6.835, got No design This problem does not match any design model, table format or equation chain that FORGE has.
+without 31 BAD BLOCKED           0.1s calls=0 expected area 6.898, got No design This problem does not match any design model, table format or equation chain that FORGE has. The closest was 'Cylindrical pressure shell'.
+without 32 BAD BLOCKED           0.1s calls=0 expected radius 0.2395, got No design This problem does not match any design model, table format or equation chain that FORGE has. The closest was 'Steel beam'.
+without 33 BAD BLOCKED           0.1s calls=0 expected diameter 0.7484, got No design This problem does not match any design model, table format or equation chain that FORGE has. The closest was 'Pipeline and pump duty'.
+without 34 BAD BLOCKED           0.1s calls=0 expected turns 636.6, got No design This problem does not match any design model, table format or equation chain that FORGE has.
+without 35 BAD BLOCKED           0.1s calls=0 expected diameter 0.02821, got No design This problem does not match any design model, table format or equation chain that FORGE has. The closest was 'Pipeline and pump duty'.
+without brief: 7/30 right, 1 wrong without a warning, 0 s each, peak 315 MB
+without novel: 0/6 right, 0 wrong without a warning, 0 s each, peak 315 MB

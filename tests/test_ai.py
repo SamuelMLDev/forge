@@ -103,3 +103,18 @@ HTTPServer(("127.0.0.1", int(sys.argv[sys.argv.index("--port") + 1])), H).serve_
     assert m.ask_json("s", "u", lambda d: d["a"]) == 1
     p = m.proc; m.release()
     assert p.poll() is not None and m.proc is None
+
+
+def test_model_reads_choices_and_odd_limits_and_cannot_reuse_a_number(run, model_server):
+    cfg, replies, seen = model_server
+    replies += [{"values": [dict(slot="ends", choice="fixed-free", quote="top end free"), dict(slot="M", number=300, unit="kN", quote="holds up 300 kN")]}] * 3 + [{"limits": []}] * 3
+    s, _ = run("Steel column, bottom end welded to a rigid base and top end free. Height 4 m, load: it holds up 300 kN. S355.", llm=cfg)
+    i = s["items"][0]
+    assert i["inputs_si"]["ends"] == "fixed-free" and i["inputs_si"]["M"] == 0 and i["inputs_si"]["N"] == 3e5
+
+
+def test_calculation_without_anything_to_choose(run, model_server):
+    cfg, replies, _ = model_server
+    replies += [{"model": "none"}, dict(title="Pendulum", parameters=[dict(name="L", unit="m", value=2), dict(name="g", unit="m/s2", value=9.81)], variables=[], equations=[dict(name="period", unit="s", expr="2*pi*sqrt(L/g)")], constraints=[], objective="period")]
+    s, _ = run("A pendulum hangs on a 2 m string and swings freely under 9.81 m/s2. How often does it come back?", llm=cfg)
+    assert s["items"][0]["results_si"]["period"] == pytest.approx(2.837, abs=.001)

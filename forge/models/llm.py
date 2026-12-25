@@ -70,7 +70,7 @@ class LLM:
         else:
             url = self.base + "/chat/completions"
             if tok: hd["authorization"] = f"Bearer {tok}"
-            body = dict(model=self.cfg.get("model", "local"), max_tokens=mt, temperature=0, messages=[dict(role="system", content=system), dict(role="user", content=user)])
+            body = dict(model=self.cfg.get("model", "local"), max_tokens=mt, temperature=0, messages=[dict(role="system", content=system), dict(role="user", content=user)], **self.cfg.get("extra", {}))
         d = last = None
         for a in range(3):
             try:
@@ -127,26 +127,70 @@ def grounded(item: dict, text: str, unit: str) -> float:
     return si
 
 
-def fill_missing(llm: LLM, model, text: str, slots: list[dict], prompt: str) -> list[dict]:
-    want = {s["slot"]: s["unit"] for s in slots}
+class Spare:
+    """Counts how often each value occurs in the documents, so one number cannot be used for two inputs."""
+
+    def __init__(self, text, evidence):
+        from forge.knowledge.understand import quantities, sentences
+        self.q = [(k.dim, k.value) for s in sentences(text) for k in quantities(s)]
+        for e in evidence:
+            if isinstance(e["value"], float): self.take(None, e["value"])
+
+    def take(self, d, v) -> bool:
+        k = next((k for k in self.q if (d is None or k[0] == d) and abs(k[1] - v) <= 1e-6 * max(abs(v), 1e-12)), None)
+        if k: self.q.remove(k)
+        return k is not None
+
+
+def _collect(llm, prompt, user, key, accept):
+    """Good items are kept even if the model never gets every item right."""
+    best = []
     def check(d):
-        out = []
-        for it in d["values"]:
-            if it["slot"] in want:
-                out.append(dict(slot=it["slot"], value=grounded(it, text, want[it["slot"]]), quote=it["quote"]))
+        nonlocal best
+        out, errs = [], []
+        accept.reset()
+        for it in d[key]:
+            try:
+                r = accept(it)
+                if r: out.append(r)
+            except (ValueError, KeyError, TypeError) as e: errs.append(f"{it}: {e}")
+        if len(out) >= len(best): best = out
+        if errs: raise ValueError("; ".join(errs[:4]))
         return out
-    return llm.ask_json(prompt, f"Problem type: {model.title}\nInputs to find:\n" + "\n".join(f"- {s['slot']}: {s['text']} [{s['unit']}]" for s in slots) + f"\n\nDocuments:\n{text}\n\nJSON: {{\"values\":[{{\"slot\":\"\",\"number\":0,\"unit\":\"\",\"quote\":\"exact words from the documents\"}}]}}. Leave out anything the documents do not state.", check)
+    try: return llm.ask_json(prompt, user, check)
+    except LLMError:
+        if best: return best
+        raise
+
+
+def fill_missing(llm: LLM, model, text: str, slots: list[dict], prompt: str, evidence=()) -> list[dict]:
+    want = {s["slot"]: s["unit"] for s in slots if not s.get("options")}
+    enums = {s["slot"]: s["options"] for s in slots if s.get("options")}
+    class A:
+        def reset(self): self.spare = Spare(text, evidence)
+        def __call__(self, it):
+            n = it["slot"]
+            if n in enums:
+                if it.get("choice") not in enums[n]: raise ValueError(f"choice must be one of {enums[n]}")
+                if len(_ws(it["quote"])) < 3 or _ws(it["quote"]) not in _ws(text): raise ValueError("quote is not in the documents")
+                return dict(slot=n, choice=it["choice"], quote=it["quote"])
+            if n not in want: return None
+            v = grounded(it, text, want[n])
+            if dim(want[n]) != "1" and not self.spare.take(dim(want[n]), v): raise ValueError("that number is already used for another input")
+            return dict(slot=n, value=v, quote=it["quote"])
+    lines = "\n".join(f"- {s['slot']}: {s['text']}" + (f" (choose one of: {', '.join(s['options'])})" if s.get("options") else f" [{s['unit']}]") for s in slots)
+    ex = '{"values":[{"slot":"","number":0,"unit":"","quote":"exact words from the documents"}' + (',{"slot":"","choice":"","quote":"exact words"}' if enums else "") + "]}"
+    return _collect(llm, prompt, f"Problem type: {model.title}\nInputs to find:\n{lines}\n\nDocuments:\n{text}\n\nJSON: {ex}. Copy each quote word for word. Use each number once. Leave out anything the documents do not state.", "values", A())
 
 
 def map_requirements(llm: LLM, model, text: str, reqs: list[dict], prompt: str) -> list[dict]:
-    outs = {o.name: o.unit for o in model.outs} | {v.name: v.unit for v in model.vars if not v.choices}
-    def check(d):
-        got = []
-        for it in d["limits"]:
-            if it["out"] not in outs or it["op"] not in ("<=", ">="): raise ValueError(f"unknown quantity or operator: {it}")
-            got.append(dict(out=it["out"], op=it["op"], value=grounded(it, text, outs[it["out"]]), ref=None, factor=None, source=f"read by the language model: \"{it['quote']}\"", kind="user", raw=it["quote"], quote=it["quote"]))
-        return got
-    return llm.ask_json(prompt, "Quantities that can be limited:\n" + "\n".join(f"- {k} [{u}]" for k, u in outs.items()) + "\n\nRequirements:\n" + "\n".join("- " + r["text"] for r in reqs) + "\n\nJSON: {\"limits\":[{\"out\":\"\",\"op\":\"<=\",\"number\":0,\"unit\":\"\",\"quote\":\"exact words\"}]}. Leave out requirements that none of these quantities can express.", check)
+    outs = {o.name: (o.unit, (o.aliases or [o.name])[0]) for o in model.outs} | {v.name: (v.unit, v.desc) for v in model.vars if not v.choices}
+    class A:
+        def reset(self): pass
+        def __call__(self, it):
+            if it["out"] not in outs or it["op"] not in ("<=", ">="): raise ValueError("unknown quantity or operator")
+            return dict(out=it["out"], op=it["op"], value=grounded(it, text, outs[it["out"]][0]), ref=None, factor=None, source=f"read by the language model: \"{it['quote']}\"", kind="user", raw=it["quote"], quote=it["quote"])
+    return _collect(llm, prompt, "Quantities that can be limited:\n" + "\n".join(f"- {k}: {d} [{u or 'no unit'}]" for k, (u, d) in outs.items()) + "\n\nStatements:\n" + "\n".join("- " + r["text"] for r in reqs) + "\n\nWhich statements set a limit on one of these quantities? <= means the value may not be larger, >= means it may not be smaller. JSON: {\"limits\":[{\"out\":\"\",\"op\":\"<=\",\"number\":0,\"unit\":\"\",\"quote\":\"exact words\"}]}. Statements about loads, sizes that are given, or materials are not limits: leave them out.", "limits", A())
 
 
 def choose_model(llm: LLM, models: dict, text: str, prompt: str) -> str | None:

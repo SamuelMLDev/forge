@@ -14,7 +14,7 @@ from forge.engine.uncertainty import study
 from forge.ingest.readers import read_task
 from forge.knowledge.constraints import Test, compile_tests, contradictions
 from forge.knowledge.graph import Graph
-from forge.knowledge.understand import NEEDS_ANY, read, resolve, route
+from forge.knowledge.understand import NEEDS_ANY, read, resolve, route, sentences
 from forge.models import llm as L
 from forge.models.toolsmith import Library, ToolRejected, from_equation
 from forge.solvers import formulas, tables
@@ -148,16 +148,27 @@ class Forge:
         if self.llm.on:
             gaps = u["missing"] + [dict(slot=a["slot"], text=a["text"], unit=model.param(a["slot"]).unit) for a in u["assumptions"] if not model.param(a["slot"]).enum]
             gaps += [dict(slot=n, text=model.param(n).desc, unit=model.param(n).unit) for n in NEEDS_ANY.get(model.name, ()) if n not in u["sources"]]
+            gaps += [dict(slot=q.name, text=q.desc, unit="", options=list(q.enum)) for q in model.params if q.enum and q.name not in u["sources"]]
+            quotes = []
             try:
                 if gaps:
-                    for g in L.fill_missing(self.llm, model, text, gaps, self.pack["prompts"]["read"]):
-                        raw["evidence"].append(dict(slot=g["slot"], role="param", value=g["value"], raw=g["quote"], doc="documents (read by the language model)", sentence=g["quote"], op=None, ratio=False, hi=None, supersedes=False, score=0))
+                    for g in L.fill_missing(self.llm, model, text, gaps, self.pack["prompts"]["read"], raw["evidence"]):
+                        quotes.append(g["quote"])
+                        src = "documents (read by the language model)"
+                        if "choice" in g: raw["enums"][g["slot"]] = [(g["choice"], src, g["quote"], False)]; continue
+                        raw["evidence"].append(dict(slot=g["slot"], role="param", value=g["value"], raw=g["quote"], doc=src, sentence=g["quote"], op=None, ratio=False, hi=None, supersedes=False, score=0))
+                        raw["loose"] = [q for q in raw["loose"] if not (abs(q["value"] - g["value"]) <= 1e-6 * abs(g["value"]) and q["dim"] == dim(model.param(g["slot"]).unit))]
                     u = resolve(model, it["docs"], raw)
-                if u["unbound"]:
-                    got = L.map_requirements(self.llm, model, text, u["unbound"], self.pack["prompts"]["read"])
+                # statements nobody has explained yet: unmatched requirements, and sentences holding an unused value
+                odd = u["unbound"] + [dict(text=q["sentence"]) for q in u["unused"] if not any(q["sentence"] == r["text"] for r in u["unbound"])]
+                have = {c["out"] for c in u["constraints"]}
+                odd += [dict(text=x) for _, t in it["docs"] for x in sentences(t) if re.search(r"\bfactor|\bsafe|\bmargin", x, re.I) and re.search(r"\d", x) and not any(x in c["source"] for c in u["constraints"]) and not any(x == o["text"] for o in odd)]
+                if odd:
+                    got = [g for g in L.map_requirements(self.llm, model, text, odd, self.pack["prompts"]["read"]) if g["out"] not in have]
                     u["constraints"] += got
                     q = [L._ws(g["quote"]) for g in got]
                     u["unbound"] = [r for r in u["unbound"] if not any(x in L._ws(r["text"]) for x in q)]
+                    u["unused"] = [r for r in u["unused"] if not any(L._ws(r["raw"]) in x for x in q)]
             except L.LLMError as e:
                 self.log("model_failed", error=str(e)[:200])
         return u
@@ -320,7 +331,7 @@ class Forge:
 
     # ---------------------------------------------------------------- calculations
     def _chain(self, it, want):
-        from forge.knowledge.understand import match_sentence, sentences
+        from forge.knowledge.understand import match_sentence
         cm, known, src, clash = formulas.concept_model(), {}, {}, []
         text = "\n".join(t for _, t in it["docs"])
         for n, t in it["docs"]:

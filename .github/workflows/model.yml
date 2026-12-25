@@ -1,0 +1,32 @@
+name: language model test
+# Runs the same unseen briefs with and without a small free model, offline, in 2 CPUs and 4 GB. Results go to the "results" branch.
+on:
+  workflow_dispatch:
+  push:
+    paths: [benchmarks/model_run.txt]
+permissions:
+  contents: write
+concurrency: model-test
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          mkdir -p res && chmod 777 res
+          set -o pipefail
+          { docker build -t forge . && docker build -f Dockerfile.llm -t forge-llm . ; } 2>&1 | tee res/build.log | tail -40
+      - name: Compare
+        run: |
+          set -o pipefail
+          docker run --name t --network none --cpus 2 --memory 4g --memory-swap 4g -v "$PWD/res:/res" --entrypoint python forge-llm -m benchmarks.model_eval --config config.local-model.json --out /res 2>&1 | tee res/log.txt
+          docker inspect t --format 'exit={{.State.ExitCode}} out_of_memory={{.State.OOMKilled}}' | tee -a res/log.txt
+      - name: Save results
+        if: always()
+        run: |
+          sudo chown -R "$USER" res; tail -c 60000 res/build.log > res/b && mv res/b res/build.log
+          echo "commit $GITHUB_SHA, job ${{ job.status }}" > res/status.txt
+          mv res /tmp/res && git checkout --orphan results && git rm -rfq . && cp -r /tmp/res ./model && git add -f model
+          git -c user.name=forge-bot -c user.email=forge-bot@users.noreply.github.com commit -qm "Model test for $GITHUB_SHA" && git push -f origin results
