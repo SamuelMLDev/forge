@@ -1,0 +1,11 @@
+name: lab probe (numbers only)
+on: {push: {paths: [lab/probe_run.txt]}, workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}", HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
+        run: pip install -q huggingface_hub 2>&1 | tail -1; python lab/probe.py; echo "::notice::$(nproc) CPUs, $(free -g | awk '/Mem/{print $2}') GB RAM, disk $(df -h / | tail -1)"
