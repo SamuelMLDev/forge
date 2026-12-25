@@ -36,8 +36,9 @@ jobs:
         with: {name: solver}
       - run: zstd -dc image.tar.zst | docker load && rm image.tar.zst && mkdir -p out && chmod 777 out
       - run: |
-          docker run --name s --network none --cpus 2 --memory 4g --memory-swap 4g -v "$PWD/out:/out" -v "$PWD/tasks.json:/tasks.json:ro" --entrypoint python forge-llm -m benchmarks.engdesign solve /tasks.json ${{ matrix.shard }}/10 /out --config config.benchmark.json 2>&1 | tee out/log_${{ matrix.shard }}.txt
-          docker inspect s --format 'out_of_memory={{.State.OOMKilled}}' | tee -a out/log_${{ matrix.shard }}.txt
+          set -o pipefail
+          docker run --name solver --network none --cpus 2 --memory 4g --memory-swap 4g -v "$PWD/out:/out" -v "$PWD/tasks.json:/tasks.json:ro" --entrypoint python forge-llm -m benchmarks.engdesign solve /tasks.json ${{ matrix.shard }}/10 /out --config config.benchmark.json 2>&1 | tee out/log_${{ matrix.shard }}.txt
+          docker inspect solver --format 'out_of_memory={{.State.OOMKilled}}' | tee -a out/log_${{ matrix.shard }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "answers-${{ matrix.shard }}", path: out}
@@ -55,7 +56,8 @@ jobs:
         run: |
           git clone -q --filter=blob:none --no-checkout https://github.com/AGI4Engineering/EngDesign ed && cd ed && git sparse-checkout set EngDesign-Open evaluation && git checkout -q $PIN
           docker build -q -t engdesign-sim . && cd .. && chmod -R a+rwX ed res
-          docker run --name g --network none -v "$PWD/ed:/app" -v "$PWD/res:/res" -v "$PWD/benchmarks:/bench:ro" --entrypoint xvfb-run engdesign-sim -a -s "-screen 0 1024x768x24" python3 /bench/engdesign.py grade /app/EngDesign-Open /res/answers /res/grades.json 2>&1 | tee res/grade_log.txt
+          set -o pipefail
+          docker run --name grader --network none -v "$PWD/ed:/app" -v "$PWD/res:/res" -v "$PWD/benchmarks:/bench:ro" --entrypoint xvfb-run engdesign-sim -a -s "-screen 0 1024x768x24" python3 /bench/engdesign.py grade /app/EngDesign-Open /res/answers /res/grades.json 2>&1 | tee res/grade_log.txt
           python3 benchmarks/engdesign.py report res/grades.json | tee res/report.txt
       - name: Save results
         if: always()
